@@ -1,0 +1,524 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Open Doors</title>
+        <style>
+            *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            
+        }
+        html, body {
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
+        
+}
+        body{
+            background-color: #0c172c;
+            font-family: 'Cairo', sans-serif;
+        }
+        header {
+            background-color: white;
+            height: 80px;
+        }
+        .container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 30px;
+
+        }
+        .logo{
+            display: flex;
+            align-items: center;
+            
+        }
+        .logo h1{
+            font-size: 30px;
+            font-family: 'Almarai', sans-serif; 
+            font-weight: bold;
+            color: black;
+            margin-top: 17px;
+            position: relative;
+            left: 1220px;
+        }
+        .logo img{
+            width: 110px;
+            position: relative;
+            left: 1245px;
+            top: 10px;
+        }
+        nav{
+                padding-right: 150px;
+
+        }
+        nav li {
+                list-style: none;
+                padding-left: 40px;
+                font-size: 20px;
+                margin-top: 22px;
+                
+        }
+        nav ul {
+            display: flex;
+            
+        }
+        li a{
+            display: flex;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            
+        }
+        
+        .btn-contact {
+        background-color: blue;
+        color: #ffffff;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-top: 19px;
+        position: relative;
+        right: 1350px;
+    }
+    .btn-contact:hover {
+    background-color: #4d7ded;
+    }
+    a {
+            display: flex;
+            text-decoration: none;
+            font-weight: bold;
+            
+        }
+    .sidebar{
+        background-color: #10213a;
+        width: 250px;
+        height: 90vh;
+        position: relative;
+        left: 1270px;
+        text-align: right;
+        border-radius: 25px;
+        z-index: 9999;
+    }
+
+    h3{
+        color: #9eacc4;
+        padding: 45px;
+        position: relative;
+        top: 35px;
+    }
+    button{
+        border: none;
+        width: 75%;
+        background-color: #10213a;
+        padding: 12px 18px;
+        border-radius: 15px;
+        position: relative;
+        top: 20px;
+        left: -60px;
+        border-right:solid 2px orange ;
+    }
+    button:hover{
+        background-color: #344367;
+    }
+    
+    button a {
+        position: relative;
+        left: 80px;
+        color: white;
+        font-size: 17px;
+    }
+        button .a_one{
+        position: relative;
+        left: 60px;
+        top: 2px;
+    }
+    .sidebar img{
+        width: 17px;
+        position: absolute;
+        z-index: 2;
+        position: relative;
+        left: 120px;
+        top: 22px;
+    }
+    .b-one{
+        margin-bottom: 15px;
+    }
+    .h1{
+        color: white;
+        position: relative;
+        top: -600px;
+        text-align: right;
+        left: -300px;
+    }
+    .Pargraph{
+        color: rgb(112, 111, 111);
+        position: relative;
+        top: -585px;
+        text-align: right;
+        left: -300px;
+        font-size: 14px;
+    }
+    .boxs{
+        position: relative;
+        top: -555px;
+        left: 1100px;
+        display: flex;
+
+    }
+    .box-one {
+        background-color: #16253c;
+        width: 300px;
+        position: relative;
+        left: -170px;
+        border-radius: 15px;
+    }
+    .box-one p{
+        position: relative;
+        right: -100px;
+        top: 24px;
+        color: rgb(163, 163, 163);
+    }
+    .box-one img{
+        width: 30px;
+        position: relative;
+        top: -15px;
+        left: 230px;
+    }
+    .box-one h2{
+        position: relative;
+        right: -160px;
+        top: 25px;
+        color: white;
+    }
+    .box-two {
+        background-color: #16253c;
+        width: 300px;
+        position: relative;
+        left: -775px;
+        border-radius: 15px;
+    }
+    .box-two p{
+        position: relative;
+        right: -130px;
+        top: 28px;
+        color: rgb(163, 163, 163);
+    }
+    .box-two img{
+        position: relative;
+        top: -12px;
+        left: 230px;
+    }
+    .box-two h2{
+        position: relative;
+        right: -190px;
+        top: 27px;
+        color: white;
+    }
+    .box-three {
+        background-color: #16253c;
+        width: 300px;
+        position: relative;
+        left: -1380px;
+        border-radius: 15px;
+    }
+    .box-three p{
+        position: relative;
+        right: -130px;
+        top: 28px;
+        color: rgb(163, 163, 163);
+    }
+    .box-three img{
+        position: relative;
+        top: -15px;
+        left: 230px;
+    }
+    .box-three h2{
+        position: relative;
+        right: -180px;
+        top: 27px;
+        color: white;
+    }
+    .box-four {
+        background-color: #16253c;
+        width: 300px;
+        position: relative;
+        left: -1985px;
+        border-radius: 15px;
+    }
+    .box-four p{
+        position: relative;
+        right: -130px;
+        top: 28px;
+        color: rgb(163, 163, 163);
+    }
+    .box-four img{
+        position: relative;
+        top: -15px;
+        left: 230px;
+    }
+    .box-four h2{
+        position: relative;
+        right: -180px;
+        top: 27px;
+        color: white;
+    }
+    .parts{
+        position: relative;
+        top: 80px;
+        display: flex;
+    }
+    .part-one{
+        width: 200px;
+        height: 50vh;
+        background-color: #16253c;
+        position: relative;
+        top: -620px;
+        left: 1030px;
+        border-radius: 15px;
+        text-align: right;
+        
+    }
+    .part-one h1{
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        right: 20px;
+        top: 8px;
+    }
+    .part-one img {
+        width: 10px;
+        position: relative;
+        top: -5px;
+        left: -15px;
+    }
+    .part-one .img_bell{
+        width: 20px;
+        position: relative;
+        top: -70px;
+        left: -135px;
+    }
+    .part-one p {
+        width: 90px;
+        position: relative;
+        top: -33px;
+        left: 55px;
+        color: rgb(163, 163, 163);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    hr{
+        width: 100px;
+        position: relative;
+        left: 55px;
+        top: -18px;
+    }
+    .part-two{
+        width: 200px;
+        height: 50vh;
+        background-color: #16253c;
+        position: relative;
+        top: -620px;
+        left: 600px;
+        border-radius: 15px;
+        text-align: right;
+        
+    }
+    .part-two h1{
+        margin-bottom: 70px;
+        color: white;
+        position: relative;
+        right: 20px;
+        top: 8px;
+    }
+    .part-two h2{
+        color: white;
+        position: relative;
+        top: -35px;
+        right: 20px;
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+    .part-two p {
+        width: 90px;
+        position: relative;
+        top: -33px;
+        left: 85px;
+        color: rgb(163, 163, 163);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .part-three{
+        width: 300px;
+        height: 50vh;
+        background-color: #16253c;
+        position: relative;
+        top: -620px;
+        left: 80px;
+        border-radius: 15px;
+        text-align: right;
+        
+    }
+    .part-three h1{
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        right: 20px;
+        top: 8px;
+    }
+    .part-three img {
+        width: 15px;
+        position: relative;
+        top: -37px;
+        left: -25px;
+    }
+    .part-three p {
+        
+        position: relative;
+        top: -55px;
+        right: 55px;
+        color: rgb(163, 163, 163);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .progress-container {
+        margin-bottom: 35px;
+        position: relative;
+        top: -15px;
+        left: 60px;
+        width: 110px; 
+        height: 11px;
+        background-color: rgba(255, 255, 255, 0.15);
+        border-radius: 50px; 
+        overflow: hidden;
+        display: flex;
+        justify-content: flex-end; 
+        }
+    .progress-fill {
+        height: 100%;
+        border-radius: 50px; 
+        background: linear-gradient(90deg, #f38831 0%, #48a7d4 100%); 
+        transition: width 0.4s ease; 
+        }
+    .part-three hr{
+        margin-top: 15px;
+        width: 230px;
+        position: relative;
+        left: 50px;
+        top: -55px;
+    }
+    .part-three a{
+        width: 100px;
+        background-color: #20334d;
+        border: solid 1px white;
+        color: #ffffff;
+        text-align: center;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-top: 19px;
+        position: relative;
+        top: -90px;
+        left: 10px;
+    }
+        </style>
+    </head>
+    <body>
+        <header >
+        
+            <div class="container">
+                <div class="logo">
+                    <img src="img/logo.png" alt="" class="logo_img">
+                    <h1 class="logo">Open Doors</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
+                    <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+                    <li><a href="ezz/companies.html">للشركات</a></li>
+                    <li><a href="ezz/jobs.html">الوظائف</a></li>
+                    <li><a href="index.html">الرئيسية</a></li>
+                </ul>
+            </nav>
+                <a href="from.html" class="btn-contact">تسجيل دخول</a>
+
+            </div>
+        </header>
+        <div class="sidebar">
+            <h3>مساحة الخريج</h3>
+            <img src="img/layout-dashboard.png" alt="">
+            <button class="b-one"><a href="#" class="a_one">لوحة التحكم</a></button> <br>
+            <img src="img/briefcase-business.png" alt="">
+            <button class="b-one"><a href="ezz/jobs.html">الوظائف</a></button><br>
+            <img src="img/clipboard-list.png" alt="">
+            <button class="b-one"><a href="Requests.html">طلباتي</a></button><br>
+            <img src="img/house.png" alt="">
+            <button class="b-one"><a href="index.html">الرئيسية</a></button>
+        </div>
+        <h1 class="h1">لوحة تحكم الخريج</h1>
+        <p class="Pargraph">تابع رحلتك المهنية واكتشف ما ينتظرك</p>
+        <div class="boxs">
+            <div class="box-one">
+                <p>اكتمال الملف الشخصي</p>
+                <h2>75%</h2>
+                <img src="img/user-round.png" alt="">
+            </div>
+            <div class="box-two">
+                <p>المقابلات القادمة</p>
+                <h2>2</h2>
+                <img src="img/calendar-days.png" alt="">
+            </div>
+            <div class="box-three">
+                <p>الطلبات المقدمة</p>
+                <h2>4</h2>
+                <img src="img/clipboard.png" alt="">
+            </div>
+            <div class="box-four">
+                <p>الوظائف المتاحة</p>
+                <h2>6</h2>
+                <img src="img/briefcase.png" alt="">
+            </div>
+        </div>
+        <div class="parts">
+            <div class="part-one">
+                <h1>أحدث 
+                    <br>التحديثات</h1><img src="img/bell.png" alt="" class="img_bell">
+                <img src="img/circle-check.png" alt="">
+                <p>تمت مراجعة طلبك لدى شركة الأفق</p>
+                <hr>
+                <img src="img/clipboard.png" alt="">
+                <p>فرصة جديد في مجال التصميم</p>
+                <hr>
+                <img src="img/building-complex.png" alt="">
+                <p>تذكير بموعد المقلابلات القادمة</p>
+                <hr>
+            </div>
+            <div class="part-two">
+                <h1>ملفك 
+                    <br>الشخصي</h1>
+                <p>لقد قطعت شوطا رائعا في تجهيز ملفك</p>
+                <div class="progress-container">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <h2>مكتمل % 75</h2>
+                <p>اضف مهارتك وخبراتك للتقديم صورة اوضح عنك</p>
+                
+            </div>
+            <div class="part-three">
+                <h1> المقابلات 
+                    <br>القادمة</h1>
+                <a href="Requests.html">عرض طلباتي</a>
+                <img src="img/building-complex.png" alt="">
+                <p>شركة الأفق _ مقابلة تعريفية</p>
+                <hr>
+                <img src="img/building-complex.png" alt="">
+                <p>شركة المستقبل _ مقابلة تقنية</p>
+                <hr>
+                
+            </div>
+        </div>
+
+    </body>
+    </html>

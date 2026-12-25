@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة Open Doors</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            
+        }
+        html, body {
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
+}
+        body{      
+            background: linear-gradient(135deg, #eaedf0 45%, #f3e8de 45%);
+
+        }
+        header {
+            background-color: white;
+            height: 80px;
+        }
+        .container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 30px;
+
+        }
+        .logo{
+            display: flex;
+            align-items: center;
+            
+        }
+        .logo h1{
+            font-size: 30px;
+            font-family: 'Almarai', sans-serif; 
+            font-weight: bold;
+            color: black;
+            margin-top: 17px;
+            position: relative;
+            left: 1220px;
+        }
+        .logo img{
+            width: 110px;
+            position: relative;
+            left: 1245px;
+            top: 10px;
+        }
+        nav{
+                padding-right: 150px;
+
+        }
+        nav li {
+                list-style: none;
+                padding-left: 40px;
+                font-size: 20px;
+                margin-top: 20px;
+                
+        }
+        nav ul {
+            display: flex;
+            
+        }
+        li a{
+            display: flex;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            left: 100px;
+        }
+        
+        .btn-contact {
+        background-color: blue;
+        color: #ffffff;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-top: 19px;
+        position: relative;
+        right: 1050px;
+    }
+    .btn-contact:hover {
+    background-color: #4d7ded;
+    }
+    .btn-contact-two {
+        background-color: white;
+        color: black;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-top: 19px;
+        position: relative;
+        right: 1120px;
+        border: 1px solid black;
+    }
+    .btn-contact-two:hover {
+    background-color: #4d7ded;
+    }
+    
+        
+        a {
+            display: flex;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+    input{
+        border: none;
+        padding: 5px;
+        background-color: #f6f4ec;
+        border: 1px solid #d8e2d5;
+        border-radius: 5px;
+        position: relative;
+        left: -15px;
+        width: 250px;
+    }
+    label{
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .password{
+        padding-left: 22px;
+    }
+    .name{
+        padding-left: 24px;
+
+    }
+    .from{
+    width: 450px;
+    height: 65vh;
+    border-radius: 15px;
+    background-color: #ffffff;
+    position: relative;
+    top: 90px;
+    left: 850px;
+    text-align: right;
+    padding: 40px;
+    }
+    .from h1{
+        
+        margin-bottom: 75px;
+    }
+    
+    button{
+        border: none;
+        width: 350px;
+        background-color: rgb(231, 101, 9);
+        color: #ffffff;
+        padding: 12px 18px;
+        padding-left: 150px;
+        border-radius: 15px;
+        font-weight: bold;
+        position: relative;
+        top: 30px;
+        left: -15px;
+    }
+    .from p {
+        position: relative;
+        top: 55px;
+        left: -100px;
+        color: #62776b;
+    }
+    .p_a{
+        color: blue;
+        position: relative;
+        top: -20px;
+        left: 200px;
+
+    }
+    .registration span{
+        position: relative;
+        left: -65px;
+        color: #ffffff;
+    }
+    span{
+        color: rgb(231, 101, 9);
+
+    }
+    .box-Ayman{
+        position: relative;
+        right: 390px;
+        top: -270px;
+        text-align: right;
+    }
+    .box-Ayman h1{
+        margin-bottom: 20px;
+        
+    }
+    .welcome{
+        position: relative;
+        left: 730px;
+        top: -280px;
+        width: 500px;
+    }
+    .img_account{
+        position: relative;
+        top: -472px;
+        width: 550px;
+    }
+    </style>
+</head>
+<body>
+    <header>
+        
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="">
+                <h1 class="logo">Open Doors</h1>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
+                <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+                <li><a href="ezz/companies.html">للشركات</a></li>
+                <li><a href="ezz/jobs.html">الوظائف</a></li>
+                <li><a href="index.html">الرئيسية</a></li>
+            </ul>
+        </nav>
+            <a href="from.html" class="btn-contact">تسجيل الدخول</a>
+            <a href="Create-account.html" class="btn-contact-two">انشاء حساب جديد</a>
+
+        
+        </div>
+    </header>
+    <div class="from">        
+        <h1>تسجيل <span class="h1">حساب جديد</span></h1>   
+        <form action="index.html">
+        <input type="name" required>
+        <label for="" class="name">الاسم الكامل</label> <br><br>
+        <input type="email" required>
+        <label for="">ُالبريد الالكتروني</label> <br><br>
+        <input type="password"minlength="8" maxlength="20" required >
+        <label for="" class="password">كلمة المرور </label><br>
+        <button type="submit" class="registration"><span> إنشاء حساب </span></button>
+        </form>
+        <p>لديك حساب بالفعل؟ <a href="from.html" class="p_a">تسجيل دخول</a></p>
+        
+    </div>
+    <img src="img/img_account.png" alt="" class="img_account">
+    
+
+</body>
+</html>

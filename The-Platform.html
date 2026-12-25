@@ -1,0 +1,538 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Open Doors</title>
+        <style>
+            *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            
+        }
+        html, body {
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
+        
+}
+        body{
+            background-color: #0c172c;
+            font-family: 'Cairo', sans-serif;
+        }
+        header {
+    background-color: white;
+    height: 80px;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 30px;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    position: relative;
+    
+}
+
+header .logo h1 {
+    font-size: 25px;
+    font-family: 'Almarai', sans-serif;
+    font-weight: bold;
+    color: black;
+    margin-top: 17px;
+    position: relative;
+    left: 1240px;
+    top: 2px;
+}
+
+header .logo img {
+    width: 110px;
+    position: relative;
+    left: 1270px;
+    top: 10px;
+}
+
+header nav {
+    padding-right: 150px;
+}
+
+header nav li {
+    list-style: none;
+    padding-left: 40px;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+header nav ul {
+    display: flex;
+}
+
+header li a {
+    display: flex;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    left: 120px;
+    font-size: 17px;
+}
+
+header .btn-contact {
+    background-color: blue;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 19px;
+    position: relative;
+    right: 1330px;
+}
+
+header .btn-contact:hover {
+    background-color: #4d7ded;
+}
+.btn-contact-two {
+        background-color: white;
+        color: black;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-top: 19px;
+        position: relative;
+        right: 950px;
+        border: 1px solid black;
+    }
+    .btn-contact-two:hover {
+    background-color: #4d7ded;
+    }
+    
+    a {
+            display: flex;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    .sidebar{
+        background-color: #10213a;
+        width: 250px;
+        height: 90vh;
+        position: relative;
+        left: 1270px;
+        text-align: right;
+        border-radius: 25px;
+        z-index: 9999;
+    }
+    h3{
+        color: #9eacc4;
+        padding: 45px;
+        position: relative;
+        top: 35px;
+        font-size: 15px;
+    }
+    button{
+        border: none;
+        width: 75%;
+        background-color: #10213a;
+        padding: 12px 18px;
+        border-radius: 15px;
+        position: relative;
+        left: -60px;
+        top: 15px;
+        border-right:solid 2px orange ;
+    }
+    button:hover{
+        background-color: #344367;
+    }
+    button a {
+        position: relative;
+        left: 80px;
+        color: white;
+        font-size: 17px;
+    }
+        button .a_one{
+        position: relative;
+        left: 60px;
+        top: 2px;
+    }
+    .b-one{
+        margin-bottom: 15px;
+    }
+    .sidebar img{
+        width: 17px;
+        position: absolute;
+        z-index: 2;
+        position: relative;
+        left: 120px;
+        top: 17px;
+    }
+    .h1{
+        color: white;
+        position: relative;
+        top: -600px;
+        text-align: right;
+        left: -300px;
+    }
+    .Pargraph{
+        color: rgb(112, 111, 111);
+        position: relative;
+        top: -585px;
+        text-align: right;
+        left: -300px;
+        font-size: 14px;
+    }
+    .h1{
+        color: white;
+        position: relative;
+        top: -600px;
+        text-align: right;
+        left: -300px;
+    }
+    .Pargraph{
+        color: rgb(112, 111, 111);
+        position: relative;
+        top: -585px;
+        text-align: right;
+        left: -300px;
+        font-size: 14px;
+    }
+    .btn-explore {
+        position: relative;
+        top: -650px;
+        left: 20px;
+        display: inline-block;
+        background-color: #f47c2c; 
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        padding: 14px 36px;
+        border-radius: 10px;
+        box-shadow: 0 4px 18px rgba(244, 124, 44, 0.35); /* ظل*/
+        transition: 0.5s;
+        }
+
+        .btn-explore:hover {
+        background-color: #e26c1d;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 22px rgba(244, 124, 44, 0.5);
+        }
+        .boxs{
+        position: relative;
+        top: -600px;
+        left: 1100px;
+        display: flex;
+
+    }
+    .box-one {
+        background-color: #16253c;
+        width: 300px;
+        position: relative;
+        left: -170px;
+        border-radius: 15px;
+    }
+    .box-one p{
+        position: relative;
+        right: -145px;
+        top: 20px;
+        color: rgb(163, 163, 163);
+    }
+    .box-one img{
+        width: 30px;
+        position: relative;
+        top: -17px;
+        left: 220px;
+    }
+    .box-one h2{
+        position: relative;
+        right: -155px;
+        top: 25px;
+        color: white;
+    }
+    .box-two {
+        background-color: #16253c;
+        width: 300px;
+        position: relative;
+        left: -775px;
+        border-radius: 15px;
+    }
+    .box-two p{
+        position: relative;
+        right: -150px;
+        top: 20px;
+        color: rgb(163, 163, 163);
+    }
+    .box-two img{
+        
+        position: relative;
+        top: -17px;
+        left: 220px;
+    }
+    .box-two h2{
+        position: relative;
+        right: -140px;
+        top: 25px;
+        color: white;
+    }
+    .box-three {
+        background-color: #16253c;
+        width: 300px;
+        position: relative;
+        left: -1380px;
+        border-radius: 15px;
+    }
+    .box-three p{
+        position: relative;
+        right: -160px;
+        top: 20px;
+        color: rgb(163, 163, 163);
+    }
+    .box-three img{
+        position: relative;
+        top: -17px;
+        left: 220px;
+    }
+    .box-three h2{
+        position: relative;
+        right: -165px;
+        top: 25px;
+        color: white;
+    }
+    .box-four {
+        background-color: #16253c;
+        width: 300px;
+        position: relative;
+        left: -1985px;
+        border-radius: 15px;
+    }
+    .box-four p{
+        position: relative;
+        right: -150px;
+        top: 20px;
+        color: rgb(163, 163, 163);
+    }
+    .box-four img{
+        width: 30px;
+        position: relative;
+        top: -17px;
+        left: 230px;
+    }
+    .box-four h2{
+        position: relative;
+        right: -140px;
+        top: 25px;
+        color: white;
+    }
+    .parts{
+        position: relative;
+        top: 40px;
+        display: flex;
+    }
+    .part-one{
+        width: 400px;
+        height: 30vh;
+        background-color: #16253c;
+        position: relative;
+        top: -620px;
+        left: 830px;
+        border-radius: 15px;
+        text-align: right;
+        
+    }
+    .part-one h1{
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        right: 20px;
+        top: -35px;
+    }
+    .part-one img {
+        width: 30px;
+        position: relative;
+        top: 5px;
+        left: -15px;
+    }
+    .part-one p {
+        width: 90px;
+        position: relative;
+        top: -33px;
+        left: 55px;
+        color: rgb(163, 163, 163);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    table {
+        position: relative;
+        top: -50px;
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        background-color: #16253c;
+        border-radius: 15px;
+        }
+
+        /* عناوين الأعمدة */
+        thead th {
+        color: #8b9bb4;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 22px 16px;
+        border-bottom: 1px solid #222e46;
+        }
+
+        /* صفوف الجدول */
+        tbody tr {
+        border-bottom: 1px solid #222e46;
+        transition: background-color 0.2s ease;
+        }
+
+        tbody tr:last-child {
+        border-bottom: none;
+        }
+
+        tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        tbody td {
+        padding: 20px 16px;
+        font-size: 14px;
+        color: #e2e8f0;
+        }
+
+        /* محاذاة عمود الحالة ليكون في المنتصف أو اليسار كما في الصورة */
+        th.center, td.center {
+        text-align: center;
+        }
+        .btn-view-jobs {
+        position: relative;
+        top: 20px;
+        left: 15px;
+        width: 100px;
+        text-align: center;
+        background-color: #1c2b42;
+        color: #ffffff;
+        border: 1px solid #354966;
+        border-radius: 14px;
+        padding: 14px 36px;
+        font-size: 16px;
+        font-weight: 700;
+        }
+        </style>
+    </head>
+    <body>
+        <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="">
+                <h1 class="logo">Open Doors</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
+                    <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+                    <li><a href="ezz/companies.html">للشركات</a></li>
+                    <li><a href="ezz/jobs.html">الوظائف</a></li>
+                    <li><a href="index.html">الرئيسية</a></li>
+                </ul>
+            </nav>
+            <a href="Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
+            <a href="from.html" class="btn-contact">تسجيل الدخول</a>
+        </div>
+    </header>
+        <div class="sidebar">
+            <h3> Open Doors إدارة</h3>
+            <img src="img/layout-dashboard.png" alt="">
+            <button class="b-one"><a href="Graduated_panel.html" class="a_one">لوحة التحكم</a></button> <br>
+            <img src="img/briefcase-business.png" alt="">
+            <button class="b-one"><a href="ezz/jobs.html">الوظائف</a></button><br>
+            <img src="img/clipboard-list.png" alt="">
+            <button class="b-one"><a href="">طلباتي</a></button><br>
+            <img src="img/house.png" alt="">
+            <button class="b-one"><a href="index.html">الرئيسية</a></button>
+        </div>
+        <h1 class="h1">إدارة المنصة</h1>
+        <p class="Pargraph">نظرة عامة على نشاط المنصة والفرص المتاحة</p>
+        <a href="Order-Management.html" class="btn-explore">إدارة الطلبات</a>
+        <div class="boxs">
+            <div class="box-one">
+                <p>لاشتراكات</p>
+                <h2>684</h2>
+                <img src="img/circle-dollar-sign.png" alt="">
+            </div>
+            <div class="box-two">
+                <p>الوظائف</p>
+                <h2>3,260</h2>
+                <img src="img/briefcase.png" alt="">
+            </div>
+            <div class="box-three">
+                <p>الشركات</p>
+                <h2>892</h2>
+                <img src="img/building-complex.png" alt="">
+            </div>
+            <div class="box-four">
+                <p>المستخدمون</p>
+                <h2>12,426</h2>
+                <img src="img/users.png" alt="">
+            </div>
+        </div>
+        <div class="parts">
+            
+            <div class="part-one">
+                <a href="ezz/jobs.html" class="btn-view-jobs">
+                    <span>
+                        عرض
+                    <br>الوظائف
+                    </span>
+                </a>
+                <h1>نظرة على 
+                    <br>الوظائف</h1>
+                
+            <table>
+            <thead>
+            <tr>
+                <th>الموقع</th>
+                <th>المجال</th>
+                <th>الشركة</th>
+                <th>الوظيفة</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>الرياض</td>
+                <td>تقنية</td>
+                <td>شركة الأفق</td>
+                <td>مهندس برمجيات</td>
+            </tr>
+            <tr>
+                <td>الجدة</td>
+                <td>تصميم</td>
+                <td>شركة المستقبل</td>
+                <td>مصمم تجربة مستخدم</td>
+            </tr>
+            <tr>
+                <td>عن بعد</td>
+                <td>تقنية</td>
+                <td>شركة روافد</td>
+                <td>محلل بيانات</td>
+            </tr>
+            <tr>
+                <td>الرياض</td>
+                <td>أعمال</td>
+                <td>شركة نماء</td>
+                <td>أخصائي تسويق رقمي</td>
+            </tr>
+            <tr>
+                <td>عن بُعد</td>
+                <td>تقنية</td>
+                <td>شركة ابتكار</td>
+                <td>مطور واجهات أمامية</td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </body>
+    </html>

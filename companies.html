@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Open Doors - باقات اشتراك الشركات">
+    <title>الشركات | Open Doors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/jops.css">
+    <link rel="stylesheet" href="css/companies.css">
+
+</head>
+
+<body>
+    <!-- الهيدر المطلوب -->
+    <header class="custom-header">
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="Open Doors">
+                <h1 class="logo">Open Doors</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="jobs.html">الوظائف</a></li>
+                    <li><a href="companies.html">للشركات</a></li>
+                    <li><a href="../Graduated_panel.html">لوحة الخريج</a></li>
+                    <li><a href="../The-Platform.html">إدارة المنصة</a></li>
+                </ul>
+            </nav>
+            <a href="../Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
+            <a href="../from.html" class="btn-contact">تسجيل الدخول</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero companies-hero">
+            <div class="container hero-content">
+                <span class="eyebrow">الشركات</span>
+                <h1>تجمع الخريجين والشركات<br>في منصة واحدة</h1>
+                <p>نفتح الأبواب لفرص عمل حقيقية، ونساعد الشركات على الوصول إلى الكفاءات بسهولة وفاعلية.</p>
+            </div>
+        </section>
+
+        <section class="plans-section container">
+            <div class="section-heading">
+                <span class="eyebrow">حلول مرنة</span>
+                <h2>خطط اشتراك الشركات</h2>
+                <p>اختر الخطة المناسبة لاحتياجات شركتك.</p>
+            </div>
+
+            <div class="plans-grid">
+                <article class="plan-card">
+                    <div class="plan-icon">▣</div>
+                    <h3>الباقة المجانية</h3>
+                    <p>ابدأ باستكشاف تجربة المنصة والتعرّف على فرص التواصل مع المواهب.</p>
+                    <button class="plan-button outline" data-plan="الباقة المجانية">ابدأ الآن</button>
+                </article>
+
+                <article class="plan-card featured">
+                    <div class="plan-icon orange">✧</div>
+                    <div class="plan-label">مزايا إضافية</div>
+                    <h3>الباقة المدفوعة</h3>
+                    <p>مساحة أوسع لاستعراض الوظائف والوصول إلى الكفاءات المناسبة.</p>
+                    <button class="plan-button orange-button" data-plan="الباقة المدفوعة">استكشف الباقة</button>
+                </article>
+
+                <article class="info-card">
+                    <div class="plan-icon">▤</div>
+                    <h3>سياسات المنصة</h3>
+                    <p>تجربة واضحة وسهلة تساعدك على اتخاذ الخطوات المناسبة.</p>
+                    <a href="#policies" class="card-link">اقرأ المزيد</a>
+                </article>
+
+                <article class="info-card">
+                    <div class="plan-icon">☏</div>
+                    <h3>الأسئلة الشائعة</h3>
+                    <p>تعرّف على طريقة عمل المنصة وخيارات الشركات.</p>
+                    <a href="#faq" class="card-link">اعرف المزيد</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    
+<!-- الفوتر (Footer) -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <!-- الشعار الأبيض -->
+            <div class="logo footer-logo">
+                <div class="door-icon">
+                    <img src="img/logo.png" alt="">
+                </div>
+                <span class="logo-text">Open Doors</span>
+            </div>
+
+            <p class="footer-slogan">نفتح أبواب الفرص، ونقرّب المواهب من مستقبلها.</p>
+
+            <p class="copyright" dir="ltr">© 2026 Open Doors</p>
+        </div>
+    </footer>
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
+            <span class="eyebrow">Open Doors</span>
+            <h2 id="modalTitle">إنشاء حساب شركة</h2>
+            <p id="modalDescription">اخترت إحدى باقات الشركات. هذه واجهة تجريبية وسيتم ربط الاشتراكات والحسابات بالباك إند لاحقاً.</p>
+            <form id="demoForm">
+                <label>اسم الشركة<input type="text" placeholder="اسم الشركة" required></label>
+                <label>البريد الإلكتروني<input type="email" placeholder="company@example.com" required></label>
+                <button class="btn btn-primary" type="submit">متابعة</button>
+            </form>
+        </section>
+    </div>
+    <script src="js/companies.js"></script>
+</body>
+
+</html>
