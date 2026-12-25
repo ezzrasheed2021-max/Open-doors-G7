@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Doors - افتح بابك لفرصة العمل المناسبة</title>
+    <!-- استيراد خط القاهرة وخط المراعي من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استيراد مكتبة أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* إعدادات عامة */
+:root {
+    --primary-dark: #0f293a;
+    --primary-blue: #1877b4;
+    --accent-orange: #e87a24;
+    --bg-light: #f4f8fb;
+    --text-gray: #6c7a89;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+
+body {
+    background-color: var(--white);
+    color: var(--primary-dark);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* ================= الهيدر الجديد (Header) ================= */
+header {
+    background-color: white;
+    height: 80px;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 30px;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    position: relative;
+    
+}
+
+header .logo h1 {
+    font-size: 30px;
+    font-family: 'Almarai', sans-serif;
+    font-weight: bold;
+    color: black;
+    margin-top: 17px;
+    position: relative;
+    left: 240px;
+    top: 2px;
+}
+
+header .logo img {
+    width: 110px;
+    position: relative;
+    top: 10px;
+}
+
+header nav {
+    padding-right: 150px;
+}
+
+header nav li {
+    list-style: none;
+    padding-left: 40px;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+header nav ul {
+    display: flex;
+}
+
+header li a {
+    display: flex;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    left: 90px;
+    font-size: 17px;
+}
+
+header .btn-contact {
+    background-color: blue;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 19px;
+    position: relative;
+    right: 130px;
+}
+
+header .btn-contact:hover {
+    background-color: #4d7ded;
+}
+.btn-contact-two {
+        background-color: white;
+        color: black;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-top: 19px;
+        position: relative;
+        right: 120px;
+        border: 1px solid black;
+    }
+    .btn-contact-two:hover {
+    background-color: #4d7ded;
+    }
+
+/* ================= الأزرار العامة ================= */
+.btn {
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background-color: var(--white);
+    color: var(--primary-dark);
+    border: 1px solid black;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.btn-outline:hover {
+    background-color: #f8fafc;
+}
+
+.btn-orange {
+    background-color: var(--accent-orange);
+    color: var(--white);
+    padding: 12px 28px;
+    font-size: 16px;
+    box-shadow: 0 8px 20px rgba(232, 122, 36, 0.25);
+}
+
+.btn-orange:hover {
+    background-color: #d16817;
+    transform: translateY(-2px);
+}
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--primary-dark);
+    padding: 12px 28px;
+    font-size: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.btn-white:hover {
+    background-color: #f8fafc;
+}
+
+.btn-sm {
+    padding: 7px 16px;
+    font-size: 13px;
+}
+
+/* ================= القسم الرئيسي (Hero Section) ================= */
+.hero {
+    position: relative;
+    padding: 60px 0 80px;
+    background: linear-gradient(135deg, #f0f6fa 0%, #ffffff 60%, #eef5f9 100%);
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+}
+
+.bg-shape-blue {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 85%;
+    background: radial-gradient(circle at top left, #dcebf5, transparent 70%);
+    z-index: 1;
+}
+
+.bg-shape-bottom {
+    position: absolute;
+    bottom: 0;
+    right: 35%;
+    width: 280px;
+    height: 160px;
+    background-color: #dbe8f1;
+    border-radius: 150px 150px 0 0;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-text {
+    text-align: right;
+}
+
+.subtitle {
+    color: var(--accent-orange);
+    font-weight: 700;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.1;
+    margin-bottom: 15px;
+    direction: ltr;
+    text-align: right;
+}
+
+.sub-headline {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.description {
+    color: var(--text-gray);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+    max-width: 480px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ================= الجانب البصري (الصورة والبطاقات) ================= */
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orange-frame {
+    position: absolute;
+    width: 390px;
+    height: 450px;
+    border: 8px solid var(--accent-orange);
+    border-radius: 20px;
+    transform: rotate(-4deg);
+    top: -15px;
+    left: 45px;
+    z-index: 1;
+}
+
+.image-wrapper {
+    width: 380px;
+    height: 450px;
+    background-color: #050505;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.side-tagline {
+    position: absolute;
+    left: 0;
+    top: 25%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--primary-dark);
+    line-height: 1.4;
+    z-index: 3;
+}
+
+.tagline-line {
+    width: 35px;
+    height: 3px;
+    background-color: var(--accent-orange);
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 25px;
+    left: -10px;
+    background-color: var(--white);
+    padding: 20px 25px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(15, 41, 58, 0.12);
+    z-index: 4;
+    width: 220px;
+}
+
+.floating-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.floating-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.floating-card li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-gray);
+}
+
+.floating-card li i {
+    color: var(--primary-blue);
+    font-size: 14px;
+    width: 18px;
+    text-align: center;
+}
+
+/* ================= عناوين الأقسام المشتركة ================= */
+.section-subtitle {
+    color: var(--accent-orange);
+    font-weight: 700;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.section-desc {
+    color: var(--text-gray);
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* ================= قسم المميزات (Features) ================= */
+.features-section {
+    padding: 80px 0 60px;
+    background-color: #f8fafc;
+}
+
+.section-header {
+    text-align: right;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background-color: var(--white);
+    padding: 32px 28px;
+    border-radius: 16px;
+    border: 1px solid #eef2f6;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(15, 41, 58, 0.06);
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.blue-tint {
+    background-color: #e6f2fa;
+    color: var(--primary-blue);
+}
+
+.orange-tint {
+    background-color: #fdf0e6;
+    color: var(--accent-orange);
+}
+
+.teal-tint {
+    background-color: #e6f5f3;
+    color: #0d9488;
+}
+
+.feature-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--text-gray);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ================= قسم الوظائف (Jobs) ================= */
+.jobs-section {
+    padding: 60px 0 80px;
+    background-color: #f8fafc;
+}
+
+.jobs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 35px;
+}
+
+.jobs-header .section-title {
+    margin-bottom: 0;
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.job-card {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #eef2f6;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 41, 58, 0.06);
+}
+
+.job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.job-info h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+}
+
+.company-name {
+    display: block;
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: 12px;
+}
+
+.job-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+    color: #8896a6;
+}
+
+.job-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.job-icon {
+    width: 44px;
+    height: 44px;
+    background-color: #e6f2fa;
+    color: var(--primary-blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.job-divider {
+    height: 1px;
+    background-color: #f1f5f9;
+    margin-bottom: 18px;
+}
+
+.job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.job-tag {
+    background-color: #f1f5f9;
+    color: var(--text-gray);
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ================= قسم الدعوة لاتخاذ إجراء (CTA Banner) ================= */
+.cta-section {
+    padding: 20px 0 80px;
+    background-color: #f8fafc;
+}
+
+.cta-banner {
+    background: linear-gradient(90deg, #0b2232 0%, #163b54 100%);
+    border-radius: 20px;
+    padding: 45px 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--white);
+    box-shadow: 0 15px 35px rgba(11, 34, 50, 0.15);
+}
+
+.cta-text h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.cta-text p {
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+/* ================= الفوتر (Footer) ================= */
+.footer {
+    background-color: #0b192c;
+    color: var(--white);
+    padding: 35px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    direction: ltr;
+}
+.door-icon img{
+    width: 100px;
+    position: relative;
+    left: 40px;
+}
+
+
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    position: relative;
+    top: -2px;
+}
+
+.footer-slogan {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.copyright {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* ================= التجاوب مع الشاشات الصغيرة (Responsive) ================= */
+@media (max-width: 992px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-text {
+        text-align: center;
+        order: 1;
+    }
+
+    .main-title {
+        text-align: center;
+        font-size: 48px;
+    }
+
+    .description {
+        margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        order: 2;
+        margin-top: 30px;
+    }
+
+    .orange-frame {
+        left: 50%;
+        transform: translateX(-52%) rotate(-4deg);
+        width: 320px;
+        height: 390px;
+    }
+
+    .image-wrapper {
+        width: 310px;
+        height: 390px;
+    }
+
+    .floating-card {
+        left: 10px;
+        bottom: -15px;
+    }
+
+    .side-tagline {
+        display: none;
+    }
+
+    .features-grid,
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jobs-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cta-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+        padding: 35px 25px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر الجديد -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="">
+                <h1 class="logo">Open Doors</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="ezz/jobs.html">الوظائف</a></li>
+                    <li><a href="ezz/companies.html">للشركات</a></li>
+                    <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
+                </ul>
+            </nav>
+            <a href="Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
+            <a href="from.html" class="btn-contact">تسجيل الدخول</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="hero">
+        <!-- أشكال ديكورية في الخلفية -->
+        <div class="bg-shape-blue"></div>
+        <div class="bg-shape-bottom"></div>
+
+        <div class="container hero-content">
+            
+            <!-- الجانب الأيمن: النصوص والأزرار -->
+            <div class="hero-text">
+                <span class="subtitle">فرصتك تبدأ من هنا</span>
+                <h1 class="main-title">Open Doors</h1>
+                <h2 class="sub-headline">افتح بابك لفرصة العمل المناسبة</h2>
+                <p class="description">
+                    ابحث عن وظيفة تناسب تخصصك ومهاراتك، وانطلق نحو مستقبل أوسع.
+                </p>
+                
+                <div class="hero-actions">
+                    <a href="ezz/jobs.html" class="btn btn-orange">
+                        <i class="fa-solid fa-magnifying-glass"></i> استعرض الوظائف
+                    </a>
+                    <a href="Create-account.html" class="btn btn-white">ابدأ رحلتك</a>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر: الصورة والبطاقات العائمة -->
+            <div class="hero-visual">
+                <!-- الإطار البرتقالي المائل خلف الصورة -->
+                <div class="orange-frame"></div>
+                
+                <!-- حاوية الصورة السوداء -->
+                <div class="image-wrapper">
+                    <img src="img/img_account.png" alt="خريجة تحمل شهادة التخرج">
+                </div>
+
+                <!-- النص الجانبي "مستقبل أوسع لك" -->
+                <div class="side-tagline">
+                    <span>مستقبل</span>
+                    <span>أوسع</span>
+                    <span>لك</span>
+                    <div class="tagline-line"></div>
+                </div>
+
+                <!-- البطاقة العائمة البيضاء -->
+                <div class="floating-card">
+                    <h3>ابحث عن فرصتك</h3>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>فرص وظيفية متنوعة</span>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-building"></i>
+                            <span>شركات موثوقة</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-users"></i>
+                            <span>تواصل مباشر</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- قسم المميزات (لماذا Open Doors؟) -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">لماذا Open Doors؟</span>
+                <h2 class="section-title">كل ما تحتاجه في مكان واحد</h2>
+                <p class="section-desc">نصل الخريجين بالشركات ونحوّل الطموح إلى فرص حقيقية.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- بطاقة 1 -->
+                <div class="feature-card">
+                    <div class="icon-box blue-tint">
+                        <img src="img/circle-check.png" alt="">
+                    </div>
+                    <h3>فرص تناسبك</h3>
+                    <p>استكشف وظائف في مجالات مختلفة واعثر على الخطوة التالية لمسيرتك.</p>
+                </div>
+
+                <!-- بطاقة 2 -->
+                <div class="feature-card">
+                    <div class="icon-box orange-tint">
+                        <img src="img/building-complex.png" alt="">
+                    </div>
+                    <h3>شركات في انتظارك</h3>
+                    <p>تعرّف على جهات تبحث عن مواهب جديدة ومهارات واعدة.</p>
+                </div>
+
+                <!-- بطاقة 3 -->
+                <div class="feature-card">
+                    <div class="icon-box teal-tint">
+                        <img src="img/chart-no-axes-combined.png" alt="">
+                    </div>
+                    <h3>تابع تقدّمك</h3>
+                    <p>تصفّح لوحة الخريج واستكشف طريقة متابعة طلبات التوظيف.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الوظائف المختارة (وظائف قد تهمك) -->
+    <section class="jobs-section">
+        <div class="container">
+            <div class="jobs-header">
+                <div>
+                    <span class="section-subtitle">فرص مختارة</span>
+                    <h2 class="section-title">وظائف قد تهمك</h2>
+                </div>
+                <a href="ezz/jobs.html" class="btn btn-outline">
+                    عرض كل الوظائف <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="jobs-grid">
+                <!-- وظيفة 1 -->
+                <div class="job-card">
+                    <div class="job-top">
+                        <div class="job-info">
+                            <h3>مهندس برمجيات</h3>
+                            <span class="company-name">شركة الأفق</span>
+                            <div class="job-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> الرياض</span>
+                                <span><i class="fa-regular fa-clock"></i> دوام كامل</span>
+                            </div>
+                        </div>
+                        <div class="job-icon">
+                            <img src="img/briefcase-business-two.png" alt="">
+                        </div>
+                    </div>
+                    <div class="job-divider"></div>
+                    <div class="job-footer">
+                        <span class="job-tag">تقنية</span>
+                        <a href="Job-Application.html" class="btn btn-outline btn-sm">قدم الان</a>
+                    </div>
+                </div>
+
+                <!-- وظيفة 2 -->
+                <div class="job-card">
+                    <div class="job-top">
+                        <div class="job-info">
+                            <h3>مصمم تجربة مستخدم</h3>
+                            <span class="company-name">شركة المستقبل</span>
+                            <div class="job-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> جدة</span>
+                                <span><i class="fa-regular fa-clock"></i> دوام كامل</span>
+                            </div>
+                        </div>
+                        <div class="job-icon">
+                            <img src="img/briefcase-business-two.png" alt="">
+                        </div>
+                    </div>
+                    <div class="job-divider"></div>
+                    <div class="job-footer">
+                        <span class="job-tag">تصميم</span>
+                        <a href="Job-Application.html" class="btn btn-outline btn-sm">قدم الان</a>
+                    </div>
+                </div>
+
+                <!-- وظيفة 3 -->
+                <div class="job-card">
+                    <div class="job-top">
+                        <div class="job-info">
+                            <h3>محلل بيانات</h3>
+                            <span class="company-name">شركة روافد</span>
+                            <div class="job-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> عن بُعد</span>
+                                <span><i class="fa-regular fa-clock"></i> دوام مرن</span>
+                            </div>
+                        </div>
+                        <div class="job-icon">
+                            <img src="img/briefcase-business-two.png" alt="">
+                        </div>
+                    </div>
+                    <div class="job-divider"></div>
+                    <div class="job-footer">
+                        <span class="job-tag">تقنية</span>
+                        <a href="Job-Application.html" class="btn btn-outline btn-sm">قدم الان</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الدعوة لاتخاذ إجراء (CTA Banner) -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-banner">
+                <div class="cta-text">
+                    <h2>باب مستقبلك مفتوح</h2>
+                    <p>اكتشف الفرص المناسبة لك، أو تعرّف على حلولنا للشركات.</p>
+                </div>
+                <a href="Create-account.html" class="btn btn-orange">
+                    ابدأ الآن <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <!-- الشعار الأبيض -->
+            <div class="logo footer-logo">
+                <div class="door-icon">
+                    <img src="img/logo.png" alt="">
+                </div>
+                <span class="logo-text">Open Doors</span>
+            </div>
+
+            <p class="footer-slogan">نفتح أبواب الفرص، ونقرّب المواهب من مستقبلها.</p>
+
+            <p class="copyright" dir="ltr">© 2026 Open Doors</p>
+        </div>
+    </footer>
+
+</body>
+</html>
