@@ -1,0 +1,422 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل ملف الشركة | Open Doors</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-page:#eef3f2;
+    --ink-primary:#122021;
+    --ink-secondary:#58696a;
+    --accent-teal:#0b5d56;
+    --accent-orange:#df4d16;
+    --border:#d9e1e0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Cairo,sans-serif;background:var(--bg-page);color:var(--ink-primary);line-height:1.7}
+.site-header{background:white;padding:12px 5%;border-bottom:1px solid var(--border)}
+.header-container{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.logo img{width:65px}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap;list-style:none}
+.nav-links a{text-decoration:none;color:var(--ink-primary);font-size:14px;font-weight:700}
+.nav-links a:hover{color:var(--accent-orange)}
+.page-container{max-width:1100px;margin:auto;padding:30px 20px 120px}
+.page-title{font-size:26px;font-weight:800}
+.page-subtitle{color:var(--ink-secondary);font-size:14px;margin:5px 0 25px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.sidebar{position:sticky;top:20px;display:flex;flex-direction:column;gap:15px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.completion-label{font-size:13px;color:var(--ink-secondary)}
+.completion-value{font-size:34px;font-weight:800;margin:5px 0 10px}
+.progress-track{height:8px;background:#e5eceb;border-radius:20px;overflow:hidden}
+.progress-fill{width:0;height:100%;background:linear-gradient(90deg,var(--accent-orange),#e87a24);transition:width .3s}
+.completion-note{font-size:12px;color:#8a9999;margin-top:10px}
+.side-nav{list-style:none}
+.side-nav li{margin:5px 0}
+.side-nav a{display:block;padding:8px 10px;color:var(--ink-secondary);text-decoration:none;border-radius:6px;font-size:13px;font-weight:700}
+.side-nav a:hover{background:#e6f2ef;color:var(--accent-teal)}
+.sections{display:flex;flex-direction:column;gap:18px}
+.section-title{font-size:16px;font-weight:800;padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}
+label{font-size:13px;font-weight:700}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:7px;font-family:inherit;font-size:13px;color:var(--ink-primary);background:white;outline:none}
+input:focus,textarea:focus{border-color:var(--accent-teal);box-shadow:0 0 0 3px rgba(11,93,86,.1)}
+textarea{min-height:130px;resize:vertical}
+.hint{font-size:11px;color:#8a9999}
+.btn{border:1px solid var(--border);border-radius:7px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.btn-primary{background:var(--accent-teal);border-color:var(--accent-teal);color:white}
+.btn-primary:hover{background:#084843}
+.message{display:none;padding:12px 15px;border-radius:8px;margin-bottom:15px;font-size:13px;font-weight:700}
+.message.success{display:block;color:#17643d;background:#e6f5ec}
+.message.error{display:block;color:#a52a2a;background:#fdeaea}
+.sticky-footer{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:min(1050px,calc(100% - 30px));background:#0e2a28;color:white;padding:12px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:15px;z-index:10;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.footer-status{font-size:12px}
+.footer-actions{display:flex;gap:10px}
+.btn-save{background:var(--accent-orange);border:none;color:white}
+.btn-ghost{background:transparent;color:white;border-color:rgba(255,255,255,.3)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+.sidebar{position:static}
+.grid-2{grid-template-columns:1fr}
+.sticky-footer{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+<div class="header-container">
+    <div class="logo">
+        <img src="img/logo.png" alt="Open Doors">
+        <span>Open Doors</span>
+    </div>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="ezz/jobs.html">الوظائف</a></li>
+            <li><a href="Company-Dashboard.html">لوحة الشركة</a></li>
+            <li><a href="Order-Management.html">إدارة الطلبات</a></li>
+        </ul>
+    </nav>
+</div>
+</header>
+
+<main class="page-container">
+<h1 class="page-title">تعديل ملف الشركة</h1>
+<p class="page-subtitle">حدّث بيانات شركتك حتى يتمكن المتقدمون من التعرف على نشاطك والتواصل معك.</p>
+
+<div id="pageMessage" class="message"></div>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="card">
+        <div class="completion-label">اكتمال الملف الشخصي</div>
+        <div class="completion-value" id="completionValue">0%</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="completion-note" id="completionNote">أكمل بيانات شركتك لرفع نسبة الاكتمال.</div>
+    </div>
+
+    <nav class="card">
+        <ul class="side-nav">
+            <li><a href="#identity">هوية الشركة</a></li>
+            <li><a href="#contact">بيانات التواصل</a></li>
+            <li><a href="#description">نبذة عن الشركة</a></li>
+            <li><a href="#password">تغيير كلمة المرور</a></li>
+        </ul>
+    </nav>
+</aside>
+
+<div class="sections">
+
+<form id="companyForm" class="card">
+
+<section id="identity">
+<h2 class="section-title">هوية الشركة</h2>
+<div class="grid-2">
+    <div class="field">
+        <label for="company_name">اسم الشركة *</label>
+        <input type="text" id="company_name" required placeholder="اسم الشركة">
+    </div>
+    <div class="field">
+        <label for="industry">مجال العمل *</label>
+        <input type="text" id="industry" required placeholder="مثال: تقنية المعلومات">
+    </div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">بيانات التواصل</h2>
+<div class="grid-2">
+    <div class="field">
+        <label for="contact_phone">رقم التواصل</label>
+        <input type="tel" id="contact_phone" placeholder="+970...">
+    </div>
+    <div class="field">
+        <label for="website">الموقع الإلكتروني</label>
+        <input type="url" id="website" placeholder="https://example.com">
+    </div>
+    <div class="field" style="grid-column:1/-1">
+        <label for="address">عنوان الشركة</label>
+        <input type="text" id="address" placeholder="المدينة والعنوان">
+    </div>
+</div>
+</section>
+
+<section id="description">
+<h2 class="section-title">نبذة عن الشركة</h2>
+<div class="field">
+    <label for="descriptionInput">وصف الشركة</label>
+    <textarea id="descriptionInput" placeholder="اكتب نبذة تعريفية عن الشركة ونشاطها..."></textarea>
+    <span class="hint">اكتب نبذة واضحة تساعد الخريجين على التعرف على شركتك.</span>
+</div>
+</section>
+
+<button type="submit" id="saveProfileButton" class="btn btn-primary">حفظ بيانات الشركة</button>
+</form>
+
+<form id="passwordForm" class="card">
+<section id="password">
+<h2 class="section-title">تغيير كلمة المرور</h2>
+<div class="field">
+    <label for="old_password">كلمة المرور الحالية</label>
+    <input type="password" id="old_password" autocomplete="current-password" required>
+</div>
+<div class="field">
+    <label for="new_password">كلمة المرور الجديدة</label>
+    <input type="password" id="new_password" autocomplete="new-password" required>
+</div>
+<div class="field">
+    <label for="confirm_password">تأكيد كلمة المرور الجديدة</label>
+    <input type="password" id="confirm_password" autocomplete="new-password" required>
+</div>
+<button type="submit" id="passwordButton" class="btn btn-primary">تغيير كلمة المرور</button>
+</section>
+</form>
+
+</div>
+</div>
+</main>
+
+<div class="sticky-footer">
+<span class="footer-status" id="footerStatus">جارٍ تحميل بيانات الشركة...</span>
+<div class="footer-actions">
+    <button type="button" class="btn btn-ghost" id="backButton">العودة للوحة الشركة</button>
+    <button type="button" class="btn btn-save" id="footerSaveButton">حفظ التغييرات</button>
+</div>
+</div>
+
+<script>
+const API_BASE = "http://127.0.0.1:8000/api/accounts";
+const token = localStorage.getItem("openDoorsToken");
+
+const companyForm = document.getElementById("companyForm");
+const passwordForm = document.getElementById("passwordForm");
+const pageMessage = document.getElementById("pageMessage");
+const footerStatus = document.getElementById("footerStatus");
+const saveButton = document.getElementById("saveProfileButton");
+const passwordButton = document.getElementById("passwordButton");
+
+const trackedFields = [
+    "company_name",
+    "industry",
+    "website",
+    "address",
+    "description",
+    "contact_phone"
+];
+
+function showMessage(message,type="success"){
+    pageMessage.textContent=message;
+    pageMessage.className="message "+type;
+    pageMessage.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function clearMessage(){
+    pageMessage.textContent="";
+    pageMessage.className="message";
+}
+
+async function apiRequest(url,options={}){
+    const headers={
+        "Authorization":"Token "+token,
+        ...(options.body?{"Content-Type":"application/json"}:{}),
+        ...options.headers
+    };
+
+    const response=await fetch(API_BASE+url,{...options,headers});
+    let data={};
+
+    try{data=await response.json()}catch{data={}}
+
+    if(response.status===401){
+        localStorage.removeItem("openDoorsToken");
+        localStorage.removeItem("openDoorsUserType");
+        window.location.href="from.html";
+        throw new Error("انتهت جلسة الدخول. يرجى تسجيل الدخول مجدداً.");
+    }
+
+    if(!response.ok){
+        let message=data.message||data.detail||"حدث خطأ أثناء تنفيذ الطلب.";
+        if(typeof message!=="string") message=JSON.stringify(message);
+        throw new Error(message);
+    }
+
+    return data;
+}
+
+function updateCompletion(){
+    let filled=0;
+
+    trackedFields.forEach(field=>{
+        const element=document.getElementById(
+            field==="description"?"descriptionInput":field
+        );
+        if(element&&element.value.trim()!=="") filled++;
+    });
+
+    const percentage=Math.round((filled/trackedFields.length)*100);
+
+    document.getElementById("completionValue").textContent=percentage+"%";
+    document.getElementById("progressFill").style.width=percentage+"%";
+
+    document.getElementById("completionNote").textContent=
+        percentage===100
+        ?"ممتاز! جميع بيانات الشركة مكتملة."
+        :"أكملت "+filled+" من "+trackedFields.length+" حقول.";
+
+    return percentage;
+}
+
+function getCompanyFormData(){
+    return {
+        company_name:document.getElementById("company_name").value.trim(),
+        industry:document.getElementById("industry").value.trim(),
+        website:document.getElementById("website").value.trim(),
+        address:document.getElementById("address").value.trim(),
+        description:document.getElementById("descriptionInput").value.trim(),
+        contact_phone:document.getElementById("contact_phone").value.trim()
+    };
+}
+
+function fillCompanyForm(data){
+    trackedFields.forEach(field=>{
+        const element=document.getElementById(
+            field==="description"?"descriptionInput":field
+        );
+        element.value=data[field]||"";
+    });
+    updateCompletion();
+}
+
+async function loadCompanyProfile(){
+    try{
+        if(!token){
+            window.location.href="from.html";
+            return;
+        }
+
+        footerStatus.textContent="جارٍ تحميل بيانات الشركة...";
+        const profile=await apiRequest("/me/");
+
+        if(profile.user_type!=="company"){
+            alert("هذه الصفحة مخصصة لحسابات الشركات فقط.");
+            window.location.href="from.html";
+            return;
+        }
+
+        fillCompanyForm(profile);
+        footerStatus.textContent="تم تحميل بيانات الشركة بنجاح.";
+
+    }catch(error){
+        showMessage(error.message,"error");
+        footerStatus.textContent="تعذر تحميل بيانات الشركة.";
+    }
+}
+
+async function saveCompanyProfile(){
+    clearMessage();
+
+    const data=getCompanyFormData();
+
+    if(!data.company_name||!data.industry){
+        showMessage("يرجى إدخال اسم الشركة ومجال العمل.","error");
+        return;
+    }
+
+    if(data.website){
+        try{
+            const websiteUrl=new URL(data.website);
+            if(!["http:","https:"].includes(websiteUrl.protocol)) throw new Error();
+        }catch{
+            showMessage("يرجى إدخال رابط موقع إلكتروني صحيح يبدأ بـ https:// أو http://.","error");
+            return;
+        }
+    }
+
+    saveButton.disabled=true;
+    footerStatus.textContent="جارٍ حفظ التعديلات...";
+
+    try{
+        const result=await apiRequest("/company/update/",{
+            method:"PUT",
+            body:JSON.stringify(data)
+        });
+
+        updateCompletion();
+        showMessage(result.message||"تم تحديث بيانات الشركة بنجاح.","success");
+        footerStatus.textContent="تم حفظ جميع التعديلات بنجاح.";
+
+    }catch(error){
+        showMessage(error.message,"error");
+        footerStatus.textContent="تعذر حفظ التعديلات.";
+    }finally{
+        saveButton.disabled=false;
+    }
+}
+
+companyForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    await saveCompanyProfile();
+});
+
+document.getElementById("footerSaveButton").addEventListener("click",saveCompanyProfile);
+
+document.getElementById("backButton").addEventListener("click",()=>{
+    window.location.href="Company-Dashboard.html";
+});
+
+companyForm.addEventListener("input",()=>{
+    updateCompletion();
+    footerStatus.textContent="توجد تغييرات قد تحتاج إلى الحفظ.";
+});
+
+passwordForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    clearMessage();
+
+    const old_password=document.getElementById("old_password").value;
+    const new_password=document.getElementById("new_password").value;
+    const confirm_password=document.getElementById("confirm_password").value;
+
+    if(new_password!==confirm_password){
+        showMessage("كلمة المرور الجديدة وتأكيدها غير متطابقين.","error");
+        return;
+    }
+
+    passwordButton.disabled=true;
+
+    try{
+        const result=await apiRequest("/change-password/",{
+            method:"POST",
+            body:JSON.stringify({old_password,new_password,confirm_password})
+        });
+
+        if(result.token){
+            localStorage.setItem("openDoorsToken",result.token);
+        }
+
+        passwordForm.reset();
+        showMessage(result.message||"تم تغيير كلمة المرور بنجاح.","success");
+
+    }catch(error){
+        showMessage(error.message,"error");
+    }finally{
+        passwordButton.disabled=false;
+    }
+});
+
+loadCompanyProfile();
+</script>
+
+</body>
+</html>
+```

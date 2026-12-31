@@ -1,524 +1,1584 @@
 
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Open Doors</title>
-        <style>
-            *{
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Doors — لوحة تحكم الخريج</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f6f8fb;
+            --bg-surface: #ffffff;
+            --bg-surface-hover: #eef3f8;
+            --bg-header: #ffffff;
+            --border-card: #dce4ec;
+            --text-primary: #000000;
+            --accent-orange: #e68a1e;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+        }
+
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            
         }
+
         html, body {
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
-        
-}
-        body{
-            background-color: #0c172c;
-            font-family: 'Cairo', sans-serif;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: "Cairo", Arial, sans-serif;
         }
+
+        a {
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
         header {
-            background-color: white;
-            height: 80px;
+            background-color: var(--bg-header);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-card);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        .container{
+
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 10px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 90px;
+            height: auto;
+            display: block;
+            position: relative;
+            right: 50px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            position: relative;
+            left: 140px;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-orange);
+        }
+
+        .btn-contact {
+            background-color: #ffffff;
+            color: var(--text-primary);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid #000000;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* =================================
+           جرس الإشعارات
+        ================================= */
+
+        .notification-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-bell {
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            background: #ffffff;
+            color: #072138;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .notification-bell:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--accent-orange);
+        }
+
+        .notification-bell svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -7px;
+            left: -7px;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 20px;
+            background: #e64b3c;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .notification-count.hidden {
+            display: none;
+        }
+
+        .notification-dropdown {
+            position: absolute;
+            top: 53px;
+            left: 0;
+            width: 350px;
+            max-width: calc(100vw - 30px);
+            background: white;
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+            display: none;
+            overflow: hidden;
+            z-index: 200;
+        }
+
+        .notification-dropdown.show {
+            display: block;
+            animation: notificationFade 0.2s ease;
+        }
+
+        @keyframes notificationFade {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notification-heading {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .notification-heading h3 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #072138;
+        }
+
+        .mark-all-btn {
+            border: none;
+            background: transparent;
+            color: #d47a13;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mark-all-btn:hover {
+            text-decoration: underline;
+        }
+
+        .notification-list {
+            max-height: 370px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #edf0f4;
+            background: white;
+            padding: 13px 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            text-align: right;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f7f9fc;
+        }
+
+        .notification-item.unread {
+            background: #fff9ef;
+        }
+
+        .notification-item.unread:hover {
+            background: #fff3df;
+        }
+
+        .notification-icon {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 50%;
+            background: #fff0d9;
+            color: #c87915;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-content h4 {
+            font-size: 13px;
+            font-weight: 800;
+            color: #072138;
+            margin-bottom: 4px;
+        }
+
+        .notification-content p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #4b5563;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-date {
+            display: block;
+            font-size: 10px;
+            color: #9299a3;
+            margin-top: 5px;
+        }
+
+        .notification-dot {
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            border-radius: 50%;
+            background: #e68a1e;
+            margin-top: 6px;
+        }
+
+        .notification-empty {
+            padding: 30px 15px;
+            text-align: center;
+            color: #818b98;
+            font-size: 13px;
+        }
+
+        .notification-footer {
+            border-top: 1px solid var(--border-card);
+            padding: 10px;
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .notification-loading {
+            padding: 22px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .dashboard-shell {
+            max-width: 1360px;
+            margin: 24px auto 40px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 255px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .sidebar {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px 16px;
+            position: sticky;
+            top: 96px;
+        }
+
+        .sidebar h3 {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            padding: 0 10px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            border: none;
+            border-right: 3px solid transparent;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background-color: var(--bg-surface-hover);
+            border-right-color: var(--accent-orange);
+        }
+
+        .nav-btn img {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .Pargraph {
+            color: var(--text-primary);
+            font-size: 14px;
+            margin-top: -12px;
+        }
+
+        .boxs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stat-card p {
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stat-card h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .stat-card img {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+
+        .parts {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .panel-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .panel-header h1 {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .img_bell {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .update-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .update-item:last-child {
+            border-bottom: none;
+        }
+
+        .update-item img {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .update-item p {
+            font-size: 13.5px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .update-sub {
+            font-size: 12px;
+            color: var(--text-primary);
+            margin-top: 2px;
+        }
+
+        .profile-desc {
+            font-size: 13.5px;
+            color: var(--text-primary);
+            line-height: 1.65;
+        }
+
+        .progress-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-right: 30px;
-
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
         }
-        .logo{
-            display: flex;
+
+        .progress-percent-text {
+            color: var(--accent-orange);
+            font-weight: 800;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 11px;
+            background-color: #e4ebf2;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-orange) 0%, #48a7d4 100%);
+            transition: width 0.4s ease;
+        }
+
+        .profile-percent {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .btn-outline-light {
+            display: inline-flex;
             align-items: center;
-            
+            justify-content: center;
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: background-color 0.2s;
         }
-        .logo h1{
-            font-size: 30px;
-            font-family: 'Almarai', sans-serif; 
-            font-weight: bold;
-            color: black;
-            margin-top: 17px;
-            position: relative;
-            left: 1220px;
-        }
-        .logo img{
-            width: 110px;
-            position: relative;
-            left: 1245px;
-            top: 10px;
-        }
-        nav{
-                padding-right: 150px;
 
+        .btn-outline-light:hover {
+            background-color: var(--bg-surface-hover);
         }
-        nav li {
-                list-style: none;
-                padding-left: 40px;
-                font-size: 20px;
-                margin-top: 22px;
-                
-        }
-        nav ul {
-            display: flex;
-            
-        }
-        li a{
-            display: flex;
-            color: #000;
-            text-decoration: none;
-            font-weight: bold;
-            
-        }
-        
-        .btn-contact {
-        background-color: blue;
-        color: #ffffff;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 1350px;
-    }
-    .btn-contact:hover {
-    background-color: #4d7ded;
-    }
-    a {
-            display: flex;
-            text-decoration: none;
-            font-weight: bold;
-            
-        }
-    .sidebar{
-        background-color: #10213a;
-        width: 250px;
-        height: 90vh;
-        position: relative;
-        left: 1270px;
-        text-align: right;
-        border-radius: 25px;
-        z-index: 9999;
-    }
 
-    h3{
-        color: #9eacc4;
-        padding: 45px;
-        position: relative;
-        top: 35px;
-    }
-    button{
-        border: none;
-        width: 75%;
-        background-color: #10213a;
-        padding: 12px 18px;
-        border-radius: 15px;
-        position: relative;
-        top: 20px;
-        left: -60px;
-        border-right:solid 2px orange ;
-    }
-    button:hover{
-        background-color: #344367;
-    }
-    
-    button a {
-        position: relative;
-        left: 80px;
-        color: white;
-        font-size: 17px;
-    }
-        button .a_one{
-        position: relative;
-        left: 60px;
-        top: 2px;
-    }
-    .sidebar img{
-        width: 17px;
-        position: absolute;
-        z-index: 2;
-        position: relative;
-        left: 120px;
-        top: 22px;
-    }
-    .b-one{
-        margin-bottom: 15px;
-    }
-    .h1{
-        color: white;
-        position: relative;
-        top: -600px;
-        text-align: right;
-        left: -300px;
-    }
-    .Pargraph{
-        color: rgb(112, 111, 111);
-        position: relative;
-        top: -585px;
-        text-align: right;
-        left: -300px;
-        font-size: 14px;
-    }
-    .boxs{
-        position: relative;
-        top: -555px;
-        left: 1100px;
-        display: flex;
+        @media (max-width: 1120px) {
+            .boxs {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
 
-    }
-    .box-one {
-        background-color: #16253c;
-        width: 300px;
-        position: relative;
-        left: -170px;
-        border-radius: 15px;
-    }
-    .box-one p{
-        position: relative;
-        right: -100px;
-        top: 24px;
-        color: rgb(163, 163, 163);
-    }
-    .box-one img{
-        width: 30px;
-        position: relative;
-        top: -15px;
-        left: 230px;
-    }
-    .box-one h2{
-        position: relative;
-        right: -160px;
-        top: 25px;
-        color: white;
-    }
-    .box-two {
-        background-color: #16253c;
-        width: 300px;
-        position: relative;
-        left: -775px;
-        border-radius: 15px;
-    }
-    .box-two p{
-        position: relative;
-        right: -130px;
-        top: 28px;
-        color: rgb(163, 163, 163);
-    }
-    .box-two img{
-        position: relative;
-        top: -12px;
-        left: 230px;
-    }
-    .box-two h2{
-        position: relative;
-        right: -190px;
-        top: 27px;
-        color: white;
-    }
-    .box-three {
-        background-color: #16253c;
-        width: 300px;
-        position: relative;
-        left: -1380px;
-        border-radius: 15px;
-    }
-    .box-three p{
-        position: relative;
-        right: -130px;
-        top: 28px;
-        color: rgb(163, 163, 163);
-    }
-    .box-three img{
-        position: relative;
-        top: -15px;
-        left: 230px;
-    }
-    .box-three h2{
-        position: relative;
-        right: -180px;
-        top: 27px;
-        color: white;
-    }
-    .box-four {
-        background-color: #16253c;
-        width: 300px;
-        position: relative;
-        left: -1985px;
-        border-radius: 15px;
-    }
-    .box-four p{
-        position: relative;
-        right: -130px;
-        top: 28px;
-        color: rgb(163, 163, 163);
-    }
-    .box-four img{
-        position: relative;
-        top: -15px;
-        left: 230px;
-    }
-    .box-four h2{
-        position: relative;
-        right: -180px;
-        top: 27px;
-        color: white;
-    }
-    .parts{
-        position: relative;
-        top: 80px;
-        display: flex;
-    }
-    .part-one{
-        width: 200px;
-        height: 50vh;
-        background-color: #16253c;
-        position: relative;
-        top: -620px;
-        left: 1030px;
-        border-radius: 15px;
-        text-align: right;
-        
-    }
-    .part-one h1{
-        margin-bottom: 30px;
-        color: white;
-        position: relative;
-        right: 20px;
-        top: 8px;
-    }
-    .part-one img {
-        width: 10px;
-        position: relative;
-        top: -5px;
-        left: -15px;
-    }
-    .part-one .img_bell{
-        width: 20px;
-        position: relative;
-        top: -70px;
-        left: -135px;
-    }
-    .part-one p {
-        width: 90px;
-        position: relative;
-        top: -33px;
-        left: 55px;
-        color: rgb(163, 163, 163);
-        font-family: Arial, Helvetica, sans-serif;
-    }
-    hr{
-        width: 100px;
-        position: relative;
-        left: 55px;
-        top: -18px;
-    }
-    .part-two{
-        width: 200px;
-        height: 50vh;
-        background-color: #16253c;
-        position: relative;
-        top: -620px;
-        left: 600px;
-        border-radius: 15px;
-        text-align: right;
-        
-    }
-    .part-two h1{
-        margin-bottom: 70px;
-        color: white;
-        position: relative;
-        right: 20px;
-        top: 8px;
-    }
-    .part-two h2{
-        color: white;
-        position: relative;
-        top: -35px;
-        right: 20px;
-        margin-top: 10px;
-        margin-bottom: 5px;
-    }
-    .part-two p {
-        width: 90px;
-        position: relative;
-        top: -33px;
-        left: 85px;
-        color: rgb(163, 163, 163);
-        font-family: Arial, Helvetica, sans-serif;
-    }
-    .part-three{
-        width: 300px;
-        height: 50vh;
-        background-color: #16253c;
-        position: relative;
-        top: -620px;
-        left: 80px;
-        border-radius: 15px;
-        text-align: right;
-        
-    }
-    .part-three h1{
-        margin-bottom: 30px;
-        color: white;
-        position: relative;
-        right: 20px;
-        top: 8px;
-    }
-    .part-three img {
-        width: 15px;
-        position: relative;
-        top: -37px;
-        left: -25px;
-    }
-    .part-three p {
-        
-        position: relative;
-        top: -55px;
-        right: 55px;
-        color: rgb(163, 163, 163);
-        font-family: Arial, Helvetica, sans-serif;
-    }
-    .progress-container {
-        margin-bottom: 35px;
-        position: relative;
-        top: -15px;
-        left: 60px;
-        width: 110px; 
-        height: 11px;
-        background-color: rgba(255, 255, 255, 0.15);
-        border-radius: 50px; 
-        overflow: hidden;
-        display: flex;
-        justify-content: flex-end; 
+            .parts {
+                grid-template-columns: 1fr;
+            }
         }
-    .progress-fill {
-        height: 100%;
-        border-radius: 50px; 
-        background: linear-gradient(90deg, #f38831 0%, #48a7d4 100%); 
-        transition: width 0.4s ease; 
-        }
-    .part-three hr{
-        margin-top: 15px;
-        width: 230px;
-        position: relative;
-        left: 50px;
-        top: -55px;
-    }
-    .part-three a{
-        width: 100px;
-        background-color: #20334d;
-        border: solid 1px white;
-        color: #ffffff;
-        text-align: center;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        top: -90px;
-        left: 10px;
-    }
-        </style>
-    </head>
-    <body>
-        <header >
-        
-            <div class="container">
-                <div class="logo">
-                    <img src="img/logo.png" alt="" class="logo_img">
-                    <h1 class="logo">Open Doors</h1>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
-                    <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
-                    <li><a href="ezz/companies.html">للشركات</a></li>
-                    <li><a href="ezz/jobs.html">الوظائف</a></li>
-                    <li><a href="index.html">الرئيسية</a></li>
-                </ul>
-            </nav>
-                <a href="from.html" class="btn-contact">تسجيل دخول</a>
 
-            </div>
-        </header>
-        <div class="sidebar">
-            <h3>مساحة الخريج</h3>
-            <img src="img/layout-dashboard.png" alt="">
-            <button class="b-one"><a href="#" class="a_one">لوحة التحكم</a></button> <br>
-            <img src="img/briefcase-business.png" alt="">
-            <button class="b-one"><a href="ezz/jobs.html">الوظائف</a></button><br>
-            <img src="img/clipboard-list.png" alt="">
-            <button class="b-one"><a href="Requests.html">طلباتي</a></button><br>
-            <img src="img/house.png" alt="">
-            <button class="b-one"><a href="index.html">الرئيسية</a></button>
+        @media (max-width: 860px) {
+            .dashboard-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .container {
+                justify-content: center;
+            }
+
+            .logo img,
+            .logo h1 {
+                position: static;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .notification-dropdown {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 12px;
+                gap: 12px;
+            }
+
+            .notification-dropdown {
+                width: 310px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+
+        <div class="logo">
+            <img src="img/logo.png" alt="Open Doors">
+            <h1><a href="index.html">Open Doors</a></h1>
         </div>
+
+        <nav aria-label="التنقل الرئيسي">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="ezz/jobs.html">الوظائف</a></li>
+                <li><a href="ezz/companies.html">للشركات</a></li>
+                <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+            </ul>
+        </nav>
+
+        <!-- جرس الإشعارات -->
+        <div class="notification-wrapper" id="notificationWrapper">
+
+            <button
+                type="button"
+                class="notification-bell"
+                id="notificationBell"
+                aria-label="الإشعارات"
+                aria-expanded="false"
+                title="الإشعارات">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+
+                <span class="notification-count hidden"
+                      id="notificationCount">0</span>
+            </button>
+
+            <div class="notification-dropdown" id="notificationDropdown">
+
+                <div class="notification-heading">
+                    <h3>الإشعارات</h3>
+
+                    <button
+                        type="button"
+                        class="mark-all-btn"
+                        id="markAllNotifications">
+                        تعليم الكل كمقروء
+                    </button>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+                    <div class="notification-loading">
+                        جارٍ تحميل الإشعارات...
+                    </div>
+                </div>
+
+                <div class="notification-footer">
+                    يتم تحديث الإشعارات تلقائيًا
+                </div>
+
+            </div>
+        </div>
+
+        <a href="from.html" class="btn-contact">تسجيل الخروج</a>
+
+    </div>
+</header>
+
+<div class="dashboard-shell">
+
+    <aside class="sidebar">
+        <h3>مساحة الخريج</h3>
+
+        <div class="sidebar-nav">
+
+            <button type="button" class="nav-btn active"
+                    onclick="location.href='Graduated_panel.html'">
+                <img src="img/layout-dashboard.png" alt="">
+                <span>لوحة التحكم</span>
+            </button>
+
+            <button type="button" class="nav-btn"
+                    onclick="location.href='ezz/jobs.html'">
+                <img src="img/briefcase-business.png" alt="">
+                <span>الوظائف</span>
+            </button>
+
+            <button type="button" class="nav-btn"
+                    onclick="location.href='Requests.html'">
+                <img src="img/clipboard-list.png" alt="">
+                <span>طلباتي</span>
+            </button>
+
+            <button type="button" class="nav-btn"
+                    onclick="location.href='index.html'">
+                <img src="img/house.png" alt="">
+                <span>الرئيسية</span>
+            </button>
+
+        </div>
+    </aside>
+
+    <main class="main-content">
+
         <h1 class="h1">لوحة تحكم الخريج</h1>
+
         <p class="Pargraph">تابع رحلتك المهنية واكتشف ما ينتظرك</p>
+
         <div class="boxs">
-            <div class="box-one">
-                <p>اكتمال الملف الشخصي</p>
-                <h2>75%</h2>
+
+            <div class="stat-card box-one">
+                <div>
+                    <p>اكتمال الملف الشخصي</p>
+                    <h2>—</h2>
+                </div>
                 <img src="img/user-round.png" alt="">
             </div>
-            <div class="box-two">
-                <p>المقابلات القادمة</p>
-                <h2>2</h2>
+
+            <div class="stat-card box-two">
+                <div>
+                    <p>المقابلات القادمة</p>
+                    <h2>—</h2>
+                </div>
                 <img src="img/calendar-days.png" alt="">
             </div>
-            <div class="box-three">
-                <p>الطلبات المقدمة</p>
-                <h2>4</h2>
+
+            <div class="stat-card box-three">
+                <div>
+                    <p>الطلبات المقدمة</p>
+                    <h2>—</h2>
+                </div>
                 <img src="img/clipboard.png" alt="">
             </div>
-            <div class="box-four">
-                <p>الوظائف المتاحة</p>
-                <h2>6</h2>
+
+            <div class="stat-card box-four">
+                <div>
+                    <p>الوظائف المتاحة</p>
+                    <h2>—</h2>
+                </div>
                 <img src="img/briefcase.png" alt="">
             </div>
-        </div>
-        <div class="parts">
-            <div class="part-one">
-                <h1>أحدث 
-                    <br>التحديثات</h1><img src="img/bell.png" alt="" class="img_bell">
-                <img src="img/circle-check.png" alt="">
-                <p>تمت مراجعة طلبك لدى شركة الأفق</p>
-                <hr>
-                <img src="img/clipboard.png" alt="">
-                <p>فرصة جديد في مجال التصميم</p>
-                <hr>
-                <img src="img/building-complex.png" alt="">
-                <p>تذكير بموعد المقلابلات القادمة</p>
-                <hr>
-            </div>
-            <div class="part-two">
-                <h1>ملفك 
-                    <br>الشخصي</h1>
-                <p>لقد قطعت شوطا رائعا في تجهيز ملفك</p>
-                <div class="progress-container">
-                    <div class="progress-fill" style="width: 75%;"></div>
-                </div>
-                <h2>مكتمل % 75</h2>
-                <p>اضف مهارتك وخبراتك للتقديم صورة اوضح عنك</p>
-                
-            </div>
-            <div class="part-three">
-                <h1> المقابلات 
-                    <br>القادمة</h1>
-                <a href="Requests.html">عرض طلباتي</a>
-                <img src="img/building-complex.png" alt="">
-                <p>شركة الأفق _ مقابلة تعريفية</p>
-                <hr>
-                <img src="img/building-complex.png" alt="">
-                <p>شركة المستقبل _ مقابلة تقنية</p>
-                <hr>
-                
-            </div>
+
         </div>
 
-    </body>
-    </html>
+        <div class="parts">
+
+            <section class="panel-card part-one">
+                <div class="panel-header">
+                    <h1>أحدث التحديثات</h1>
+                    <img src="img/bell.png" alt="" class="img_bell">
+                </div>
+
+                <p class="profile-desc">جارٍ تحميل التحديثات...</p>
+            </section>
+
+            <section class="panel-card part-two">
+
+                <div class="panel-header">
+                    <h1>ملفك الشخصي</h1>
+                </div>
+
+                <p class="profile-desc">تابع اكتمال بيانات ملفك الشخصي.</p>
+
+                <div class="progress-header">
+                    <span>نسبة الاكتمال</span>
+                    <span class="progress-percent-text" id="progressPercentText">—</span>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+
+                <h2 class="profile-percent">مكتمل —</h2>
+
+                <p class="profile-desc">
+                    أضف مهاراتك وخبراتك لتقديم صورة أوضح عنك.
+                </p>
+
+                <a href="edit-graduate-profile.html"
+                   class="btn-outline-light"
+                   style="margin-top: auto;">
+                    تعديل الملف الشخصي
+                </a>
+
+            </section>
+
+            <section class="panel-card part-three">
+
+                <div class="panel-header">
+                    <h1>المقابلات القادمة</h1>
+                    <a href="Requests.html" class="btn-outline-light">عرض طلباتي</a>
+                </div>
+
+                <p class="profile-desc">
+                    لا توجد معلومات عن المقابلات القادمة حاليًا.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+"use strict";
+
+const API = "http://127.0.0.1:8000/api/accounts/";
+const token = localStorage.getItem("openDoorsToken");
+
+let currentProfile = null;
+let notificationRefreshTimer = null;
+
+document.body.style.visibility = "hidden";
+
+// =====================================
+// توجيه الحساب حسب نوعه
+// =====================================
+
+function redirectByUserType(userType) {
+
+    const dashboards = {
+        graduate: "Graduated_panel.html",
+        company: "Company-Dashboard.html",
+        admin: "The-Platform.html"
+    };
+
+    const destination = dashboards[userType];
+
+    if (destination) {
+        window.location.replace(destination);
+    } else {
+        localStorage.removeItem("openDoorsToken");
+        localStorage.removeItem("openDoorsUserType");
+        window.location.replace("from.html");
+    }
+}
+
+// =====================================
+// طلب بيانات من الخادم
+// =====================================
+
+async function getData(endpoint) {
+
+    const response = await fetch(API + endpoint, {
+        headers: {
+            "Authorization": "Token " + token,
+            "Accept": "application/json"
+        }
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("استجابة الخادم غير صالحة.");
+    }
+
+    if (!response.ok) {
+
+        const error = new Error(
+            data.detail || data.message || "فشل تحميل البيانات."
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
+}
+
+// =====================================
+// البحث عن قيمة داخل كائن البيانات
+// =====================================
+
+function findValue(obj, keys) {
+
+    if (!obj || typeof obj !== "object") return "";
+
+    for (const key of keys) {
+
+        if (
+            obj[key] !== undefined &&
+            obj[key] !== null &&
+            obj[key] !== ""
+        ) {
+            return obj[key];
+        }
+    }
+
+    for (const value of Object.values(obj)) {
+
+        if (value && typeof value === "object") {
+
+            const result = findValue(value, keys);
+
+            if (result !== "") return result;
+        }
+    }
+
+    return "";
+}
+
+// =====================================
+// تحويل استجابة القوائم إلى مصفوفة
+// =====================================
+
+function toArray(data) {
+
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data.results)) return data.results;
+    if (Array.isArray(data.applications)) return data.applications;
+    if (Array.isArray(data.jobs)) return data.jobs;
+
+    return [];
+}
+
+// =====================================
+// حماية النصوص عند عرضها في HTML
+// =====================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// =====================================
+// حساب نسبة اكتمال الملف
+// =====================================
+
+function calculateProfileCompletion(profile) {
+
+    if (
+        profile.profile_completion !== undefined &&
+        profile.profile_completion !== null &&
+        profile.profile_completion !== "" &&
+        Number.isFinite(Number(profile.profile_completion))
+    ) {
+
+        return Math.max(
+            0,
+            Math.min(100, Math.round(Number(profile.profile_completion)))
+        );
+    }
+
+    const fields = [
+        "full_name",
+        "email",
+        "university",
+        "major",
+        "educational_level",
+        "graduation_year",
+        "phone",
+        "address",
+        "skills",
+        "bio",
+        "linkedin_url",
+        "portfolio_url",
+        "profile_image",
+        "resume"
+    ];
+
+    const completed = fields.filter(field => {
+
+        const value = profile[field];
+
+        if (Array.isArray(value)) {
+            return value.length > 0;
+        }
+
+        if (typeof value === "string") {
+            return value.trim() !== "";
+        }
+
+        return value !== undefined && value !== null && value !== "";
+    }).length;
+
+    return Math.round((completed / fields.length) * 100);
+}
+
+// =====================================
+// تحديث النسبة في جميع عناصر الصفحة
+// =====================================
+
+function updateProfileCompletion(profile) {
+
+    const percentage = calculateProfileCompletion(profile);
+
+    document.querySelector(".box-one h2").textContent =
+        percentage + "%";
+
+    document.querySelector(".progress-fill").style.width =
+        percentage + "%";
+
+    document.querySelector(".part-two h2").textContent =
+        "مكتمل " + percentage + "%";
+
+    document.getElementById("progressPercentText").textContent =
+        percentage + "%";
+}
+
+// =====================================
+// تحميل لوحة الخريج
+// =====================================
+
+async function loadGraduateDashboard() {
+
+    try {
+
+        const [applicationsData, jobsData] = await Promise.all([
+            getData("my-applications/"),
+            getData("jobs/")
+        ]);
+
+        const applications = toArray(applicationsData);
+        const jobs = toArray(jobsData);
+
+        const profile = currentProfile;
+
+        const name = findValue(profile, ["full_name", "name"]);
+        const university = findValue(profile, ["university"]);
+        const major = findValue(profile, ["major"]);
+
+        if (name) {
+
+            document.querySelector(".h1").textContent =
+                "مرحبًا " + name;
+        }
+
+        document.querySelector(".Pargraph").textContent =
+            university && major
+                ? university + " - " + major
+                : "تابع رحلتك المهنية واكتشف ما ينتظرك";
+
+        updateProfileCompletion(profile);
+
+        document.querySelector(".box-three h2").textContent =
+            applications.length;
+
+        document.querySelector(".box-four h2").textContent =
+            jobs.length;
+
+        document.querySelector(".box-two h2").textContent = "—";
+
+        // أحدث الطلبات
+        const updates = applications.slice(0, 3);
+        const updatesBox = document.querySelector(".part-one");
+
+        updatesBox.innerHTML = `
+            <div class="panel-header">
+                <h1>أحدث التحديثات</h1>
+                <img src="img/bell.png" alt="" class="img_bell">
+            </div>
+
+            ${
+                updates.length
+                ? updates.map(app => {
+
+                    const appStatus = app.status || "pending";
+
+                    const statusText = {
+                        pending: "طلبك قيد المراجعة",
+                        accepted: "تم قبول طلبك",
+                        rejected: "تم رفض طلبك"
+                    }[appStatus] || "تحديث على طلبك";
+
+                    const jobTitle =
+                        app.job_title ||
+                        (app.job && app.job.title) ||
+                        "طلب توظيف";
+
+                    return `
+                        <div class="update-item">
+                            <img src="img/circle-check.png" alt="">
+                            <div>
+                                <p>${escapeHTML(statusText)}</p>
+                                <div class="update-sub">
+                                    ${escapeHTML(jobTitle)}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                }).join("")
+                : `
+                    <p class="profile-desc"
+                       style="text-align:center;padding:16px 0;">
+                        لا توجد طلبات توظيف حتى الآن.
+                    </p>
+                `
+            }
+        `;
+
+    } catch (error) {
+
+        console.error("Dashboard Error:", error);
+
+        document.querySelector(".Pargraph").textContent =
+            "تعذر تحميل البيانات. حاول تحديث الصفحة.";
+    }
+}
+
+
+// =====================================
+// نظام الإشعارات
+// =====================================
+
+const notificationBell =
+    document.getElementById("notificationBell");
+
+const notificationDropdown =
+    document.getElementById("notificationDropdown");
+
+const notificationCount =
+    document.getElementById("notificationCount");
+
+const notificationList =
+    document.getElementById("notificationList");
+
+const markAllNotifications =
+    document.getElementById("markAllNotifications");
+
+const notificationWrapper =
+    document.getElementById("notificationWrapper");
+
+let notificationsLoaded = false;
+let notificationRequestRunning = false;
+
+
+// تنسيق تاريخ الإشعار
+function formatNotificationDate(dateValue) {
+
+    if (!dateValue) return "";
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    return date.toLocaleString("ar", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+
+// تحديد أيقونة الإشعار
+function getNotificationIcon(type) {
+
+    const icons = {
+        application: "📩",
+        application_status: "📋",
+        new_job: "💼",
+        new_account: "👤",
+        company: "🏢",
+        subscription: "⭐",
+        admin: "⚙️",
+        general: "🔔"
+    };
+
+    return icons[type] || "🔔";
+}
+
+
+// تحديث عدد الإشعارات غير المقروءة
+function updateNotificationCount(count) {
+
+    const unreadCount = Number(count) || 0;
+
+    if (unreadCount > 0) {
+
+        notificationCount.textContent =
+            unreadCount > 99 ? "99+" : unreadCount;
+
+        notificationCount.classList.remove("hidden");
+
+    } else {
+
+        notificationCount.textContent = "0";
+        notificationCount.classList.add("hidden");
+    }
+}
+
+
+// عرض الإشعارات داخل القائمة
+function renderNotifications(notifications) {
+
+    if (!Array.isArray(notifications) || notifications.length === 0) {
+
+        notificationList.innerHTML = `
+            <div class="notification-empty">
+                <div style="font-size:28px;margin-bottom:8px;">🔔</div>
+                لا توجد إشعارات حتى الآن.
+            </div>
+        `;
+
+        return;
+    }
+
+    notificationList.innerHTML = notifications.map(notification => {
+
+        const title = escapeHTML(notification.title || "إشعار جديد");
+        const message = escapeHTML(notification.message || "");
+        const date = escapeHTML(
+            formatNotificationDate(notification.created_at)
+        );
+
+        const icon = getNotificationIcon(
+            notification.notification_type
+        );
+
+        const unreadClass = notification.is_read ? "" : "unread";
+
+        const dot = notification.is_read
+            ? ""
+            : '<span class="notification-dot"></span>';
+
+        return `
+            <button
+                type="button"
+                class="notification-item ${unreadClass}"
+                data-notification-id="${Number(notification.id)}"
+                data-related-url="${escapeHTML(notification.related_url || "")}">
+
+                <span class="notification-icon">${icon}</span>
+
+                <span class="notification-content">
+                    <h4>${title}</h4>
+                    <p>${message}</p>
+                    <span class="notification-date">${date}</span>
+                </span>
+
+                ${dot}
+
+            </button>
+        `;
+
+    }).join("");
+}
+
+
+// جلب الإشعارات من الخادم
+async function loadNotifications() {
+
+    if (!token || notificationRequestRunning) return;
+
+    notificationRequestRunning = true;
+
+    try {
+
+        const data = await getData("notifications/");
+
+        updateNotificationCount(data.unread_count || 0);
+
+        renderNotifications(data.notifications || []);
+
+        notificationsLoaded = true;
+
+    } catch (error) {
+
+        console.error("Notifications Error:", error);
+
+        if (!notificationsLoaded) {
+
+            notificationList.innerHTML = `
+                <div class="notification-empty">
+                    تعذر تحميل الإشعارات.
+                </div>
+            `;
+        }
+
+    } finally {
+
+        notificationRequestRunning = false;
+    }
+}
+
+
+// فتح وإغلاق قائمة الإشعارات
+notificationBell.addEventListener("click", async function(event) {
+
+    event.stopPropagation();
+
+    const isOpen = notificationDropdown.classList.toggle("show");
+
+    notificationBell.setAttribute(
+        "aria-expanded",
+        isOpen ? "true" : "false"
+    );
+
+    if (isOpen) {
+        await loadNotifications();
+    }
+});
+
+
+// إغلاق القائمة عند الضغط خارجها
+document.addEventListener("click", function(event) {
+
+    if (!notificationWrapper.contains(event.target)) {
+
+        notificationDropdown.classList.remove("show");
+
+        notificationBell.setAttribute("aria-expanded", "false");
+    }
+});
+
+
+// تعليم إشعار واحد كمقروء وفتح وجهته
+notificationList.addEventListener("click", async function(event) {
+
+    const item = event.target.closest(".notification-item");
+
+    if (!item) return;
+
+    const notificationId = item.dataset.notificationId;
+    const relatedUrl = item.dataset.relatedUrl;
+
+    try {
+
+        const response = await fetch(
+            API + "notifications/" + notificationId + "/read/",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Token " + token,
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if (!response.ok) {
+
+            const errorData = await response.json().catch(() => ({}));
+
+            throw new Error(
+                errorData.message || "تعذر تحديث حالة الإشعار."
+            );
+        }
+
+        await loadNotifications();
+
+        if (relatedUrl) {
+
+            // منع استخدام روابط خارجية غير مقصودة
+            const destination = new URL(
+                relatedUrl,
+                window.location.href
+            );
+
+            if (destination.origin === window.location.origin) {
+                window.location.href = destination.href;
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error("Mark Notification Error:", error);
+        alert("تعذر فتح الإشعار. حاول مرة أخرى.");
+    }
+});
+
+
+// تعليم جميع الإشعارات كمقروءة
+markAllNotifications.addEventListener("click", async function(event) {
+
+    event.stopPropagation();
+
+    try {
+
+        const response = await fetch(
+            API + "notifications/read-all/",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Token " + token,
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message || "تعذر تحديث الإشعارات."
+            );
+        }
+
+        updateNotificationCount(0);
+
+        await loadNotifications();
+
+    } catch (error) {
+
+        console.error("Mark All Notifications Error:", error);
+
+        alert("تعذر تعليم جميع الإشعارات كمقروءة.");
+    }
+});
+
+
+// تحديث الإشعارات كل 30 ثانية
+function startNotificationAutoRefresh() {
+
+    loadNotifications();
+
+    if (notificationRefreshTimer) {
+        clearInterval(notificationRefreshTimer);
+    }
+
+    notificationRefreshTimer = setInterval(function() {
+
+        loadNotifications();
+
+    }, 30000);
+}
+
+
+// =====================================
+// التحقق من الحساب قبل عرض لوحة الخريج
+// =====================================
+
+async function initializeDashboard() {
+
+    if (!token) {
+
+        window.location.replace("from.html");
+        return;
+    }
+
+    try {
+
+        const profile = await getData("me/");
+
+        if (profile.user_type !== "graduate") {
+
+            redirectByUserType(profile.user_type);
+            return;
+        }
+
+        currentProfile = profile;
+
+        localStorage.setItem("openDoorsUserType", "graduate");
+
+        document.body.style.visibility = "visible";
+
+        await loadGraduateDashboard();
+
+        // تشغيل الإشعارات بعد التأكد من هوية الحساب
+        startNotificationAutoRefresh();
+
+    } catch (error) {
+
+        console.error("Authentication Error:", error);
+
+        if (error.status === 401 || error.status === 403) {
+
+            localStorage.removeItem("openDoorsToken");
+            localStorage.removeItem("openDoorsUserType");
+
+            window.location.replace("from.html");
+            return;
+        }
+
+        document.body.style.visibility = "visible";
+
+        document.querySelector(".Pargraph").textContent =
+            "تعذر الاتصال بالخادم. تأكد من تشغيل Django ثم أعد تحميل الصفحة.";
+    }
+}
+
+
+// =====================================
+// تسجيل الخروج
+// =====================================
+
+async function logout() {
+
+    try {
+
+        if (token) {
+
+            await fetch(API + "logout/", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Token " + token,
+                    "Accept": "application/json"
+                }
+            });
+        }
+
+    } catch (error) {
+
+        console.error("Logout Error:", error);
+
+    } finally {
+
+        if (notificationRefreshTimer) {
+            clearInterval(notificationRefreshTimer);
+        }
+
+        localStorage.removeItem("openDoorsToken");
+        localStorage.removeItem("openDoorsUserType");
+
+        window.location.replace("from.html");
+    }
+}
+
+
+// ربط زر تسجيل الخروج
+document.querySelector(".btn-contact").addEventListener(
+    "click",
+    function(event) {
+
+        event.preventDefault();
+        logout();
+    }
+);
+
+
+// تشغيل الصفحة
+initializeDashboard();
+
+</script>
+
+</body>
+</html>

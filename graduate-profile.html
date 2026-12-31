@@ -1,0 +1,1091 @@
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Doors | تعديل ملفك الشخصي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+    --bg-page: #edf2f2;
+    --bg-card: #ffffff;
+    --bg-inner: #f8fafa;
+    --dark-teal: #123134;
+    --primary-orange: #e04f16;
+    --primary-orange-hover: #c94310;
+    --soft-teal: #d3e5e5;
+    --soft-teal-text: #154347;
+    --text-main: #18292b;
+    --text-muted: #6c7c7e;
+    --border-color: #dde5e5;
+    --danger-color: #c8321b;
+    --radius-card: 12px;
+    --radius-input: 8px;
+    }
+
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    }
+
+    html {
+    scroll-behavior: smooth;
+    }
+
+    body {
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    }
+
+    /* الهيدر الجديد */
+    header {
+    background: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    }
+
+    header .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    }
+
+    header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.35rem;
+    position: relative;
+    left: 100px;
+    }
+
+    header .logo img {
+    width: 100px;
+    height: auto;
+    position: relative;
+    right: 90px;
+    }
+
+    .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    position: relative;
+    left: 150px;
+    }
+
+    .brand img {
+    width: 100px;
+    position: relative;
+    right: 260px;
+    top: 4px;
+    }
+
+    nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    }
+
+    .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    right: 50px;
+    }
+
+    nav a,
+    .nav-links a {
+    color: black;
+    text-decoration: none;
+    font-size: 17px;
+    transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+    color: var(--primary-orange);
+    }
+
+    .nav-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    }
+
+    .nav-buttons a {
+    padding: 10px 17px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    }
+
+    .login-link {
+    color: white;
+    border: 1px solid white;
+    }
+
+
+    .btn-contact-two {
+    background-color: white;
+    color: black;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    border: 1px solid black;
+    text-decoration: none;
+    font-size: 13px;
+    position: relative;
+    right: 80px;
+    }
+    .notif-btn {
+        position: relative;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-inner);
+        color: var(--dark-teal);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.2s ease;
+        position: relative;
+        right: 210px;
+        }
+
+    .notif-btn:hover {
+        background-color: var(--soft-teal);
+        border-color: #b8d3d3;
+        }
+
+    .notif-icon {
+        width: 20px;
+        height: 20px;
+        }
+
+    .notif-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 99px;
+        background-color: var(--primary-orange);
+        color: #ffffff;
+        font-size: 0.7rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        }
+
+
+    /* التخطيط العام */
+    .page-wrapper {
+    max-width: 1120px;
+    margin: 32px auto 64px;
+    padding: 0 20px;
+    }
+
+    .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    align-items: start;
+    }
+
+    /* البطاقات */
+    .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    }
+
+    /* القائمة الجانبية */
+    .sidebar {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    }
+
+    .progress-card {
+    padding: 20px;
+    }
+
+    .progress-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: block;
+    }
+
+    .progress-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--dark-teal);
+    line-height: 1.2;
+    margin: 4px 0 10px;
+    }
+
+    .progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e2ecec;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    }
+
+    .progress-fill {
+    height: 100%;
+    background-color: var(--primary-orange);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+    }
+
+    .progress-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    }
+
+    .side-nav {
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    }
+
+    .side-link {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 8px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+    }
+
+    .side-link:hover {
+    background-color: var(--bg-inner);
+    color: var(--dark-teal);
+    }
+
+    /* رأس الصفحة */
+    .page-header {
+    margin-bottom: 20px;
+    }
+
+    .page-header h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--dark-teal);
+    }
+
+    .page-header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    }
+
+    /* الأقسام */
+    .form-section {
+    margin-bottom: 20px;
+    }
+
+    .section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark-teal);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    }
+
+    /* الصورة الشخصية */
+    .avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    }
+
+    .avatar-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: var(--soft-teal);
+    color: var(--soft-teal-text);
+    border: 2px solid #b8d3d3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    }
+
+    .avatar-buttons {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    }
+
+    .helper-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    }
+
+    /* الحقول */
+    .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    }
+
+    .form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    }
+
+    .form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--dark-teal);
+    margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="url"],
+    input[type="date"],
+    select,
+    textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text-main);
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-input);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+    border-color: var(--dark-teal);
+    box-shadow: 0 0 0 3px rgba(18, 49, 52, 0.08);
+    }
+
+    textarea {
+    resize: vertical;
+    }
+
+    .char-counter {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    }
+
+    /* الصندوق الداخلي (التعليم / الخبرات) */
+    .inner-box {
+    background-color: var(--bg-inner);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 18px;
+    }
+
+    .inner-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    }
+
+    .inner-box-header h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--dark-teal);
+    }
+
+    .btn-delete {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    }
+
+    .btn-delete:hover {
+    text-decoration: underline;
+    }
+
+    /* الأزرار */
+    .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: 0.2s ease;
+    }
+
+    .btn-soft {
+    background-color: var(--soft-teal);
+    color: var(--soft-teal-text);
+    }
+
+    .btn-soft:hover {
+    background-color: #c1dada;
+    }
+
+    .btn-outline {
+    background-color: #ffffff;
+    color: var(--text-main);
+    border-color: var(--border-color);
+    }
+
+    .btn-outline:hover {
+    background-color: var(--bg-inner);
+    }
+
+    .btn-primary {
+    background-color: var(--primary-orange);
+    color: #ffffff;
+    }
+
+    .btn-primary:hover {
+    background-color: var(--primary-orange-hover);
+    }
+
+    .btn-dark-outline {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-dark-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .mt-16 {
+    margin-top: 16px;
+    }
+
+    /* المهارات */
+    .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    }
+
+    .skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--soft-teal);
+    color: var(--soft-teal-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+    }
+
+    .skill-tag button {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    }
+
+    .skill-input-row {
+    display: flex;
+    gap: 10px;
+    }
+
+    .skill-input-row input {
+    flex: 1;
+    }
+
+    /* رفع الملف */
+    .file-upload-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    }
+
+    .file-name {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    }
+
+    /* الخصوصية ومفاتيح التبديل */
+    .privacy-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #eef2f2;
+    }
+
+    .privacy-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    }
+
+    .privacy-text strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--dark-teal);
+    }
+
+    .privacy-text span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    }
+
+    .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    }
+
+    .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    }
+
+    .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #cbd5d5;
+    border-radius: 24px;
+    transition: 0.25s;
+    }
+
+    .slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: 0.25s;
+    }
+
+    .switch input:checked + .slider {
+    background-color: #164e52;
+    }
+
+    .switch input:checked + .slider::before {
+    transform: translateX(20px);
+    }
+
+    /* شريط الحفظ السفلي */
+    .save-bar {
+    background-color: var(--dark-teal);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    }
+
+    .save-status {
+    font-size: 0.88rem;
+    color: #d6e2e2;
+    }
+
+    .save-actions {
+    display: flex;
+    gap: 10px;
+    }
+
+    /* التجاوب مع الشاشات الصغيرة */
+    @media (max-width: 860px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .side-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    }
+
+    @media (max-width: 600px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .save-bar {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .save-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    }
+
+    </style>
+    </head>
+    <body>
+
+    <!-- الهيدر الجديد -->
+    <header>
+        <div class="container">
+        <div class="logo">
+            <img src="img/logo.png" alt="Open Doors" />
+            <h1 class="logo">Open Doors</h1>
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="ezz/jobs.html">الوظائف</a></li>
+            <li><a href="ezz/companies.html">للشركات</a></li>
+            <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+            <li><a href="The-Platform.html">إدارة المنصة</a></li>
+            </ul>
+        </nav>
+        <a href="notifications.html" class="notif-btn" aria-label="التنبيهات">
+            <svg class="notif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-badge">3</span>
+        </a>
+        <div class="nav-buttons">
+            <a href="Create-account.html" class="btn-contact-two">تسجيل خروج</a>
+        </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="page-wrapper">
+        <div class="layout">
+
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <!-- بطاقة اكتمال الملف -->
+            <div class="card progress-card">
+            <span class="progress-label">اكتمال الملف</span>
+            <div class="progress-value">67%</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 67%;"></div>
+            </div>
+            <p class="progress-hint">أضف المزيد من التفاصيل لرفع ظهورك</p>
+            </div>
+
+            <!-- روابط التنقل -->
+            <div class="card side-nav">
+            <a href="#basic-info" class="side-link">المعلومات الأساسية</a>
+            <a href="#education" class="side-link">التعليم</a>
+            <a href="#experience" class="side-link">الخبرات</a>
+            <a href="#skills" class="side-link">المهارات</a>
+            <a href="#links-cv" class="side-link">الروابط والسيرة</a>
+            <a href="#privacy" class="side-link">الخصوصية</a>
+            </div>
+        </aside>
+
+        <!-- النماذج الرئيسية -->
+        <div class="main-content">
+
+            <div class="page-header">
+            <h1>تعديل ملفك الشخصي</h1>
+            <p>أكمل بياناتك ليراك أصحاب العمل بأفضل صورة.</p>
+            </div>
+
+            <form id="profile-form">
+
+            <!-- 1. المعلومات الأساسية -->
+            <section id="basic-info" class="card form-section">
+                <h2 class="section-title">المعلومات الأساسية</h2>
+
+                <div class="avatar-row">
+                <div class="avatar-circle">أ</div>
+                <div class="avatar-controls">
+                    <div class="avatar-buttons">
+                    <button type="button" class="btn btn-soft">رفع صورة</button>
+                    <button type="button" class="btn btn-outline">إزالة</button>
+                    </div>
+                    <span class="helper-text">صورة واضحة بحجم 400×400 بكسل على الأقل</span>
+                </div>
+                </div>
+
+                <div class="grid-2">
+                <div class="form-group">
+                    <label for="first-name">الاسم الأول</label>
+                    <input type="text" id="first-name" placeholder="أحمد" maxlength="20" required/>
+                </div>
+                <div class="form-group">
+                    <label for="last-name">اسم العائلة</label>
+                    <input type="text" id="last-name" placeholder="الخطيب" maxlength="20" required />
+                </div>
+                </div>
+
+                <div class="form-group">
+                <label for="job-title">المسمى المهني</label>
+                <input type="text" id="job-title" placeholder="مطوّر برمجيات – خريج حديث" maxlength="100"  required/>
+                </div>
+
+                <div class="grid-2">
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="ahmad@example.com" dir="ltr" maxlength="100" required/>
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الجوال</label>
+                    <input type="tel" id="phone" placeholder="+970 5X XXX XXXX" dir="ltr" maxlength="13"/>
+                </div>
+                </div>
+
+                <div class="grid-2">
+                <div class="form-group">
+                    <label for="city">المدينة</label>
+                    <select id="city" required>
+                    <option value="gaza" selected>غزة</option>
+                    <option value="ramallah">خانيونس</option>
+                    <option value="nablus">الوسطى</option>
+                    <option value="hebron">رفح</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="status">الحالة</label>
+                    <select id="status" required>
+                    <option value="seeking" selected>أبحث عن وظيفة</option>
+                    <option value="open">منفتح على الفرص</option>
+                    <option value="employed">أعمل حالياً</option>
+                    </select>
+                </div>
+                </div>
+
+                <div class="form-group">
+                <label for="bio">نبذة عنك</label>
+                <textarea id="bio" rows="4" maxlength="400" placeholder="خريج علوم حاسوب شغوف ببناء تطبيقات الويب، لدي خبرة في مشاريع التخرج والتدريب العملي."></textarea>
+                <div class="char-counter">84 / 400 حرف</div>
+                </div>
+            </section>
+
+            <!-- 2. التعليم -->
+            <section id="education" class="card form-section">
+                <h2 class="section-title">التعليم</h2>
+
+                <div class="inner-box">
+                <div class="inner-box-header">
+                    <h3>مؤهل</h3>
+                    <button type="button" class="btn-delete">حذف</button>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                    <label for="university">الجامعة</label>
+                    <input type="text" id="university" placeholder="كلية مجتمع غزة" required/>
+                    </div>
+                    <div class="form-group">
+                    <label for="major">التخصص</label>
+                    <input type="text" id="major" placeholder="هندسة أنظمة حاسوب" required/>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                    <label for="degree">الدرجة</label>
+                    <select id="degree" required>
+                        <option value="bachelor" selected>بكالوريوس</option>
+                        <option value="diploma">دبلوم</option>
+                        <option value="master">ماجستير</option>
+                    </select>
+                    </div>
+                    <div class="form-group" required>
+                    <label for="grad-year">سنة التخرج</label>
+                    <input type="number" id="grad-year" max="2027" placeholder="2026" />
+                    </div>
+                </div>
+                </div>
+
+                <button type="button" class="btn btn-soft mt-16">+ إضافة مؤهل</button>
+            </section>
+
+            <!-- 3. الخبرات والتدريب -->
+            <section id="experience" class="card form-section">
+                <h2 class="section-title">الخبرات والتدريب</h2>
+
+                <div class="inner-box">
+                <div class="inner-box-header">
+                    <h3>خبرة</h3>
+                    <button type="button" class="btn-delete">حذف</button>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                    <label for="exp-title">المسمى</label>
+                    <input type="text" id="exp-title" placeholder="متدرب تطوير" />
+                    </div>
+                    <div class="form-group">
+                    <label for="exp-org">الجهة</label>
+                    <input type="text" id="exp-org"  />
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                    <label for="exp-from">من</label>
+                    <input type="date" id="exp-from" />
+                    </div>
+                    <div class="form-group">
+                    <label for="exp-to">إلى</label>
+                    <input type="date" id="exp-to"  />
+                    </div> 
+                </div>
+
+                <div class="form-group">
+                    <label for="exp-desc">الوصف</label>
+                    <textarea id="exp-desc" rows="3"></textarea>
+                </div>
+                </div>
+
+                <button type="button" class="btn btn-soft mt-16">+ إضافة خبرة</button>
+            </section>
+
+            <!-- 4. المهارات -->
+            <section id="skills" class="card form-section">
+                <h2 class="section-title">المهارات</h2>
+
+                <div class="skills-list">
+                <span class="skill-tag">JavaScript <button type="button" aria-label="حذف">×</button></span>
+                <span class="skill-tag">React <button type="button" aria-label="حذف">×</button></span>
+                <span class="skill-tag">SQL <button type="button" aria-label="حذف">×</button></span>
+                <span class="skill-tag">العمل الجماعي <button type="button" aria-label="حذف">×</button></span>
+                </div>
+
+                <div class="skill-input-row">
+                <input type="text" placeholder="اكتب مهارة واضغط إضافة"/>
+                <button type="button" class="btn btn-soft">إضافة</button>
+                </div>
+            </section>
+
+            <!-- 5. الروابط والسيرة الذاتية -->
+            <section id="links-cv" class="card form-section">
+                <h2 class="section-title">الروابط والسيرة الذاتية</h2>
+
+                <div class="grid-2">
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn</label>
+                    <input type="url" id="linkedin" placeholder="linkedin.com/in/..." dir="ltr" />
+                </div>
+                <div class="form-group">
+                    <label for="github">GitHub / معرض الأعمال</label>
+                    <input type="url" id="github" placeholder="github.com/..." dir="ltr" />
+                </div>
+                </div>
+
+                <div class="form-group">
+                <label>السيرة الذاتية (PDF)</label>
+                <div class="file-upload-row">
+                    <label for="cv-file" class="btn btn-soft">اختيار ملف</label>
+                    <input type="file" id="cv-file" accept=".pdf" hidden required/>
+                    <span class="file-name">لم يتم اختيار ملف</span>
+                </div>
+                </div>
+            </section>
+
+            <!-- 6. الخصوصية -->
+            <section id="privacy" class="card form-section">
+                <h2 class="section-title">الخصوصية</h2>
+
+                <div class="privacy-item">
+                <div class="privacy-text">
+                    <strong>إظهار ملفي للشركات</strong>
+                    <span>تستطيع الشركات العثور عليك في البحث</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                </label>
+                </div>
+
+                <div class="privacy-item">
+                <div class="privacy-text">
+                    <strong>إخفاء رقم الجوال</strong>
+                    <span>يظهر فقط للشركات التي تتقدم إليها</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" />
+                    <span class="slider"></span>
+                </label>
+                </div>
+
+                <div class="privacy-item">
+                <div class="privacy-text">
+                    <strong>تنبيهات الوظائف المناسبة</strong>
+                    <span>رسالة بريدية أسبوعية</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                </label>
+                </div>
+            </section>
+
+            <!-- شريط الحفظ السفلي -->
+            <div class="save-bar">
+                <span class="save-status">لا توجد تغييرات غير محفوظة</span>
+                <div class="save-actions">
+                <button type="button" class="btn btn-dark-outline">تراجع</button>
+                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                </div>
+            </div>
+
+            </form>
+        </div>
+
+        </div>
+    </main>
+    <script>
+        // 1. حساب نسبة اكتمال الملف الشخصي
+        const progressValue = document.querySelector(".progress-value");
+        const progressFill = document.querySelector(".progress-fill");
+        const profileForm = document.getElementById("profile-form");
+
+        const trackedIds = [
+            "first-name",
+            "last-name",
+            "job-title",
+            "email",
+            "phone",
+            "city",
+            "status",
+            "bio",
+            "university",
+            "major",
+            "degree",
+            "grad-year",
+            "exp-title",
+            "exp-org",
+            "exp-from",
+            "exp-to",
+            "exp-desc",
+            "linkedin",
+            "github"
+        ];
+
+        function updateProfileCompletion() {
+            let filled = 0;
+
+            trackedIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && el.value.trim() !== "") {
+                filled++;
+            }
+            });
+
+            const percent = Math.round((filled / trackedIds.length) * 100);
+            if (progressValue) progressValue.textContent = `${percent}%`;
+            if (progressFill) progressFill.style.width = `${percent}%`;
+        }
+
+        if (profileForm) {
+            profileForm.addEventListener("input", updateProfileCompletion);
+            profileForm.addEventListener("change", updateProfileCompletion);
+        }
+
+        // حساب النسبة فوراً عند فتح الصفحة
+        updateProfileCompletion();
+
+        // 2. التحقق من سنة التخرج (4 أرقام وآخر 3 سنوات)
+        const gradYearInput = document.getElementById("grad-year");
+        if (gradYearInput) {
+            const currentYear = new Date().getFullYear();
+            const minYear = currentYear - 3;
+
+            gradYearInput.min = minYear;
+            gradYearInput.max = currentYear;
+
+            gradYearInput.addEventListener("input", () => {
+            // إزالة أي رموز غير رقمية وقصّ الإدخال إلى 4 أرقام كحد أقصى
+            const digitsOnly = gradYearInput.value.replace(/\D/g, "").slice(0, 4);
+            gradYearInput.value = digitsOnly;
+
+            const val = Number(digitsOnly);
+            if (!digitsOnly) {
+                gradYearInput.setCustomValidity("يرجى إدخال سنة التخرج.");
+            } else if (digitsOnly.length < 4 || val < minYear || val > currentYear) {
+                gradYearInput.setCustomValidity(`أدخل سنة مكونة من 4 أرقام بين ${minYear} و ${currentYear}.`);
+            } else {
+                gradYearInput.setCustomValidity("");
+            }
+            });
+        }
+    </script>
+
+        
+    </body>
+</html>

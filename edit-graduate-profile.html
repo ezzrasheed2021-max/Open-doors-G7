@@ -1,0 +1,1594 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعديل الملف الشخصي — Open Doors</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-page:#eef3f2;
+    --bg-card:#fff;
+    --bg-muted:#f4f6f6;
+    --bg-chip:#e6f2ef;
+    --ink-primary:#122021;
+    --ink-secondary:#58696a;
+    --ink-muted:#8a9999;
+    --accent-teal:#0b5d56;
+    --accent-teal-hover:#084843;
+    --accent-orange:#df4d16;
+    --border:#d9e1e0;
+    --radius:12px;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+    font-family:"Cairo",sans-serif;
+    background:var(--bg-page);
+    color:var(--ink-primary);
+    line-height:1.7;
+}
+
+.site-header {
+    background:#fff;
+    padding:12px 6%;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.header-container {
+    max-width:1280px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+}
+
+.logo img { width:75px; }
+
+.nav-links {
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+.nav-links a {
+    color:var(--ink-primary);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+}
+
+.nav-links a:hover { color:var(--accent-orange); }
+
+.btn {
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:#fff;
+    color:var(--ink-primary);
+    padding:8px 15px;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+.btn:hover { background:var(--bg-muted); }
+
+.btn-teal {
+    background:var(--accent-teal);
+    border-color:var(--accent-teal);
+    color:#fff;
+}
+
+.btn-teal:hover {
+    background:var(--accent-teal-hover);
+    color:#fff;
+}
+
+.btn-orange {
+    background:var(--accent-orange);
+    border-color:var(--accent-orange);
+    color:#fff;
+}
+
+.btn-orange:hover { background:#c5400e; }
+
+.btn:disabled {
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.page-container {
+    max-width:1120px;
+    margin:28px auto;
+    padding:0 20px 110px;
+}
+
+.page-header { margin-bottom:20px; }
+
+.page-title {
+    font-size:25px;
+    font-weight:800;
+}
+
+.page-subtitle {
+    color:var(--ink-secondary);
+    font-size:13px;
+}
+
+.layout {
+    display:grid;
+    grid-template-columns:250px minmax(0,1fr);
+    gap:20px;
+    align-items:start;
+}
+
+.sidebar {
+    position:sticky;
+    top:90px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.card {
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:21px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+
+.completion-label {
+    color:var(--ink-secondary);
+    font-size:12px;
+}
+
+.completion-value {
+    font-size:31px;
+    font-weight:800;
+}
+
+.progress-track {
+    height:8px;
+    background:#e5eceb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill {
+    height:100%;
+    width:0;
+    background:var(--accent-orange);
+    transition:width .3s;
+}
+
+.completion-note {
+    color:var(--ink-muted);
+    font-size:11px;
+    margin-top:8px;
+}
+
+.side-nav {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.side-nav a {
+    text-decoration:none;
+    color:var(--ink-secondary);
+    font-size:12px;
+    font-weight:700;
+    padding:8px;
+    border-radius:6px;
+}
+
+.side-nav a:hover {
+    background:var(--bg-muted);
+    color:var(--accent-teal);
+}
+
+.sections {
+    display:flex;
+    flex-direction:column;
+    gap:17px;
+}
+
+.section-title {
+    font-size:15px;
+    font-weight:800;
+    padding-bottom:12px;
+    margin-bottom:17px;
+    border-bottom:1px solid var(--border);
+}
+
+.grid-2 {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:14px;
+}
+
+.field.full { grid-column:1/-1; }
+
+label {
+    font-size:12px;
+    font-weight:700;
+}
+
+input,textarea,select {
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:#fff;
+    color:var(--ink-primary);
+    font-family:inherit;
+    font-size:13px;
+    outline:none;
+}
+
+input:focus,textarea:focus,select:focus {
+    border-color:var(--accent-teal);
+    box-shadow:0 0 0 3px rgba(11,93,86,.09);
+}
+
+textarea {
+    min-height:100px;
+    resize:vertical;
+}
+
+.hint {
+    color:var(--ink-muted);
+    font-size:11px;
+}
+
+.required-mark {
+    color:#d93025;
+    margin-right:3px;
+}
+
+.optional-mark {
+    color:var(--ink-muted);
+    font-size:10px;
+    font-weight:400;
+}
+
+.field-error {
+    color:#b42318;
+    font-size:11px;
+    display:none;
+}
+
+.field-error.show { display:block; }
+
+.phone-input {
+    display:flex;
+    direction:ltr;
+    align-items:center;
+    border:1px solid var(--border);
+    border-radius:7px;
+    overflow:hidden;
+    background:#fff;
+}
+
+.phone-input:focus-within {
+    border-color:var(--accent-teal);
+    box-shadow:0 0 0 3px rgba(11,93,86,.09);
+}
+
+.phone-prefix {
+    width:105px;
+    flex-shrink:0;
+    padding:0 8px;
+    border:0;
+    border-right:1px solid var(--border);
+    border-radius:0;
+    background:var(--bg-muted);
+    color:var(--accent-teal);
+    font-weight:800;
+    direction:ltr;
+}
+
+.phone-input input {
+    border:0;
+    box-shadow:none;
+    border-radius:0;
+    direction:ltr;
+    text-align:left;
+}
+
+.phone-input input:focus {
+    border:0;
+    box-shadow:none;
+}
+
+.profile-row {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.profile-avatar {
+    width:82px;
+    height:82px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:var(--bg-chip);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:var(--accent-teal);
+    font-size:30px;
+    font-weight:800;
+    flex-shrink:0;
+}
+
+.profile-avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.profile-info strong { display:block; font-size:14px; }
+.profile-info span { color:var(--ink-muted); font-size:11px; }
+
+.skills-preview {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:8px;
+}
+
+.skill-tag {
+    background:var(--bg-chip);
+    color:var(--accent-teal);
+    border:1px solid #cce3de;
+    border-radius:30px;
+    padding:4px 11px;
+    font-size:11px;
+}
+
+.file-box {
+    padding:13px;
+    background:var(--bg-muted);
+    border:1px dashed var(--border);
+    border-radius:8px;
+}
+
+.file-link {
+    display:block;
+    color:var(--accent-teal);
+    font-size:12px;
+    margin-top:7px;
+    word-break:break-all;
+}
+
+.message {
+    display:none;
+    padding:12px;
+    border-radius:8px;
+    font-size:12px;
+    white-space:pre-line;
+}
+
+.message.success {
+    display:block;
+    background:#e5f7e9;
+    color:#176b2c;
+}
+
+.message.error {
+    display:block;
+    background:#fde8e8;
+    color:#a32121;
+}
+
+.char-counter {
+    font-size:11px;
+    color:var(--ink-muted);
+    text-align:left;
+}
+
+.password-note {
+    font-size:11px;
+    color:var(--ink-muted);
+    margin-bottom:12px;
+}
+
+.sticky-footer {
+    position:fixed;
+    bottom:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1080px,calc(100% - 30px));
+    background:#0e2a28;
+    color:#fff;
+    border-radius:10px;
+    padding:12px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    z-index:20;
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+}
+
+.footer-status {
+    font-size:12px;
+    color:#e1eeee;
+}
+
+.footer-actions {
+    display:flex;
+    gap:9px;
+}
+
+.btn-ghost {
+    background:transparent;
+    border:1px solid #829795;
+    color:#fff;
+}
+
+.loading {
+    text-align:center;
+    padding:30px;
+    color:var(--ink-secondary);
+}
+
+[hidden] { display:none!important; }
+
+@media(max-width:850px) {
+    .layout { grid-template-columns:1fr; }
+    .sidebar { position:static; }
+    .side-nav { flex-direction:row; flex-wrap:wrap; }
+}
+
+@media(max-width:600px) {
+    .grid-2 { grid-template-columns:1fr; }
+    .sticky-footer { flex-wrap:wrap; }
+    .footer-status { width:100%; }
+    .footer-actions { width:100%; }
+    .footer-actions button { flex:1; }
+    .header-container { justify-content:center; }
+    .nav-links { justify-content:center; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <div class="logo">
+            <img src="img/logo.png" alt="Open Doors">
+            <span>Open Doors</span>
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="ezz/jobs.html">الوظائف</a></li>
+                <li><a href="ezz/companies.html">للشركات</a></li>
+                <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+            </ul>
+        </nav>
+
+        <a href="Graduated_panel.html" class="btn">العودة للوحة الخريج</a>
+    </div>
+</header>
+
+<main class="page-container">
+
+    <div class="page-header">
+        <h1 class="page-title">تعديل الملف الشخصي</h1>
+        <p class="page-subtitle">
+            حدّث معلوماتك الشخصية والأكاديمية ومهاراتك لتعزيز فرصك المهنية.
+        </p>
+        <p class="hint" style="margin-top:8px">
+            الحقول التي تحمل علامة <span class="required-mark">*</span> إجبارية،
+            والحقول التي تحمل (اختياري) يمكنك تركها فارغة.
+        </p>
+    </div>
+
+    <div id="loading" class="card loading">
+        جارٍ تحميل بيانات ملفك الشخصي...
+    </div>
+
+    <div id="layout" class="layout" hidden>
+
+        <aside class="sidebar">
+
+            <div class="card">
+                <div class="completion-label">نسبة اكتمال الملف</div>
+                <div class="completion-value" id="completionValue">0%</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="completion-note">
+                    النسبة محسوبة من البيانات المحفوظة في قاعدة البيانات.
+                </p>
+            </div>
+
+            <nav class="card side-nav">
+                <a href="#personal">المعلومات الشخصية</a>
+                <a href="#academic">المعلومات الأكاديمية</a>
+                <a href="#skills-section">المهارات</a>
+                <a href="#about-section">النبذة التعريفية</a>
+                <a href="#files-section">الصورة والسيرة الذاتية</a>
+                <a href="#links-section">الروابط المهنية</a>
+                <a href="#password-section">تغيير كلمة المرور</a>
+            </nav>
+
+        </aside>
+
+        <div class="sections">
+
+            <form id="profileForm" novalidate>
+
+                <section id="personal" class="card">
+                    <h2 class="section-title">المعلومات الشخصية</h2>
+
+                    <div class="profile-row">
+                        <div class="profile-avatar" id="avatar">خ</div>
+                        <div class="profile-info">
+                            <strong id="displayName">الخريج</strong>
+                            <span>الملف الشخصي للخريج</span>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+
+                        <div class="field full">
+                            <label for="full_name">
+                                الاسم الكامل <span class="required-mark">*</span>
+                            </label>
+                            <input id="full_name" name="full_name"
+                                   type="text" maxlength="150"
+                                   placeholder="مثال: أحمد محمد علي"
+                                   autocomplete="name" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">
+                                البريد الإلكتروني <span class="required-mark">*</span>
+                            </label>
+                            <input id="email" name="email"
+                                   type="email" dir="ltr"
+                                   placeholder="example@gmail.com"
+                                   autocomplete="email" required>
+                            <span class="hint">أدخل بريدًا إلكترونيًا بصيغة صحيحة.</span>
+                            <span id="emailError" class="field-error"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="phone">
+                                رقم الهاتف <span class="required-mark">*</span>
+                            </label>
+
+                            <div class="phone-input">
+                                <select id="phone_prefix" class="phone-prefix"
+                                        aria-label="مقدمة الهاتف">
+                                    <option value="+970">+970</option>
+                                    <option value="+972">+972</option>
+                                </select>
+
+                                <input id="phone" name="phone_local"
+                                       type="tel" dir="ltr"
+                                       inputmode="numeric"
+                                       maxlength="9"
+                                       minlength="9"
+                                       placeholder="591234567"
+                                       autocomplete="tel-national"
+                                       required>
+                            </div>
+
+                            <span class="hint">
+                                أدخل 9 أرقام محلية دون الصفر الأول.
+                                +970 يقبل 56 أو 59، و+972 يقبل أرقام 5.
+                            </span>
+                            <span id="phoneError" class="field-error"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="region">
+                                المنطقة <span class="required-mark">*</span>
+                            </label>
+
+                            <select id="region" name="region" required>
+                                <option value="">اختر المنطقة</option>
+                                <option value="شمال غزة">شمال غزة</option>
+                                <option value="غزة">غزة</option>
+                                <option value="الوسطى">الوسطى</option>
+                                <option value="خانيونس">خانيونس</option>
+                                <option value="رفح">رفح</option>
+                            </select>
+                        </div>
+
+                        <div class="field" id="addressDetailsField">
+                            <label for="address_details">
+                                تفاصيل العنوان <span class="required-mark">*</span>
+                            </label>
+
+                            <input id="address_details"
+                                   name="address_details"
+                                   type="text"
+                                   maxlength="220"
+                                   placeholder="مثال: شارع جمال عبد الناصر، بجوار المدرسة"
+                                   required>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="academic" class="card">
+                    <h2 class="section-title">المعلومات الأكاديمية</h2>
+
+                    <div class="grid-2">
+
+                        <div class="field">
+                            <label for="university">
+                                الجامعة / المؤسسة التعليمية <span class="required-mark">*</span>
+                            </label>
+                            <input id="university" name="university"
+                                   type="text" required
+                                   placeholder="مثال: الجامعة الإسلامية">
+                        </div>
+
+                        <div class="field">
+                            <label for="major">
+                                التخصص الدراسي <span class="required-mark">*</span>
+                            </label>
+                            <input id="major" name="major"
+                                   type="text" required
+                                   placeholder="مثال: هندسة الحاسوب">
+                        </div>
+
+                        <div class="field">
+                            <label for="educational_level">
+                                المستوى التعليمي <span class="required-mark">*</span>
+                            </label>
+
+                            <select id="educational_level"
+                                    name="educational_level" required>
+                                <option value="">اختر المستوى التعليمي</option>
+                                <option value="high_school">ثانوية عامة</option>
+                                <option value="vocational_diploma">دبلوم مهني</option>
+                                <option value="intermediate_diploma">دبلوم متوسط</option>
+                                <option value="bachelor">بكالوريوس</option>
+                                <option value="master">ماجستير</option>
+                                <option value="doctorate">دكتوراه</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="graduation_year">
+                                سنة التخرج <span class="required-mark">*</span>
+                            </label>
+                            <input id="graduation_year" name="graduation_year"
+                                   type="number" min="1950" max="2100"
+                                   step="1" placeholder="مثال: 2026" required>
+                            <span class="hint">يمكن إدخال سنة التخرج الفعلية أو المتوقعة.</span>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="skills-section" class="card">
+                    <h2 class="section-title">المهارات والخبرات</h2>
+
+                    <div class="field">
+                        <label for="skills">
+                            المهارات <span class="optional-mark">(اختياري)</span>
+                        </label>
+                        <textarea id="skills" name="skills"
+                                  placeholder="مثال: Python, Django, HTML, CSS, Excel"></textarea>
+                        <span class="hint">افصل بين المهارات باستخدام الفواصل.</span>
+                        <div id="skillsPreview" class="skills-preview"></div>
+                    </div>
+                </section>
+
+                <section id="about-section" class="card">
+                    <h2 class="section-title">النبذة التعريفية</h2>
+
+                    <div class="field">
+                        <label for="bio">
+                            نبذة عنك <span class="optional-mark">(اختياري)</span>
+                        </label>
+                        <textarea id="bio" name="bio" maxlength="1000"
+                                  placeholder="اكتب نبذة مختصرة عن مؤهلاتك وخبراتك وأهدافك المهنية..."></textarea>
+                        <div class="char-counter">
+                            <span id="bioCount">0</span> / 1000 حرف
+                        </div>
+                    </div>
+                </section>
+
+                <section id="files-section" class="card">
+                    <h2 class="section-title">الصورة الشخصية والسيرة الذاتية</h2>
+
+                    <div class="field">
+                        <label for="profile_image">
+                            الصورة الشخصية <span class="optional-mark">(اختياري)</span>
+                        </label>
+                        <input id="profile_image" type="file"
+                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                        <span class="hint">الصيغ المدعومة: JPG وPNG وWEBP.</span>
+                        <a id="currentImageLink" class="file-link"
+                           href="#" target="_blank" hidden>عرض الصورة الحالية</a>
+                    </div>
+
+                    <div class="field">
+                        <label for="resume">
+                            السيرة الذاتية PDF <span class="optional-mark">(اختياري)</span>
+                        </label>
+                        <input id="resume" type="file" accept=".pdf,application/pdf">
+                        <span class="hint">يجب أن يكون الملف بصيغة PDF وألا يتجاوز حجمه 2MB.</span>
+                        <a id="currentResumeLink" class="file-link"
+                           href="#" target="_blank" hidden>عرض السيرة الذاتية الحالية</a>
+                    </div>
+                </section>
+
+                <section id="links-section" class="card">
+                    <h2 class="section-title">الروابط المهنية</h2>
+
+                    <div class="grid-2">
+
+                        <div class="field">
+                            <label for="linkedin_url">
+                                رابط LinkedIn <span class="optional-mark">(اختياري)</span>
+                            </label>
+                            <input id="linkedin_url" name="linkedin_url"
+                                   type="url" dir="ltr"
+                                   placeholder="https://linkedin.com/in/yourname">
+                        </div>
+
+                        <div class="field">
+                            <label for="portfolio_url">
+                                رابط معرض الأعمال / Portfolio <span class="optional-mark">(اختياري)</span>
+                            </label>
+                            <input id="portfolio_url" name="portfolio_url"
+                                   type="url" dir="ltr"
+                                   placeholder="https://example.com">
+                        </div>
+
+                    </div>
+                </section>
+
+                <div id="message" class="message" role="alert"></div>
+
+            </form>
+
+            <section id="password-section" class="card">
+                <h2 class="section-title">تغيير كلمة المرور</h2>
+
+                <p class="password-note">
+                    بعد تغيير كلمة المرور سيتم إصدار رمز دخول جديد وتحديث جلسة تسجيل الدخول تلقائيًا.
+                </p>
+
+                <form id="passwordForm">
+
+                    <div class="field">
+                        <label for="old_password">كلمة المرور الحالية</label>
+                        <input id="old_password" type="password"
+                               autocomplete="current-password" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="new_password">كلمة المرور الجديدة</label>
+                        <input id="new_password" type="password"
+                               autocomplete="new-password" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirm_password">تأكيد كلمة المرور الجديدة</label>
+                        <input id="confirm_password" type="password"
+                               autocomplete="new-password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-teal"
+                            id="passwordButton">
+                        تغيير كلمة المرور
+                    </button>
+
+                    <div id="passwordMessage" class="message"
+                         role="alert" style="margin-top:12px"></div>
+
+                </form>
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div class="sticky-footer" id="stickyFooter" hidden>
+    <span class="footer-status" id="footerStatus">
+        لا توجد تغييرات غير محفوظة
+    </span>
+
+    <div class="footer-actions">
+        <button type="button" class="btn btn-ghost" id="resetButton">
+            تراجع
+        </button>
+        <button type="button" class="btn btn-orange" id="saveButton">
+            حفظ التغييرات
+        </button>
+    </div>
+</div>
+
+<script>
+"use strict";
+
+const API = "http://127.0.0.1:8000/api/accounts/";
+
+let token = localStorage.getItem("openDoorsToken");
+let originalData = {};
+let currentImageUrl = "";
+let currentResumeUrl = "";
+
+const loading = document.getElementById("loading");
+const layout = document.getElementById("layout");
+const profileForm = document.getElementById("profileForm");
+const passwordForm = document.getElementById("passwordForm");
+
+const saveButton = document.getElementById("saveButton");
+const resetButton = document.getElementById("resetButton");
+const footerStatus = document.getElementById("footerStatus");
+
+const profileFields = [
+    "full_name",
+    "email",
+    "university",
+    "major",
+    "educational_level",
+    "graduation_year",
+    "skills",
+    "bio",
+    "linkedin_url",
+    "portfolio_url"
+];
+
+function authHeaders(json = false) {
+    const headers = {
+        "Authorization": "Token " + token,
+        "Accept": "application/json"
+    };
+
+    if (json) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+
+function showMessage(elementId, text, type) {
+    const element = document.getElementById(elementId);
+    element.textContent = text;
+    element.className = "message " + type;
+}
+
+function hideMessage(elementId) {
+    const element = document.getElementById(elementId);
+    element.textContent = "";
+    element.className = "message";
+}
+
+function readableError(data) {
+    if (data.message) {
+        return Array.isArray(data.message)
+            ? data.message.join("\n")
+            : String(data.message);
+    }
+
+    if (data.detail) return String(data.detail);
+
+    return Object.entries(data)
+        .map(([key, value]) => {
+            const description = Array.isArray(value)
+                ? value.join("، ")
+                : typeof value === "object"
+                    ? JSON.stringify(value)
+                    : String(value);
+
+            return key + ": " + description;
+        })
+        .join("\n") || "حدث خطأ غير متوقع.";
+}
+
+function mediaUrl(value) {
+    if (!value) return "";
+
+    try {
+        return new URL(value, API).href;
+    } catch {
+        return value;
+    }
+}
+
+/* معالجة العنوان */
+
+function parseAddress(address) {
+    if (!address) {
+        return { region: "", details: "" };
+    }
+
+    const regions = [
+        "شمال غزة",
+        "غزة",
+        "الوسطى",
+        "خانيونس",
+        "رفح"
+    ];
+
+    for (const region of regions) {
+        const prefix = region + " - ";
+
+        if (address.startsWith(prefix)) {
+            return {
+                region: region,
+                details: address.substring(prefix.length)
+            };
+        }
+
+        if (address === region) {
+            return {
+                region: region,
+                details: ""
+            };
+        }
+    }
+
+    return {
+        region: "",
+        details: address
+    };
+}
+
+function buildAddress() {
+    const region = document.getElementById("region").value;
+    const details = document.getElementById("address_details").value.trim();
+
+    return region + " - " + details;
+}
+
+/* معالجة الهاتف */
+
+function normalizePhone(storedPhone) {
+    let value = String(storedPhone || "").trim();
+
+    value = value.replace(/[\s()-]/g, "");
+
+    let prefix = "+970";
+    let local = "";
+
+    if (value.startsWith("+970")) {
+        prefix = "+970";
+        local = value.substring(4);
+    } else if (value.startsWith("+972")) {
+        prefix = "+972";
+        local = value.substring(4);
+    } else if (value.startsWith("00970")) {
+        prefix = "+970";
+        local = value.substring(5);
+    } else if (value.startsWith("00972")) {
+        prefix = "+972";
+        local = value.substring(5);
+    } else {
+        // توافق مع الأرقام القديمة التي تبدأ بصفر.
+        if (value.startsWith("0") && value.length === 10) {
+            local = value.substring(1);
+
+            if (value.startsWith("050") ||
+                value.startsWith("052") ||
+                value.startsWith("053") ||
+                value.startsWith("054") ||
+                value.startsWith("055") ||
+                value.startsWith("058")) {
+                prefix = "+972";
+            } else {
+                prefix = "+970";
+            }
+        } else {
+            local = value;
+        }
+    }
+
+    local = local.replace(/\D/g, "");
+
+    document.getElementById("phone_prefix").value = prefix;
+    document.getElementById("phone").value = local.slice(0, 9);
+}
+
+function buildInternationalPhone() {
+    const prefix = document.getElementById("phone_prefix").value;
+    const local = document.getElementById("phone").value.trim();
+
+    return prefix + local;
+}
+
+function validatePhone() {
+    const prefix = document.getElementById("phone_prefix").value;
+    const phone = document.getElementById("phone").value.trim();
+    const error = document.getElementById("phoneError");
+
+    error.classList.remove("show");
+    error.textContent = "";
+
+    if (!/^\d{9}$/.test(phone)) {
+        error.textContent = "يجب إدخال 9 أرقام محلية بالضبط.";
+        error.classList.add("show");
+        return false;
+    }
+
+    if (prefix === "+970" && !/^5[69]\d{7}$/.test(phone)) {
+        error.textContent = "مع مقدمة +970 يجب أن يبدأ الرقم بـ 56 أو 59.";
+        error.classList.add("show");
+        return false;
+    }
+
+    if (prefix === "+972" && !/^5[0-9]\d{7}$/.test(phone)) {
+        error.textContent = "رقم الهاتف مع مقدمة +972 غير صحيح.";
+        error.classList.add("show");
+        return false;
+    }
+
+    return true;
+}
+
+function validateEmail() {
+    const email = document.getElementById("email").value.trim();
+    const error = document.getElementById("emailError");
+
+    error.classList.remove("show");
+    error.textContent = "";
+
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!pattern.test(email)) {
+        error.textContent = "يرجى إدخال بريد إلكتروني صحيح.";
+        error.classList.add("show");
+        return false;
+    }
+
+    return true;
+}
+
+/* تحميل الملف الشخصي */
+
+async function loadProfile() {
+    token = localStorage.getItem("openDoorsToken");
+
+    if (!token) {
+        loading.textContent = "يرجى تسجيل الدخول أولاً.";
+        setTimeout(() => {
+            window.location.href = "from.html";
+        }, 1500);
+        return;
+    }
+
+    try {
+        const response = await fetch(API + "me/", {
+            method: "GET",
+            headers: authHeaders()
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.status === 401 || response.status === 403) {
+            throw new Error("انتهت جلسة تسجيل الدخول أو لا تملك صلاحية الوصول.");
+        }
+
+        if (!response.ok) {
+            throw new Error(readableError(data));
+        }
+
+        if (data.user_type !== "graduate") {
+            throw new Error("هذه الصفحة مخصصة للخريجين فقط.");
+        }
+
+        fillProfile(data);
+
+        loading.hidden = true;
+        layout.hidden = false;
+        document.getElementById("stickyFooter").hidden = false;
+
+    } catch (error) {
+        loading.textContent = error.message;
+    }
+}
+
+/* تعبئة الحقول من قاعدة البيانات */
+
+function fillProfile(data) {
+    profileFields.forEach(field => {
+        const input = document.getElementById(field);
+
+        if (input) {
+            input.value = data[field] ?? "";
+        }
+    });
+
+    normalizePhone(data.phone || "");
+
+    const parsedAddress = parseAddress(data.address || "");
+
+    document.getElementById("region").value = parsedAddress.region;
+    document.getElementById("address_details").value = parsedAddress.details;
+
+    originalData = {};
+
+    profileFields.forEach(field => {
+        originalData[field] = document.getElementById(field).value;
+    });
+
+    originalData.phone = document.getElementById("phone").value;
+    originalData.phone_prefix = document.getElementById("phone_prefix").value;
+    originalData.region = document.getElementById("region").value;
+    originalData.address_details = document.getElementById("address_details").value;
+
+    currentImageUrl = data.profile_image || "";
+    currentResumeUrl = data.resume || "";
+
+    updateImageDisplay();
+    updateResumeDisplay();
+
+    const completion = Number(data.profile_completion ?? 0);
+
+    document.getElementById("completionValue").textContent = completion + "%";
+    document.getElementById("progressFill").style.width =
+        Math.max(0, Math.min(100, completion)) + "%";
+
+    updateProfileHeader();
+    updateBioCount();
+    updateSkillsPreview();
+    updateSaveStatus();
+}
+
+function updateImageDisplay() {
+    const avatar = document.getElementById("avatar");
+    const link = document.getElementById("currentImageLink");
+    const name = document.getElementById("full_name").value.trim();
+
+    avatar.innerHTML = "";
+
+    if (currentImageUrl) {
+        const image = document.createElement("img");
+        image.src = mediaUrl(currentImageUrl);
+        image.alt = "الصورة الشخصية";
+        avatar.appendChild(image);
+
+        link.href = mediaUrl(currentImageUrl);
+        link.hidden = false;
+    } else {
+        avatar.textContent = name ? name.charAt(0) : "خ";
+        link.hidden = true;
+    }
+}
+
+function updateResumeDisplay() {
+    const link = document.getElementById("currentResumeLink");
+
+    if (currentResumeUrl) {
+        link.href = mediaUrl(currentResumeUrl);
+        link.hidden = false;
+    } else {
+        link.hidden = true;
+    }
+}
+
+function updateProfileHeader() {
+    const name = document.getElementById("full_name").value.trim();
+
+    document.getElementById("displayName").textContent = name || "الخريج";
+
+    if (!currentImageUrl) {
+        document.getElementById("avatar").textContent =
+            name ? name.charAt(0) : "خ";
+    }
+}
+
+function updateBioCount() {
+    const value = document.getElementById("bio").value;
+    document.getElementById("bioCount").textContent = value.length;
+}
+
+function updateSkillsPreview() {
+    const value = document.getElementById("skills").value;
+    const preview = document.getElementById("skillsPreview");
+
+    preview.innerHTML = "";
+
+    value.split(/[,،\n]/)
+        .map(item => item.trim())
+        .filter(Boolean)
+        .forEach(skill => {
+            const tag = document.createElement("span");
+            tag.className = "skill-tag";
+            tag.textContent = skill;
+            preview.appendChild(tag);
+        });
+}
+
+/* متابعة التغييرات */
+
+function getCurrentData() {
+    const data = {};
+
+    profileFields.forEach(field => {
+        data[field] = document.getElementById(field).value.trim();
+    });
+
+    data.phone = document.getElementById("phone").value.trim();
+    data.phone_prefix = document.getElementById("phone_prefix").value;
+    data.region = document.getElementById("region").value;
+    data.address_details =
+        document.getElementById("address_details").value.trim();
+
+    return data;
+}
+
+function hasChanges() {
+    const current = getCurrentData();
+
+    const textChanged = Object.keys(current).some(key =>
+        current[key] !== String(originalData[key] ?? "")
+    );
+
+    const imageChanged =
+        document.getElementById("profile_image").files.length > 0;
+
+    const resumeChanged =
+        document.getElementById("resume").files.length > 0;
+
+    return textChanged || imageChanged || resumeChanged;
+}
+
+function updateSaveStatus() {
+    footerStatus.textContent = hasChanges()
+        ? "لديك تغييرات غير محفوظة"
+        : "لا توجد تغييرات غير محفوظة";
+}
+
+profileForm.addEventListener("input", () => {
+    updateProfileHeader();
+    updateBioCount();
+    updateSkillsPreview();
+    updateSaveStatus();
+});
+
+profileForm.addEventListener("change", updateSaveStatus);
+
+/* التحقق من الملفات */
+
+function validateFiles() {
+    const image = document.getElementById("profile_image").files[0];
+    const resume = document.getElementById("resume").files[0];
+
+    if (image) {
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        const validExtension = /\.(jpg|jpeg|png|webp)$/i.test(image.name);
+
+        if (!allowedTypes.includes(image.type) || !validExtension) {
+            throw new Error("الصورة يجب أن تكون JPG أو PNG أو WEBP.");
+        }
+    }
+
+    if (resume) {
+        if (
+            resume.type !== "application/pdf" &&
+            !resume.name.toLowerCase().endsWith(".pdf")
+        ) {
+            throw new Error("السيرة الذاتية يجب أن تكون بصيغة PDF.");
+        }
+
+        if (resume.size > 2 * 1024 * 1024) {
+            throw new Error("حجم السيرة الذاتية يجب ألا يتجاوز 2MB.");
+        }
+    }
+}
+
+/* التحقق من الحقول الإلزامية */
+
+function validateRequiredFields() {
+    const requiredFields = [
+        ["full_name", "الاسم الكامل"],
+        ["email", "البريد الإلكتروني"],
+        ["region", "المنطقة"],
+        ["address_details", "تفاصيل العنوان"],
+        ["university", "الجامعة أو المؤسسة التعليمية"],
+        ["major", "التخصص الدراسي"],
+        ["educational_level", "المستوى التعليمي"],
+        ["graduation_year", "سنة التخرج"]
+    ];
+
+    for (const [id, label] of requiredFields) {
+        const value = document.getElementById(id).value.trim();
+
+        if (!value) {
+            throw new Error("يرجى تعبئة الحقل: " + label);
+        }
+    }
+
+    const year = Number(document.getElementById("graduation_year").value);
+
+    if (!Number.isInteger(year) || year < 1950 || year > 2100) {
+        throw new Error("يرجى إدخال سنة تخرج صحيحة بين 1950 و2100.");
+    }
+
+    const region = document.getElementById("region").value;
+    const details = document.getElementById("address_details").value.trim();
+
+    if (!region || !details) {
+        throw new Error("المنطقة وتفاصيل العنوان حقلان إجباريان.");
+    }
+}
+
+/* حفظ بيانات الملف الشخصي */
+
+async function saveProfile() {
+    hideMessage("message");
+
+    try {
+        validateRequiredFields();
+
+        if (!validateEmail()) {
+            throw new Error("يرجى تصحيح البريد الإلكتروني.");
+        }
+
+        if (!validatePhone()) {
+            throw new Error("يرجى تصحيح رقم الهاتف.");
+        }
+
+        validateFiles();
+
+        if (!profileForm.reportValidity()) return;
+
+    } catch (error) {
+        showMessage("message", error.message, "error");
+        return;
+    }
+
+    const formData = new FormData();
+
+    profileFields.forEach(field => {
+        formData.append(
+            field,
+            document.getElementById(field).value.trim()
+        );
+    });
+
+    // إرسال رقم الهاتف بالصيغة الدولية التي يتوقعها Django.
+    formData.append("phone", buildInternationalPhone());
+
+    // إرسال المنطقة وتفاصيل العنوان ضمن حقل address.
+    formData.append("address", buildAddress());
+
+    const image = document.getElementById("profile_image").files[0];
+    const resume = document.getElementById("resume").files[0];
+
+    if (image) formData.append("profile_image", image);
+    if (resume) formData.append("resume", resume);
+
+    saveButton.disabled = true;
+    saveButton.textContent = "جارٍ الحفظ...";
+    footerStatus.textContent = "جارٍ حفظ البيانات والملفات...";
+
+    try {
+        const response = await fetch(API + "graduate/update/", {
+            method: "PUT",
+            headers: authHeaders(false),
+            body: formData
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(readableError(result));
+        }
+
+        const reloadResponse = await fetch(API + "me/", {
+            method: "GET",
+            headers: authHeaders()
+        });
+
+        const profile = await reloadResponse.json().catch(() => ({}));
+
+        if (!reloadResponse.ok) {
+            throw new Error(
+                "تم إرسال التحديث، لكن تعذر إعادة تحميل الملف: " +
+                readableError(profile)
+            );
+        }
+
+        fillProfile(profile);
+
+        document.getElementById("profile_image").value = "";
+        document.getElementById("resume").value = "";
+
+        showMessage(
+            "message",
+            result.message || "تم تحديث الملف الشخصي بنجاح.",
+            "success"
+        );
+
+        footerStatus.textContent = "تم حفظ التغييرات بنجاح";
+
+    } catch (error) {
+        showMessage("message", error.message, "error");
+        footerStatus.textContent = "تعذر حفظ التغييرات";
+
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "حفظ التغييرات";
+    }
+}
+
+saveButton.addEventListener("click", saveProfile);
+
+/* التراجع عن التعديلات */
+
+resetButton.addEventListener("click", () => {
+    profileFields.forEach(field => {
+        document.getElementById(field).value =
+            originalData[field] ?? "";
+    });
+
+    document.getElementById("phone").value =
+        originalData.phone ?? "";
+
+    document.getElementById("phone_prefix").value =
+        originalData.phone_prefix ?? "+970";
+
+    document.getElementById("region").value =
+        originalData.region ?? "";
+
+    document.getElementById("address_details").value =
+        originalData.address_details ?? "";
+
+    document.getElementById("profile_image").value = "";
+    document.getElementById("resume").value = "";
+
+    updateProfileHeader();
+    updateBioCount();
+    updateSkillsPreview();
+    updateSaveStatus();
+
+    hideMessage("message");
+});
+
+/* التحقق أثناء الكتابة */
+
+document.getElementById("phone").addEventListener("input", event => {
+    event.target.value =
+        event.target.value.replace(/\D/g, "").slice(0, 9);
+
+    validatePhone();
+    updateSaveStatus();
+});
+
+document.getElementById("phone_prefix").addEventListener("change", () => {
+    validatePhone();
+    updateSaveStatus();
+});
+
+document.getElementById("email").addEventListener("input", () => {
+    validateEmail();
+    updateSaveStatus();
+});
+
+/* تغيير كلمة المرور */
+
+passwordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    hideMessage("passwordMessage");
+
+    const oldPassword =
+        document.getElementById("old_password").value;
+
+    const newPassword =
+        document.getElementById("new_password").value;
+
+    const confirmPassword =
+        document.getElementById("confirm_password").value;
+
+    if (newPassword !== confirmPassword) {
+        showMessage(
+            "passwordMessage",
+            "كلمة المرور الجديدة وتأكيدها غير متطابقين.",
+            "error"
+        );
+        return;
+    }
+
+    const button = document.getElementById("passwordButton");
+
+    button.disabled = true;
+    button.textContent = "جارٍ تغيير كلمة المرور...";
+
+    try {
+        const response = await fetch(API + "change-password/", {
+            method: "POST",
+            headers: authHeaders(true),
+            body: JSON.stringify({
+                old_password: oldPassword,
+                new_password: newPassword,
+                confirm_password: confirmPassword
+            })
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(readableError(result));
+        }
+
+        if (!result.token) {
+            throw new Error(
+                "تم تغيير كلمة المرور، لكن لم يصل رمز الدخول الجديد."
+            );
+        }
+
+        token = result.token;
+        localStorage.setItem("openDoorsToken", result.token);
+
+        passwordForm.reset();
+
+        showMessage(
+            "passwordMessage",
+            result.message || "تم تغيير كلمة المرور بنجاح.",
+            "success"
+        );
+
+    } catch (error) {
+        showMessage("passwordMessage", error.message, "error");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "تغيير كلمة المرور";
+    }
+});
+
+/* تشغيل الصفحة */
+
+loadProfile();
+
+</script>
+
+</body>
+</html>

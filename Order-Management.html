@@ -1,483 +1,1088 @@
 
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Open Doors</title>
-        <style>
-            *{
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            
-        }
-        html, body {
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
-        
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Doors - إدارة طلبات التوظيف</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-page:#f6f8fb;
+    --bg-surface:#fff;
+    --bg-hover:#eef3f8;
+    --border:#dce4ec;
+    --text:#172033;
+    --orange:#e68a1e;
+    --orange-hover:#cf7612;
+    --radius:18px;
 }
-        body{
-            background-color: #0c172c;
-            font-family: 'Cairo', sans-serif;
-        }
-        header {
-            background-color: white;
-            height: 80px;
-        }
-        .container{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-right: 30px;
 
-        }
-        .logo{
-            display: flex;
-            align-items: center;
-            
-        }
-        .logo h1{
-            font-size: 30px;
-            font-family: 'Almarai', sans-serif; 
-            font-weight: bold;
-            color: black;
-            margin-top: 17px;
-            position: relative;
-            left: 1220px;
-        }
-        .logo img{
-            width: 110px;
-            position: relative;
-            left: 1245px;
-            top: 10px;
-        }
-        nav{
-                padding-right: 150px;
+* {margin:0;padding:0;box-sizing:border-box}
 
-        }
-        nav li {
-                list-style: none;
-                padding-left: 40px;
-                font-size: 20px;
-                margin-top: 22px;
-                
-        }
-        nav ul {
-            display: flex;
-            
-        }
-        li a{
-            display: flex;
-            color: #000;
-            text-decoration: none;
-            font-weight: bold;
-            
-        }
-        
-        .btn-contact {
-        background-color: blue;
-        color: #ffffff;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 1330px;
-    }
-    .btn-contact:hover {
-    background-color: #4d7ded;
-    }
-    
-    a {
-            display: flex;
-            text-decoration: none;
-            font-weight: bold;
-        }
-    .sidebar{
-        background-color: #10213a;
-        width: 250px;
-        height: 90vh;
-        position: relative;
-        left: 1270px;
-        text-align: right;
-        border-radius: 25px;
-        z-index: 9999;
-    }
-    h3{
-        color: #9eacc4;
-        padding: 45px;
-        position: relative;
-        top: 35px;
-        font-size: 15px;
-    }
-    button{
-        border: none;
-        width: 75%;
-        background-color: #10213a;
-        padding: 12px 18px;
-        border-radius: 15px;
-        position: relative;
-        left: -60px;
-        top: 15px;
-        border-right:solid 2px orange ;
-    }
-    button:hover{
-        background-color: #344367;
-    }
-    button a {
-        position: relative;
-        left: 80px;
-        color: white;
-        font-size: 17px;
-    }
-        button .a_one{
-        position: relative;
-        left: 60px;
-        top: 2px;
-    }
-    .b-one{
-        margin-bottom: 15px;
-    }
-    .sidebar img{
-        position: absolute;
-        z-index: 2;
-        width: 17px;
-        position: relative;
-        left: 120px;
-        top: 17px;
-    }
-    .h1{
-        color: white;
-        position: relative;
-        top: -600px;
-        text-align: right;
-        left: -300px;
-    }
-    .Pargraph{
-        color: rgb(112, 111, 111);
-        position: relative;
-        top: -585px;
-        text-align: right;
-        left: -300px;
-        font-size: 14px;
-    }
-    .h1{
-        color: white;
-        position: relative;
-        top: -600px;
-        text-align: right;
-        left: -300px;
-    }
-    .Pargraph{
-        color: rgb(112, 111, 111);
-        position: relative;
-        top: -585px;
-        text-align: right;
-        left: -300px;
-        font-size: 14px;
-    }
-    
-        .boxs{
-        position: relative;
-        top: -575px;
-        left: 1100px;
-        display: flex;
+html,body {
+    width:100%;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:var(--bg-page);
+    color:var(--text);
+    font-family:"Cairo",Arial,sans-serif;
+}
 
-    }
-    .box-one {
-        background-color: #16253c;
-        width: 500px;
-        position: relative;
-        left: -400px;
-        border-radius: 15px;
-    }
-    .box-one p{
-        position: relative;
-        right: -340px;
-        top: 24px;
-        color: rgb(163, 163, 163);
-    }
-    .box-one img{
-        position: relative;
-        top: -8px;
-        left: 420px;
-    }
-    .box-one h2{
-        position: relative;
-        right: -390px;
-        top: 28px;
-        color: white;
-    }
-    .box-two {
-        background-color: #16253c;
-        width: 560px;
-        position: relative;
-        left: -1500px;
-        border-radius: 15px;
-    }
-    .box-two p{
-        position: relative;
-        right: -420px;
-        top: 28px;
-        color: rgb(163, 163, 163);
-    }
-    .box-two img{
-        position: relative;
-        top: -23px;
-        left: 470px;
-    }
-    .box-two h2{
-        position: relative;
-        right: -450px;
-        top: 30px;
-        color: white;
-    }
-        .count-badge {
-        position: relative;
-        left: 65px;
-        top: -60px;
-        background-color: #e2e8f0;
-        color: #0284c7;
-        font-size: 13px;
-        font-weight: 700;
-        padding: 5px 14px;
-        border-radius: 20px;
-        }
-        .select-container {
-        position: relative;
-        width: 180px;
-        top: -560px;
-        left: 60px;
-        }
+a {text-decoration:none;color:inherit}
 
-        .custom-select {
-        width: 100%;
-        height: 54px;
-        background-color: #ffffff;
-        color: #2c4c69;
-        border: 2px solid #000000;
-        border-radius: 14px;
-        font-size: 18px;
-        font-weight: 500;
-        }
+button,select {font-family:inherit}
 
-        .custom-select option {
-        background-color: #ffffff;
-        color: #21618c;
-        font-size: 18px;
-        text-align: center;
-        }
+header {
+    background:var(--bg-surface);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:40;
+}
 
-        .custom-select option:checked {
-        background-color: #707070;
-        color: #ffffff;
-        }
-    /* تنسيق الجدول */
-        .table-responsive {
-        width: 90%;
-        }
+.container {
+    max-width:1360px;
+    margin:auto;
+    padding:10px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
 
-        table {
-        position: relative;
-        top: -550px;
-        left: 50px;
-        width: 85%;
-        
-        border-collapse: collapse;
-        text-align: right;
-        background-color: #16253c;
-        border-radius: 15px;
-        }
+.logo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+}
 
-        /* عناوين الأعمدة */
-        thead th {
-        color: #8b9bb4;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 22px 16px;
-        border-bottom: 1px solid #222e46;
-        }
+.logo img {width:90px;height:auto}
 
-        /* صفوف الجدول */
-        tbody tr {
-        border-bottom: 1px solid #222e46;
-        transition: background-color 0.2s ease;
-        }
+.logo h1 {
+    font-size:22px;
+    font-weight:800;
+}
 
-        tbody tr:last-child {
-        border-bottom: none;
-        }
+nav ul {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:24px;
+    list-style:none;
+}
 
-        tbody tr:hover {
-        background-color: rgba(255, 255, 255, 0.02);
-        }
+nav a {
+    font-weight:700;
+    font-size:15px;
+}
 
-        tbody td {
-        padding: 20px 16px;
-        font-size: 14px;
-        color: #e2e8f0;
-        }
-        /* محاذاة عمود الحالة ليكون في المنتصف أو اليسار كما في الصورة */
-        th.center, td.center {
-        text-align: center;
-        }
+nav a:hover {color:var(--orange)}
 
-        /* شارات الحالة (Badges) */
-        .status {
-        display: inline-block;
-        padding: 5px 16px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 700;
-        min-width: 90px;
-        text-align: center;
-        }
+.btn-contact {
+    background:#fff;
+    padding:8px 18px;
+    border-radius:8px;
+    font-weight:700;
+    border:1px solid var(--text);
+}
 
-        /* قيد المراجعة (برتقالي) */
-        .status.pending {
-        background-color: rgba(245, 158, 11, 0.14);
-        color: #f59e0b;
-        }
+.layout {
+    max-width:1360px;
+    margin:24px auto 40px;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:255px minmax(0,1fr);
+    gap:24px;
+    align-items:start;
+}
 
-        /* مقبول (أخضر) */
-        .status.accepted {
-        background-color: rgba(16, 185, 129, 0.14);
-        color: #10b981;
-        }
+.sidebar {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px 16px;
+    position:sticky;
+    top:96px;
+}
 
-        /* مرفوض (أحمر/وردي) */
-        .status.rejected {
-        background-color: rgba(244, 63, 94, 0.14);
-        color: #f43f5e;
-        }
-        </style>
-    </head>
-    <body>
-        <header >
-        
-            <div class="container">
-                <div class="logo">
-                    <img src="img/logo.png" alt="" class="logo_img">
-                    <h1 class="logo">Open Doors</h1>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
-                    <li><a href="Graduated_panel.html">لوحة خريج</a></li>
-                    <li><a href="ezz/companies.html">للشركات</a></li>
-                    <li><a href="ezz/jobs.html">الوظائف</a></li>
-                    <li><a href="index.html">الرئيسية</a></li>
-                </ul>
-            </nav>
-                <a href="from.html" class="btn-contact">تسجيل دخول</a>
-            
-            </div>
-        </header>
-        <div class="sidebar">
-            <h3> Open Doors إدارة</h3>
-            <img src="img/layout-dashboard.png" alt="">
-            <button class="b-one"><a href="Graduated_panel.html" class="a_one">لوحة التحكم</a></button> <br>
-            <img src="img/briefcase-business.png" alt="">
-            <button class="b-one"><a href="ezz/jobs.html">الوظائف</a></button><br>
-            <img src="img/clipboard-list.png" alt="">
-            <button class="b-one"><a href="">طلباتي</a></button><br>
-            <img src="img/house.png" alt="">
-            <button class="b-one"><a href="index.html">الرئيسية</a></button>
+.sidebar h3 {
+    font-size:14px;
+    font-weight:800;
+    margin-bottom:18px;
+    padding:0 10px;
+}
+
+.sidebar a {
+    display:block;
+    background:var(--bg-page);
+    padding:12px 14px;
+    margin-bottom:10px;
+    border-right:3px solid transparent;
+    border-radius:12px;
+    font-weight:700;
+    font-size:15px;
+}
+
+.sidebar a:hover,.sidebar a.active {
+    background:var(--bg-hover);
+    border-right-color:var(--orange);
+}
+
+.main-content {
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.page-heading {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+.page-heading h1 {
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.page-heading p {font-size:14px;color:#596579}
+
+.publish-job-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--orange);
+    padding:12px 22px;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.publish-job-button:hover {background:var(--orange-hover)}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(150px,1fr));
+    gap:18px;
+}
+
+.stat-card {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 24px;
+}
+
+.stat-card p {font-weight:700;margin-bottom:8px;color:#596579}
+.stat-card h2 {font-size:30px;font-weight:800}
+
+.toolbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.toolbar h2 {font-size:20px;font-weight:800}
+
+.custom-select,.update-select {
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--text);
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.custom-select {min-width:180px}
+
+.table-responsive {
+    width:100%;
+    overflow-x:auto;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+}
+
+table {
+    width:100%;
+    min-width:800px;
+    border-collapse:collapse;
+    text-align:right;
+}
+
+thead th {
+    background:var(--bg-page);
+    font-size:14px;
+    font-weight:700;
+    padding:16px;
+    border-bottom:1px solid var(--border);
+    white-space:nowrap;
+}
+
+tbody tr {border-bottom:1px solid var(--border)}
+tbody tr:last-child {border-bottom:none}
+tbody tr:hover {background:var(--bg-hover)}
+tbody td {padding:16px;font-size:14px;vertical-align:middle}
+
+.status {
+    display:inline-block;
+    padding:5px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+    min-width:90px;
+    text-align:center;
+}
+
+.status.pending {background:rgba(245,158,11,.18);color:#946000}
+.status.accepted {background:rgba(16,185,129,.18);color:#087344}
+.status.rejected {background:rgba(244,63,94,.15);color:#b42345}
+
+.update-select {min-width:130px;padding:9px}
+.update-select:disabled {opacity:.55;cursor:wait}
+
+.message {
+    padding:14px 16px;
+    border-radius:10px;
+    display:none;
+    line-height:1.7;
+    font-weight:700;
+    border:1px solid var(--border);
+}
+
+.message.error {display:block;background:#fff0f1;color:#a51e35}
+.message.success {display:block;background:#e9f9f0;color:#087344}
+
+.empty-message {
+    text-align:center;
+    padding:32px!important;
+    color:#64748b;
+}
+
+.candidate-name {font-weight:800;margin-bottom:4px}
+.secondary-text {color:#64748b;font-size:12px}
+
+.refresh-button,.view-profile-button {
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--text);
+    padding:9px 15px;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:700;
+}
+
+.refresh-button:hover,.view-profile-button:hover {background:var(--bg-hover)}
+
+.view-profile-button {
+    display:inline-block;
+    margin-top:8px;
+    border-color:var(--orange);
+    color:#a75b00;
+}
+
+footer {
+    text-align:center;
+    padding:24px;
+    color:#64748b;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* نافذة الملف الشخصي */
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(15,23,42,.65);
+    padding:20px;
+    overflow-y:auto;
+    align-items:flex-start;
+    justify-content:center;
+}
+
+.modal.show {display:flex}
+
+.modal-content {
+    width:100%;
+    max-width:760px;
+    margin:auto;
+    background:#fff;
+    border-radius:20px;
+    padding:26px;
+    position:relative;
+    box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+
+.modal-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:16px;
+    margin-bottom:20px;
+}
+
+.modal-header h2 {font-size:22px;font-weight:800}
+
+.close-modal {
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:10px;
+    background:#f1f5f9;
+    cursor:pointer;
+    font-size:23px;
+}
+
+.profile-top {
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.profile-image {
+    width:105px;
+    height:105px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #f0b35e;
+    background:#f1f5f9;
+}
+
+.profile-top h3 {font-size:21px;font-weight:800}
+.profile-top p {color:#64748b;font-size:13px}
+
+.profile-section {
+    margin-top:20px;
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:14px;
+}
+
+.profile-section h3 {
+    font-size:16px;
+    font-weight:800;
+    margin-bottom:14px;
+    color:#a75b00;
+}
+
+.profile-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.profile-field {
+    background:#f8fafc;
+    border-radius:10px;
+    padding:12px;
+    min-width:0;
+}
+
+.profile-field.full {grid-column:1/-1}
+
+.profile-field strong {
+    display:block;
+    font-size:12px;
+    color:#64748b;
+    margin-bottom:5px;
+}
+
+.profile-field span {
+    display:block;
+    font-size:14px;
+    font-weight:700;
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
+}
+
+.profile-links {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.profile-link {
+    display:inline-block;
+    padding:10px 15px;
+    border-radius:9px;
+    background:#fff5e8;
+    color:#965000;
+    font-weight:700;
+    font-size:13px;
+    border:1px solid #f1d3a9;
+}
+
+.profile-link:hover {background:#ffecd2}
+
+.modal-loading {
+    text-align:center;
+    padding:35px;
+    color:#64748b;
+}
+
+@media(max-width:960px) {
+    .layout {grid-template-columns:1fr}
+    .sidebar {position:static}
+}
+
+@media(max-width:600px) {
+    .container {padding:12px 16px}
+    nav ul {gap:12px}
+    .stats {grid-template-columns:1fr}
+    .page-heading h1 {font-size:22px}
+    .publish-job-button {width:100%}
+    .profile-grid {grid-template-columns:1fr}
+    .modal-content {padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <img src="img/logo.png" alt="Open Doors">
+            <h1><a href="index.html">Open Doors</a></h1>
         </div>
-        <h1 class="h1">إدارة طلبات التوظيف</h1>
-        <p class="Pargraph">استعرض الطلبات وحدّث حالاتها في هذا العرض التجريبي</p>
-        <div class="boxs">
-            <div class="box-one">
+
+        <nav aria-label="التنقل الرئيسي">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="ezz/jobs.html">الوظائف</a></li>
+                <li><a href="ezz/companies.html">للشركات</a></li>
+                <li><a href="Company-Dashboard.html">لوحة الشركة</a></li>
+            </ul>
+        </nav>
+
+        <a href="from.html" class="btn-contact">تسجيل خروج</a>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>Open Doors إدارة</h3>
+        <a href="Company-Dashboard.html">لوحة التحكم</a>
+        <a href="ezz/jobs.html">الوظائف</a>
+        <a href="Company-Dashboard.html">＋ نشر وظيفة جديدة</a>
+        <a href="Order-Management.html" class="active">إدارة طلبات التوظيف</a>
+        <a href="index.html">الرئيسية</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-heading">
+            <div>
+                <h1>إدارة طلبات التوظيف</h1>
+                <p>استعرض المتقدمين على وظائف شركتك وراجع ملفاتهم الشخصية.</p>
+            </div>
+
+            <a href="Company-Dashboard.html" class="publish-job-button">
+                <span>＋</span>
+                نشر وظيفة جديدة
+            </a>
+        </div>
+
+        <div id="messageBox" class="message"></div>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>إجمالي الطلبات</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
                 <p>قيد المراجعة</p>
-                <h2>2</h2>
-                <img src="img/file-clock.png" alt="">
+                <h2 id="pendingCount">0</h2>
             </div>
-            <div class="box-two">
+
+            <div class="stat-card">
                 <p>تم قبولها</p>
-                <h2>1</h2>
-                <img src="img/img_icon.png" alt="">
+                <h2 id="acceptedCount">0</h2>
             </div>
-            
+        </section>
+
+        <div class="toolbar">
+            <h2>طلبات التوظيف</h2>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <select class="custom-select" id="statusFilter">
+                    <option value="all">جميع الحالات</option>
+                    <option value="pending">قيد المراجعة</option>
+                    <option value="accepted">مقبول</option>
+                    <option value="rejected">مرفوض</option>
+                </select>
+
+                <button class="refresh-button" id="refreshButton">
+                    تحديث الطلبات
+                </button>
+            </div>
         </div>
-        <div class="select-container">
-            <select class="custom-select">
-            <option value="all">جميع الحالات</option>
-            <option value="pending" selected>قيد المراجعة</option>
-            <option value="approved">مقبول</option>
-            <option value="rejected">مرفوض</option>
-            </select>
-        </div>
+
         <div class="table-responsive">
-        <table>
-            <thead>
-            <tr>
-                <th>تحديث الحالة</th>
-                <th class="center">الحالة</th>
-                <th>الشركة</th>
-                <th>الوظيفة</th>
-                <th>المرشح</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>
-                    <select class="custom-select">
-                        <option value="pending" selected>قيد المراجعة</option>
-                        <option value="approved">مقبول</option>
-                        <option value="rejected">مرفوض</option>
-                    </select>
-                </td>
-                <td class="center"><span class="status pending">قيد المراجعة</span></td>
-                <td>شركة الأفق</td>
-                <td>مهندس برمجيات</td>
-                <td>محمد العتيبي</td>
-            </tr>
-            <tr>
-                <td>
-                    <select class="custom-select">
-                        <option value="pending" selected>قيد المراجعة</option>
-                        <option value="approved">مقبول</option>
-                        <option value="rejected">مرفوض</option>
-                    </select>
-                </td>
-                <td class="center"><span class="status accepted">مقبول</span></td>
-                <td>شركة المستقبل</td>
-                <td>مصمم تجربة مستخدم</td>
-                <td>نورة السبيعي</td>
+            <table>
+                <thead>
+                    <tr>
+                        <th>تحديث الحالة</th>
+                        <th>الحالة</th>
+                        <th>تاريخ التقديم</th>
+                        <th>الوظيفة</th>
+                        <th>المرشح</th>
+                    </tr>
+                </thead>
 
-            </tr>
-            <tr>
-                <td>
-                    <select class="custom-select">
-                        <option value="pending" selected>قيد المراجعة</option>
-                        <option value="approved">مقبول</option>
-                        <option value="rejected">مرفوض</option>
-                    </select>
-                </td>
-                <td class="center"><span class="status pending">قيد المراجعة</span></td>
-                <td>شركة روافد</td>
-                <td>محلل بيانات</td>
-                <td>أحمد الحربي</td>
-
-            </tr>
-            <tr>
-                <td>
-                    <select class="custom-select">
-                        <option value="pending" selected>قيد المراجعة</option>
-                        <option value="approved">مقبول</option>
-                        <option value="rejected">مرفوض</option>
-                    </select>
-                </td>
-                <td class="center"><span class="status rejected">مرفوض</span></td>
-                <td>شركة نماء</td>
-                <td>أخصائي تسويق رقمي</td>
-                <td>ريم القحطاني</td>
-
-            </tr>
-            </tbody>
-        </table>
+                <tbody id="applicationsTableBody">
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            جاري تحميل طلبات التوظيف...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-    </body>
-    </html>
+
+    </main>
+</div>
+
+<footer>
+    Open Doors - منصة الربط بين الخريجين والشركات
+</footer>
+
+<!-- نافذة الملف الشخصي -->
+
+<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">الملف الشخصي للمتقدم</h2>
+            <button class="close-modal" id="closeModal" aria-label="إغلاق">×</button>
+        </div>
+
+        <div id="profileContent">
+            <div class="modal-loading">جاري تحميل الملف الشخصي...</div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const API_BASE = "http://127.0.0.1:8000/api/accounts";
+
+const token = localStorage.getItem("openDoorsToken");
+
+const tableBody = document.getElementById("applicationsTableBody");
+const pendingCount = document.getElementById("pendingCount");
+const acceptedCount = document.getElementById("acceptedCount");
+const totalCount = document.getElementById("totalCount");
+const statusFilter = document.getElementById("statusFilter");
+const messageBox = document.getElementById("messageBox");
+const refreshButton = document.getElementById("refreshButton");
+
+const profileModal = document.getElementById("profileModal");
+const profileContent = document.getElementById("profileContent");
+const closeModal = document.getElementById("closeModal");
+
+let applications = [];
+let companyName = "حساب الشركة";
+let messageTimer = null;
+
+function showMessage(message, type) {
+    messageBox.textContent = message;
+    messageBox.className = "message " + type;
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(() => {
+        messageBox.className = "message";
+    }, 5000);
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function safeUrl(value) {
+    if (!value) return "";
+
+    try {
+        const url = new URL(String(value), API_BASE);
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+            return "";
+        }
+
+        return url.href;
+    } catch {
+        return "";
+    }
+}
+
+function getStatusLabel(status) {
+    const labels = {
+        pending: "قيد المراجعة",
+        accepted: "مقبول",
+        rejected: "مرفوض"
+    };
+
+    return labels[status] || "غير محدد";
+}
+
+function formatDate(value) {
+    if (!value) return "غير محدد";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "غير محدد";
+    }
+
+    return date.toLocaleDateString("ar-EG");
+}
+
+function showLoadingRow(message) {
+    tableBody.innerHTML = `
+        <tr>
+            <td colspan="5" class="empty-message">
+                ${escapeHtml(message)}
+            </td>
+        </tr>
+    `;
+}
+
+async function fetchCompanyProfile() {
+    const response = await fetch(`${API_BASE}/me/`, {
+        headers: {
+            Authorization: `Token ${token}`
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.detail || data.message || "تعذر تحميل بيانات الحساب.");
+    }
+
+    if (data.user_type !== "company") {
+        throw new Error("هذه الصفحة مخصصة لحسابات الشركات فقط.");
+    }
+
+    companyName = data.company_name || "حساب الشركة";
+}
+
+async function loadApplications() {
+    if (!token) {
+        showLoadingRow("يرجى تسجيل الدخول بحساب الشركة أولاً.");
+        showMessage("لم يتم العثور على بيانات تسجيل الدخول.", "error");
+        return;
+    }
+
+    showLoadingRow("جاري تحميل طلبات التوظيف...");
+    refreshButton.disabled = true;
+
+    try {
+        await fetchCompanyProfile();
+
+        const response = await fetch(
+            `${API_BASE}/company/applications/`,
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Token ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail ||
+                data.message ||
+                "حدث خطأ أثناء تحميل الطلبات."
+            );
+        }
+
+        applications = Array.isArray(data)
+            ? data
+            : (data.results || []);
+
+        updateStatistics();
+        renderApplications();
+
+    } catch (error) {
+        applications = [];
+        updateStatistics();
+        showLoadingRow(error.message);
+        showMessage(error.message, "error");
+
+    } finally {
+        refreshButton.disabled = false;
+    }
+}
+
+function updateStatistics() {
+    totalCount.textContent = applications.length;
+
+    pendingCount.textContent = applications.filter(
+        item => item.status === "pending"
+    ).length;
+
+    acceptedCount.textContent = applications.filter(
+        item => item.status === "accepted"
+    ).length;
+}
+
+function renderApplications() {
+    const selectedStatus = statusFilter.value;
+
+    const filtered = applications.filter(item =>
+        selectedStatus === "all" || item.status === selectedStatus
+    );
+
+    if (!filtered.length) {
+        showLoadingRow("لا توجد طلبات توظيف في هذه الحالة.");
+        return;
+    }
+
+    tableBody.innerHTML = filtered.map(item => {
+        const graduate = item.graduate || {};
+
+        const statusClass = [
+            "pending",
+            "accepted",
+            "rejected"
+        ].includes(item.status) ? item.status : "pending";
+
+        return `
+            <tr>
+                <td>
+                    <select
+                        class="update-select"
+                        data-id="${Number(item.id)}"
+                        aria-label="تحديث حالة الطلب"
+                        ${!["pending", "accepted", "rejected"].includes(item.status) ? "disabled" : ""}
+                    >
+                        <option value="" selected disabled>تحديث الحالة</option>
+                        <option value="accepted">قبول الطلب</option>
+                        <option value="rejected">رفض الطلب</option>
+                    </select>
+                </td>
+
+                <td>
+                    <span class="status ${statusClass}">
+                        ${escapeHtml(getStatusLabel(item.status))}
+                    </span>
+                </td>
+
+                <td>${escapeHtml(formatDate(item.applied_at))}</td>
+
+                <td>
+                    <div class="candidate-name">
+                        ${escapeHtml(item.job_title || "وظيفة")}
+                    </div>
+                    <div class="secondary-text">
+                        ${escapeHtml(companyName)}
+                    </div>
+                </td>
+
+                <td>
+                    <div class="candidate-name">
+                        ${escapeHtml(graduate.full_name || "غير محدد")}
+                    </div>
+
+                    <div class="secondary-text">
+                        ${escapeHtml(graduate.university || "")}
+                    </div>
+
+                    <div class="secondary-text">
+                        ${escapeHtml(graduate.major || "")}
+                    </div>
+
+                    <button
+                        type="button"
+                        class="view-profile-button"
+                        data-profile-id="${Number(item.id)}"
+                    >
+                        عرض الملف الشخصي
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+
+    tableBody.querySelectorAll(".update-select").forEach(select => {
+        select.addEventListener("change", async function() {
+            const applicationId = this.dataset.id;
+            const newStatus = this.value;
+
+            if (!applicationId || !newStatus) return;
+
+            const confirmed = confirm(
+                newStatus === "accepted"
+                    ? "هل تريد قبول طلب التوظيف؟"
+                    : "هل تريد رفض طلب التوظيف؟"
+            );
+
+            if (!confirmed) {
+                this.value = "";
+                return;
+            }
+
+            await updateApplicationStatus(
+                applicationId,
+                newStatus,
+                this
+            );
+        });
+    });
+
+    tableBody.querySelectorAll(".view-profile-button").forEach(button => {
+        button.addEventListener("click", function() {
+            openGraduateProfile(this.dataset.profileId);
+        });
+    });
+}
+
+function profileField(label, value, full = false) {
+    if (value === null || value === undefined || value === "") {
+        value = "غير متوفر";
+    }
+
+    return `
+        <div class="profile-field ${full ? "full" : ""}">
+            <strong>${escapeHtml(label)}</strong>
+            <span>${escapeHtml(value)}</span>
+        </div>
+    `;
+}
+
+function profileLink(label, value) {
+    const url = safeUrl(value);
+
+    if (!url) return "";
+
+    return `
+        <a class="profile-link"
+           href="${escapeHtml(url)}"
+           target="_blank"
+           rel="noopener noreferrer">
+            ${escapeHtml(label)}
+        </a>
+    `;
+}
+
+async function openGraduateProfile(applicationId) {
+    const application = applications.find(
+        item => String(item.id) === String(applicationId)
+    );
+
+    if (!application) {
+        showMessage("لم يتم العثور على طلب المتقدم.", "error");
+        return;
+    }
+
+    const graduate = application.graduate || {};
+
+    profileModal.classList.add("show");
+    profileContent.innerHTML = `
+        <div class="modal-loading">جاري تحميل بيانات المتقدم...</div>
+    `;
+
+    const imageUrl = safeUrl(graduate.profile_image);
+    const resumeUrl = safeUrl(graduate.resume);
+
+    const imageHtml = imageUrl
+        ? `<img class="profile-image" src="${escapeHtml(imageUrl)}" alt="الصورة الشخصية" onerror="this.style.display='none'">`
+        : `<div class="profile-image" style="display:flex;align-items:center;justify-content:center;font-size:35px">👤</div>`;
+
+    profileContent.innerHTML = `
+        <div class="profile-top">
+            ${imageHtml}
+
+            <div>
+                <h3>${escapeHtml(graduate.full_name || "اسم غير متوفر")}</h3>
+                <p>${escapeHtml(graduate.major || "التخصص غير محدد")}</p>
+                <p>${escapeHtml(graduate.university || "الجامعة غير محددة")}</p>
+            </div>
+        </div>
+
+        <section class="profile-section">
+            <h3>المعلومات الشخصية والتواصل</h3>
+            <div class="profile-grid">
+                ${profileField("الاسم الكامل", graduate.full_name)}
+                ${profileField("البريد الإلكتروني", graduate.email)}
+                ${profileField("رقم الهاتف", graduate.phone)}
+                ${profileField("العنوان", graduate.address, true)}
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h3>المعلومات التعليمية</h3>
+            <div class="profile-grid">
+                ${profileField("الجامعة", graduate.university)}
+                ${profileField("التخصص", graduate.major)}
+                ${profileField("المستوى التعليمي", graduate.educational_level)}
+                ${profileField("سنة التخرج", graduate.graduation_year)}
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h3>المهارات والنبذة الشخصية</h3>
+            <div class="profile-grid">
+                ${profileField("المهارات", graduate.skills, true)}
+                ${profileField("نبذة عن الخريج", graduate.bio, true)}
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h3>بيانات طلب التوظيف</h3>
+            <div class="profile-grid">
+                ${profileField("الوظيفة المتقدم لها", application.job_title)}
+                ${profileField("تاريخ التقديم", formatDate(application.applied_at))}
+                ${profileField("حالة الطلب", getStatusLabel(application.status))}
+                ${profileField("المدينة", application.city)}
+                ${profileField("المنطقة", application.district)}
+                ${profileField("الشارع", application.street)}
+                ${profileField("المبنى", application.building)}
+                ${profileField("علامة مميزة", application.landmark)}
+                ${profileField("تفاصيل العنوان", application.address_details, true)}
+                ${profileField("رسالة التقديم", application.cover_letter, true)}
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h3>السيرة الذاتية والروابط</h3>
+            <div class="profile-links">
+                ${resumeUrl ? `
+                    <a class="profile-link"
+                       href="${escapeHtml(resumeUrl)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        فتح السيرة الذاتية PDF
+                    </a>
+                ` : ""}
+
+                ${profileLink("LinkedIn", graduate.linkedin_url)}
+                ${profileLink("معرض الأعمال", graduate.portfolio_url)}
+
+                ${!resumeUrl && !safeUrl(graduate.linkedin_url) && !safeUrl(graduate.portfolio_url)
+                    ? "<span>لا توجد ملفات أو روابط مضافة.</span>"
+                    : ""}
+            </div>
+        </section>
+    `;
+}
+
+function closeProfileModal() {
+    profileModal.classList.remove("show");
+}
+
+closeModal.addEventListener("click", closeProfileModal);
+
+profileModal.addEventListener("click", function(event) {
+    if (event.target === profileModal) {
+        closeProfileModal();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeProfileModal();
+    }
+});
+
+async function updateApplicationStatus(applicationId, newStatus, selectElement) {
+    selectElement.disabled = true;
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/company/applications/${applicationId}/status/`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Token ${token}`
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message ||
+                data.detail ||
+                "تعذر تحديث حالة الطلب."
+            );
+        }
+
+        const index = applications.findIndex(
+            item => String(item.id) === String(applicationId)
+        );
+
+        if (index !== -1) {
+            applications[index].status = data.status || newStatus;
+        }
+
+        updateStatistics();
+        renderApplications();
+
+        showMessage(
+            data.message || "تم تحديث حالة الطلب بنجاح.",
+            "success"
+        );
+
+    } catch (error) {
+        showMessage(error.message, "error");
+        selectElement.disabled = false;
+        selectElement.value = "";
+    }
+}
+
+statusFilter.addEventListener("change", renderApplications);
+refreshButton.addEventListener("click", loadApplications);
+
+loadApplications();
+</script>
+
+</body>
+</html>

@@ -1,248 +1,793 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة Open Doors</title>
+    <title>تسجيل الدخول | Open Doors</title>
+
     <style>
-        *{
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            
         }
-        html, body {
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
-        
-}
-        body{
-            background: linear-gradient(135deg, #eaedf0 45%, #f3e8de 45%);
+
+        :root {
+            --navy: #072138;
+            --navy-light: #103653;
+            --gold: #c98a1c;
+            --white: #ffffff;
+            --gray: #64748b;
+            --background: #f4f6f9;
         }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: var(--background);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
         header {
-            background-color: white;
-            height: 80px;
-        }
-        .container{
+            background: white;
+            padding: 15px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-right: 30px;
-
+            flex-wrap: wrap;
+            gap: 15px;
         }
-        .logo{
+
+        .brand {
             display: flex;
             align-items: center;
-            
-        }
-        .logo h1{
-            font-size: 30px;
-            font-family: 'Almarai', sans-serif; 
-            font-weight: bold;
+            gap: 10px;
             color: black;
-            margin-top: 17px;
-            position: relative;
-            left: 1220px;
-        }
-        .logo img{
-            width: 110px;
-            position: relative;
-            left: 1245px;
-            top: 10px;
-        }
-        nav{
-                padding-right: 150px;
-
-        }
-        nav li {
-                list-style: none;
-                padding-left: 40px;
-                font-size: 20px;
-                margin-top: 22px;
-                
-        }
-        nav ul {
-            display: flex;
-            
-        }
-        li a{
-            display: flex;
-            color: #000;
-            text-decoration: none;
             font-weight: bold;
-            position: relative;
-            left: 120px;
+            text-decoration: none;
         }
-        
+
+        .brand img {
+            width: 75px;
+            height: auto;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .nav-buttons a,
+        .nav-buttons button {
+            padding: 10px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
         .btn-contact {
-        background-color: blue;
-        color: #ffffff;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 1050px;
-    }
-    .btn-contact:hover {
-    background-color: #4d7ded;
-    }
-    .btn-contact-two {
-        background-color: white;
-        color: black;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 1120px;
-        border: 1px solid black;
-    }
-    .btn-contact-two:hover {
-    background-color: #4d7ded;
-    }
-        
-        a {
+            background-color: blue;
+            color: #ffffff;
+            border: 1px solid blue;
+        }
+
+        .btn-contact-two {
+            background-color: white;
+            color: black;
+            border: 1px solid black;
+        }
+
+        .logout-btn {
+            background: #a83232;
+            color: white;
+            border: 1px solid #a83232;
+        }
+
+        main {
+            min-height: calc(100vh - 85px);
             display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 520px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(7, 33, 56, 0.10);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .login-form {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-form h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .subtitle {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dce2e8;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 138, 28, 0.12);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-left: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--gold);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            background: #ad7415;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .message.error {
+            display: block;
+            color: #a61b1b;
+            background: #fff0f0;
+            border: 1px solid #ffd0d0;
+        }
+
+        .message.success {
+            display: block;
+            color: #176b38;
+            background: #edfff3;
+            border: 1px solid #bce8ca;
+        }
+
+        .register-text {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .register-text a {
+            color: var(--gold);
             text-decoration: none;
             font-weight: bold;
         }
-        
-    input{
-        border: none;
-        padding: 5px;
-        background-color: #f6f4ec;
-        border: 1px solid #d8e2d5;
-        border-radius: 5px;
-        position: relative;
-        left: -15px;
-        width: 250px;
-    }
-    label{
-        font-family: Arial, Helvetica, sans-serif;
-    }
-    .password{
-        padding-left: 22px;
-    }
-    .name{
-        padding-left: 24px;
 
-    }
-    .from{
-    width: 450px;
-    height: 55vh;
-    border-radius: 15px;
-    background-color: #fffdfdfa;
-    position: relative;
-    top: 90px;
-    left: 850px;
-    text-align: right;
-    padding: 40px;
-    }
-    .from h3{
-        margin-bottom: 45px;
-        color: #62776b;
-    }
-    .from h1{
-        margin-bottom: 15px;
-        
-    }
-    button{
-        border: none;
-        width: 350px;
-        background-color: rgb(231, 101, 9);
-        color: #ffffff;
-        padding: 12px 18px;
-        padding-left: 150px;
-        border-radius: 15px;
-        font-weight: bold;
-        position: relative;
-        top: 30px;
-        left: -15px;
-    }
-    .from p {
-        position: relative;
-        top: 65px;
-        font-size: 12px;
-        color: #62776b;
-    }
-    .p_a{
-        color: blue;
-        position: relative;
-        top: -20px;
-        left: 200px;
+        .login-image {
+            background: linear-gradient(145deg, var(--navy), var(--navy-light));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+            color: white;
+            text-align: center;
+        }
 
-    }
-    .registration span{
-        position: relative;
-        left: -65px;
-        color: #ffffff;
-    }
-    span{
-        color: rgb(231, 101, 9);
+        .login-image img {
+            width: 90%;
+            max-width: 360px;
+            max-height: 310px;
+            object-fit: contain;
+            margin-bottom: 25px;
+        }
 
-    }
-    .box-Ayman{
-        position: relative;
-        right: 390px;
-        top: -270px;
-        text-align: right;
-    }
-    .box-Ayman h1{
-        margin-bottom: 20px;
-        
-    }
-    .welcome{
-        position: relative;
-        left: 730px;
-        top: -280px;
-        width: 500px;
-    }
-    .img_log{
-        position: relative;
-        top: -400px;
-        width: 550px;
-    }
+        .login-image h2 {
+            color: var(--gold);
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .login-image p {
+            line-height: 1.9;
+            color: #e0e8ef;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            background: var(--navy);
+            color: #dbe4ed;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .login-image {
+                display: none;
+            }
+
+            .login-form {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .login-form h1 {
+                font-size: 25px;
+            }
+
+            .brand h1 {
+                font-size: 19px;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <header >
-        
-        <div class="container">
-            <div class="logo">
-                <img src="img/logo.png" alt="" class="logo_img">
-                <h1 class="logo">Open Doors</h1>
-        </div>
-        <nav>
-            <ul class="nav-links">
-                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
-                <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
-                <li><a href="ezz/companies.html">للشركات</a></li>
-                <li><a href="ezz/jobs.html">الوظائف</a></li>
-                <li><a href="index.html">الرئيسية</a></li>
-            </ul>
-        </nav>
-            <a href="from.html" class="btn-contact">تسجيل دخول </a>
-            <a href="Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
-        
-        </div>
-    </header>
-    <div class="from">
-        <h1>تعرف على <span class="h1">مستقبل واسع</span></h1>
-        <h3>ابدا رحلتك نحو الفرص لمستقبل أفضل</h3>    
-        <form action="index.html">
-        <input type="email" required>
-        <label for="">ُالبريد الالكتروني</label> <br><br>
-        <input type="password"minlength="8" maxlength="20" required >
-        <label for="" class="password">كلمة المرور </label><br>
-        <button type="submit" class="registration"><span>تسجيل دخول</span></button>
-        </form>
-        <p>تأكد من البيانات المدخلة قبل تسجيل الدخول</p>
-        
+
+<header>
+    <a class="brand" href="index.html">
+        <img src="img/logo.png" alt="Open Doors">
+        <h1>Open Doors</h1>
+    </a>
+
+    <nav id="mainNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="ezz/jobs.html">الوظائف</a>
+        <a href="ezz/companies.html">للشركات</a>
+    </nav>
+
+    <div class="nav-buttons" id="navButtons">
+        <a href="Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
+        <a href="from.html" class="btn-contact">تسجيل الدخول</a>
     </div>
-    
-    <img src="img/img_Log_in.png" alt="" class="img_log">
+</header>
+
+<main>
+    <div class="login-container">
+
+        <section class="login-form">
+
+            <h1 id="pageTitle">مرحباً بعودتك</h1>
+
+            <p class="subtitle" id="pageSubtitle">
+                سجّل الدخول إلى حسابك وابدأ رحلتك نحو فرص جديدة ومستقبل أفضل.
+            </p>
+
+            <div id="message" class="message"></div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="أدخل اسم المستخدم"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="أدخل كلمة المرور"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                        >
+                            إظهار
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="loginButton">
+                    تسجيل الدخول
+                </button>
+
+            </form>
+
+            <p class="register-text" id="registerText">
+                ليس لديك حساب؟
+                <a href="Create-account.html">أنشئ حساباً جديداً</a>
+            </p>
+
+        </section>
+
+        <section class="login-image">
+            <img src="img/img_Log_in.png" alt="تسجيل الدخول">
+
+            <h2>تعرف على مستقبل واسع</h2>
+
+            <p>
+                ابدأ رحلتك نحو الفرص لمستقبل أفضل.
+                Open Doors تربط الخريجين بالشركات وتفتح أبواب المستقبل.
+            </p>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    جميع الحقوق محفوظة © Open Doors
+</footer>
+
+<script>
+"use strict";
+
+const API_BASE = "http://127.0.0.1:8000/api/accounts/";
+
+const LOGIN_URL = API_BASE + "login/";
+const PROFILE_URL = API_BASE + "me/";
+const LOGOUT_URL = API_BASE + "logout/";
+
+const loginForm = document.getElementById("loginForm");
+const loginButton = document.getElementById("loginButton");
+const messageBox = document.getElementById("message");
+
+const mainNav = document.getElementById("mainNav");
+const navButtons = document.getElementById("navButtons");
+const registerText = document.getElementById("registerText");
+
+let redirecting = false;
+
+function showMessage(text, type) {
+    messageBox.textContent = text;
+    messageBox.className = "message " + type;
+}
+
+function getErrorMessage(data) {
+    if (typeof data === "string") return data;
+
+    if (data.detail) return data.detail;
+    if (data.message) return data.message;
+
+    return Object.entries(data)
+        .map(([key, value]) => {
+            return key + ": " +
+                (Array.isArray(value) ? value.join("، ") : value);
+        })
+        .join(" - ");
+}
+
+// تحديد لوحة التحكم من نوع الحساب الذي يرجعه الخادم
+function getDashboard(userType) {
+    const dashboards = {
+        graduate: "Graduated_panel.html",
+        company: "Company-Dashboard.html",
+        admin: "The-Platform.html"
+    };
+
+    return dashboards[userType] || null;
+}
+
+function getUserTypeName(userType) {
+    const names = {
+        graduate: "الخريج",
+        company: "الشركة",
+        admin: "المدير"
+    };
+
+    return names[userType] || "غير معروف";
+}
+
+// إظهار وإخفاء كلمة المرور
+document.getElementById("togglePassword")
+    .addEventListener("click", function () {
+
+        const passwordInput = document.getElementById("password");
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            this.textContent = "إخفاء";
+        } else {
+            passwordInput.type = "password";
+            this.textContent = "إظهار";
+        }
+    });
+
+// بناء القائمة حسب نوع الحساب
+function renderNavigation(userType) {
+
+    mainNav.innerHTML = `
+        <a href="index.html">الرئيسية</a>
+        <a href="ezz/jobs.html">الوظائف</a>
+        <a href="ezz/companies.html">للشركات</a>
+    `;
+
+    if (userType === "graduate") {
+
+        mainNav.innerHTML += `
+            <a href="Graduated_panel.html">لوحة الخريج</a>
+            <a href="Requests.html">طلباتي</a>
+        `;
+
+    } else if (userType === "company") {
+
+        mainNav.innerHTML += `
+            <a href="Company-Dashboard.html">لوحة الشركة</a>
+            <a href="Order-Management.html">إدارة الطلبات</a>
+        `;
+
+    } else if (userType === "admin") {
+
+        mainNav.innerHTML += `
+            <a href="The-Platform.html">إدارة المنصة</a>
+        `;
+    }
+
+    if (userType) {
+
+        navButtons.innerHTML = `
+            <button type="button" class="logout-btn" id="logoutButton">
+                تسجيل الخروج
+            </button>
+        `;
+
+        registerText.style.display = "none";
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", logout);
+
+    } else {
+
+        navButtons.innerHTML = `
+            <a href="Create-account.html" class="btn-contact-two">
+                إنشاء حساب جديد
+            </a>
+
+            <a href="from.html" class="btn-contact">
+                تسجيل الدخول
+            </a>
+        `;
+
+        registerText.style.display = "block";
+    }
+}
+
+// جلب بيانات الحساب من الخادم
+async function getProfile(token) {
+
+    const response = await fetch(PROFILE_URL, {
+        method: "GET",
+        headers: {
+            "Authorization": "Token " + token,
+            "Accept": "application/json"
+        }
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("استجابة الخادم غير صالحة.");
+    }
+
+    if (!response.ok) {
+        const error = new Error(getErrorMessage(data));
+        error.status = response.status;
+        throw error;
+    }
+
+    if (!["graduate", "company", "admin"].includes(data.user_type)) {
+        throw new Error("نوع الحساب غير مدعوم.");
+    }
+
+    return data;
+}
+
+// تحويل المستخدم إلى لوحة التحكم الصحيحة
+function redirectToDashboard(userType) {
+
+    const dashboard = getDashboard(userType);
+
+    if (!dashboard) {
+        showMessage("تعذر تحديد لوحة التحكم المناسبة.", "error");
+        return;
+    }
+
+    if (redirecting) return;
+
+    redirecting = true;
+
+    localStorage.setItem("openDoorsUserType", userType);
+
+    window.location.replace(dashboard);
+}
+
+// التحقق من الجلسة الحالية
+async function checkExistingSession() {
+
+    const token = localStorage.getItem("openDoorsToken");
+
+    if (!token) {
+        renderNavigation(null);
+        return;
+    }
+
+    try {
+
+        const profile = await getProfile(token);
+
+        localStorage.setItem("openDoorsUserType", profile.user_type);
+
+        redirectToDashboard(profile.user_type);
+
+    } catch (error) {
+
+        console.error("Session verification error:", error);
+
+        if (error.status === 401 || error.status === 403) {
+
+            localStorage.removeItem("openDoorsToken");
+            localStorage.removeItem("openDoorsUserType");
+
+            renderNavigation(null);
+
+        } else {
+
+            renderNavigation(null);
+
+            showMessage(
+                "تعذر الاتصال بالخادم للتحقق من الجلسة. تأكد من تشغيل الخادم.",
+                "error"
+            );
+        }
+    }
+}
+
+// تسجيل الدخول
+loginForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    if (redirecting) return;
+
+    messageBox.className = "message";
+    messageBox.textContent = "";
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!username || !password) {
+        showMessage("يرجى إدخال اسم المستخدم وكلمة المرور.", "error");
+        return;
+    }
+
+    loginButton.disabled = true;
+    loginButton.textContent = "جارٍ تسجيل الدخول...";
+
+    try {
+
+        const response = await fetch(LOGIN_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        let data = {};
+
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error("استجابة الخادم غير صالحة.");
+        }
+
+        if (!response.ok) {
+            throw new Error(getErrorMessage(data));
+        }
+
+        if (!data.token) {
+            throw new Error("لم يستلم الموقع رمز الدخول من الخادم.");
+        }
+
+        localStorage.setItem("openDoorsToken", data.token);
+
+        // نتحقق من نوع الحساب من قاعدة البيانات عبر API
+        const profile = await getProfile(data.token);
+
+        localStorage.setItem("openDoorsUserType", profile.user_type);
+
+        const dashboard = getDashboard(profile.user_type);
+
+        if (!dashboard) {
+            throw new Error("تعذر تحديد لوحة التحكم المناسبة.");
+        }
+
+        showMessage("تم تسجيل الدخول بنجاح. جارٍ تحويلك...", "success");
+
+        loginButton.textContent = "تم تسجيل الدخول";
+
+        redirectToDashboard(profile.user_type);
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        localStorage.removeItem("openDoorsToken");
+        localStorage.removeItem("openDoorsUserType");
+
+        renderNavigation(null);
+
+        showMessage(
+            error.message || "حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى.",
+            "error"
+        );
+
+        loginButton.disabled = false;
+        loginButton.textContent = "تسجيل الدخول";
+    }
+});
+
+// تسجيل الخروج
+async function logout() {
+
+    const token = localStorage.getItem("openDoorsToken");
+
+    try {
+
+        if (token) {
+
+            await fetch(LOGOUT_URL, {
+                method: "POST",
+                headers: {
+                    "Authorization": "Token " + token,
+                    "Accept": "application/json"
+                }
+            });
+        }
+
+    } catch (error) {
+
+        console.error("Logout request failed:", error);
+
+    } finally {
+
+        localStorage.removeItem("openDoorsToken");
+        localStorage.removeItem("openDoorsUserType");
+
+        window.location.replace("index.html");
+    }
+}
+
+// تشغيل الصفحة
+renderNavigation(null);
+checkExistingSession();
+
+</script>
 
 </body>
 </html>
+```

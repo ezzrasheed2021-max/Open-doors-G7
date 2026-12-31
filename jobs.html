@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الوظائف المتاحة | Open Doors</title>
+
   <style>
     :root {
       --navy: #072138;
-      --navy-text:9 #c98a1c;
-      --blue:#c98a1c;
-      --blue-hover: #14536;
+      --navy-text: #072138;
+      --blue: #c98a1c;
+      --blue-hover: #a87512;
       --blue-soft: #eaf3fc;
       --gold: #c98a1c;
       --bg: #f5f7fa;
@@ -36,6 +37,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      font-family: Arial, sans-serif;
     }
 
     a {
@@ -53,100 +55,101 @@
       margin: 0 auto;
       padding: 0 24px;
     }
+
     header {
-    background-color: white;
-    height: 80px;
-}
-
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-right: 30px;
-}
-
-header .logo {
-    display: flex;
-    align-items: center;
-    position: relative;
-    
-}
-
-header .logo h1 {
-    font-size: 30px;
-    font-family: 'Almarai', sans-serif;
-    font-weight: bold;
-    color: black;
-    margin-top: 17px;
-    position: relative;
-    left: 250px;
-    top: 2px;
-}
-
-header .logo img {
-    width: 110px;
-    position: relative;
-    top: 10px;
-}
-
-header nav {
-    padding-right: 150px;
-}
-
-header nav li {
-    list-style: none;
-    padding-left: 40px;
-    font-size: 20px;
-    margin-top: 20px;
-}
-
-header nav ul {
-    display: flex;
-}
-
-header li a {
-    font-size: 15px;
-    display: flex;
-    color: #000;
-    text-decoration: none;
-    font-weight: bold;
-    position: relative;
-    left: 120px;
-}
-
-header .btn-contact {
-    background-color: blue;
-    color: #ffffff;
-    padding: 8px 18px;
-    border-radius: 6px;
-    font-weight: bold;
-    margin-top: 19px;
-    position: relative;
-    right: 130px;
-}
-
-header .btn-contact:hover {
-    background-color: #4d7ded;
-}
-.btn-contact-two {
-        background-color: white;
-        color: black;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 120px;
-        border: 1px solid black;
+      background-color: white;
+      min-height: 80px;
     }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-right: 30px;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    header .logo h1 {
+      font-size: 30px;
+      font-family: 'Almarai', sans-serif;
+      font-weight: bold;
+      color: black;
+      margin-top: 17px;
+      position: relative;
+      left: 250px;
+      top: 2px;
+    }
+
+    header .logo img {
+      width: 110px;
+      position: relative;
+      top: 10px;
+    }
+
+    header nav {
+      padding-right: 150px;
+    }
+
+    header nav li {
+      list-style: none;
+      padding-left: 40px;
+      font-size: 20px;
+      margin-top: 20px;
+    }
+
+    header nav ul {
+      display: flex;
+    }
+
+    header li a {
+      font-size: 15px;
+      display: flex;
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+      position: relative;
+      left: 120px;
+      white-space: nowrap;
+    }
+
+    header .btn-contact {
+      background-color: blue;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-top: 19px;
+      position: relative;
+      right: 130px;
+      white-space: nowrap;
+    }
+
+    header .btn-contact:hover {
+      background-color: #4d7ded;
+    }
+
+    .btn-contact-two {
+      background-color: white;
+      color: black;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-top: 19px;
+      position: relative;
+      right: 120px;
+      border: 1px solid black;
+      white-space: nowrap;
+    }
+
     .btn-contact-two:hover {
-    background-color: #4d7ded;
+      background-color: #4d7ded;
+      color: white;
     }
-
-
-    .btn-primary:hover {
-      background-color: var(--blue-hover);
-    } */
 
     .hero {
       background: linear-gradient(180deg, #e7f1fb 0%, #f1f6fb 58%, var(--bg) 100%);
@@ -188,7 +191,7 @@ header .btn-contact:hover {
       border-radius: var(--radius-lg);
       padding: 12px;
       display: grid;
-      grid-template-columns: 1fr 170px 160px;
+      grid-template-columns: 1fr 190px 160px;
       gap: 12px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
@@ -336,6 +339,7 @@ header .btn-contact:hover {
       gap: 12px;
       padding-top: 14px;
       border-top: 1px solid #f1f5f9;
+      flex-wrap: wrap;
     }
 
     .category-badge {
@@ -347,6 +351,18 @@ header .btn-contact:hover {
       color: var(--blue);
       font-size: 0.82rem;
       font-weight: 700;
+    }
+
+    .salary-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #fff7e8;
+      color: #94620d;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .details-btn {
@@ -375,6 +391,36 @@ header .btn-contact:hover {
       padding: 40px 20px;
       text-align: center;
       color: var(--muted);
+    }
+
+    .status-message {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .status-message.error {
+      color: #b42318;
+      border-color: #f1b5b0;
+    }
+
+    .retry-btn {
+      margin-top: 12px;
+      padding: 9px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .retry-btn:hover {
+      background: var(--blue-hover);
     }
 
     .footer {
@@ -406,6 +452,20 @@ header .btn-contact:hover {
       font-size: 0.84rem;
     }
 
+    .footer h1 {
+      font-size: 20px;
+      position: relative;
+      left: 40px;
+      top: -30px;
+    }
+
+    .brand-logo {
+      width: 80px;
+      position: relative;
+      left: -50px;
+      top: 15px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -426,6 +486,8 @@ header .btn-contact:hover {
       border-radius: var(--radius-lg);
       width: 100%;
       max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 26px;
       box-shadow: 0 20px 50px rgba(7, 33, 56, 0.22);
     }
@@ -453,12 +515,45 @@ header .btn-contact:hover {
       color: #334155;
       font-size: 0.95rem;
       margin: 14px 0 20px;
+      white-space: pre-line;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-outline {
+      background: #f1f5f9;
+      color: #334155;
     }
 
     @media (max-width: 960px) {
       .jobs-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
       .nav-links {
         display: none;
       }
@@ -469,94 +564,115 @@ header .btn-contact:hover {
       .jobs-grid {
         grid-template-columns: 1fr;
       }
+
       .hero-title {
         font-size: 1.85rem;
       }
+
       .footer-inner {
         flex-direction: column;
         text-align: center;
       }
-      
-    }
-    .footer span{
-      font-size: 20px;
-      position: relative;
-      left: 22px;
-      top: -2px;
-    }
-    .brand-logo {
-        width: 80px;
-        position: relative;
-        left: -130px;
-        top: 15px;
+
+      header .container {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
       }
+
+      header .logo h1,
+      header .logo img,
+      header nav,
+      header .btn-contact,
+      .btn-contact-two,
+      .brand-logo {
+        position: static;
+      }
+    }
   </style>
 </head>
-<body>
-  <header>
-        <div class="container">
-            <div class="logo">
-                <img src="img/logo.png" alt="">
-                <h1 class="logo">Open Doors</h1>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="../index.html">الرئيسية</a></li>
-                    <li><a href="jobs.html">الوظائف</a></li>
-                    <li><a href="companies.html">للشركات</a></li>
-                    <li><a href="../Graduated_panel.html">لوحة الخريج</a></li>
-                    <li><a href="../The-Platform.html">إدارة المنصة</a></li>
 
-                </ul>
-            </nav>
-            <a href="../Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
-            <a href="../from.html" class="btn-contact">تسجيل الدخول</a>
-        </div>
-    </header>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="../img/logo.png" alt="Open Doors">
+        <h1 class="logo">Open Doors</h1>
+      </div>
+
+      <nav>
+        <ul class="nav-links" id="mainNavigation">
+          <li><a href="../index.html">الرئيسية</a></li>
+          <li><a href="jobs.html">الوظائف</a></li>
+          <li><a href="companies.html">للشركات</a></li>
+        </ul>
+      </nav>
+
+      <div id="accountActions">
+        <a href="../Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
+        <a href="../from.html" class="btn-contact">تسجيل الدخول</a>
+      </div>
+    </div>
+  </header>
 
   <section class="hero">
     <div class="container">
       <p class="hero-eyebrow">استكشف فرصتك التالية</p>
       <h1 class="hero-title">الوظائف المتاحة</h1>
       <p class="hero-subtitle">
-        وظائف متنوعة للخريجين في مجالات التقنية والتصميم والأعمال، ابحث وصفّ النتائج لتجد ما يناسبك.
+        وظائف متنوعة للخريجين في مجالات التقنية والتصميم والأعمال،
+        ابحث وصفّ النتائج لتجد ما يناسبك.
       </p>
     </div>
   </section>
 
   <main class="main-section">
     <div class="container">
+
       <div class="filter-bar" role="search">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
           </svg>
+
           <input
             type="text"
             id="searchInput"
             class="search-input"
-            placeholder="ابحث عن وظيفة أو شركة..."
-            aria-label="ابحث عن وظيفة أو شركة"
-          />
+            placeholder="ابحث عن وظيفة أو شركة أو موقع..."
+            aria-label="ابحث عن وظيفة أو شركة أو موقع"
+          >
         </div>
 
         <select id="categoryFilter" class="filter-select" aria-label="تصفية حسب المجال">
           <option value="all">كل المجالات</option>
-          <option value="تقنية">تقنية</option>
-          <option value="تصميم">تصميم</option>
-          <option value="أعمال">أعمال</option>
+          <option value="technology">تقنية</option>
+          <option value="design">تصميم</option>
+          <option value="business">أعمال</option>
+          <option value="administration">إدارة</option>
+          <option value="education">تعليم</option>
+          <option value="healthcare">صحة</option>
+          <option value="other">أخرى</option>
         </select>
 
         <select id="cityFilter" class="filter-select" aria-label="تصفية حسب المدينة">
           <option value="all">كل المدن</option>
+          <option value="غزة">غزة</option>
           <option value="وسطى">وسطى</option>
           <option value="دير البلح">دير البلح</option>
+          <option value="رفح">رفح</option>
+          <option value="خانيونس">خانيونس</option>
           <option value="عن بعد">عن بعد</option>
         </select>
       </div>
 
-      <p id="resultsCount" class="results-count">6 فرص متاحة</p>
+      <p id="resultsCount" class="results-count">جاري تحميل الوظائف...</p>
+
+      <div id="statusMessage" class="status-message">
+        جاري الاتصال بالخادم وتحميل الوظائف...
+      </div>
 
       <div id="jobsGrid" class="jobs-grid"></div>
     </div>
@@ -564,9 +680,9 @@ header .btn-contact:hover {
 
   <footer class="footer">
     <div class="container footer-inner">
-      <a href="#" class="brand" aria-label="Open Doors">
-        <img src="../img/logo.png" alt="Open Doors Logo" class="brand-logo" />
-        <span>Open Doors</span>
+      <a href="../index.html" class="brand" aria-label="Open Doors">
+        <img src="../img/logo.png" alt="Open Doors Logo" class="brand-logo">
+        <h1>Open Doors</h1>
       </a>
 
       <p>نفتح أبواب الفرص، ونقرّب المواهب من مستقبلها.</p>
@@ -582,84 +698,73 @@ header .btn-contact:hover {
           <h2 id="modalTitle" class="job-title"></h2>
           <p id="modalCompany" class="job-company" style="margin-bottom: 0;"></p>
         </div>
+
         <button id="closeModal" class="modal-close" aria-label="إغلاق">×</button>
       </div>
+
       <div id="modalMeta" class="job-meta"></div>
       <p id="modalDesc" class="modal-desc"></p>
-      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+
+      <div class="modal-actions">
         <button id="modalDismiss" class="btn btn-outline">إغلاق</button>
-        <a href="../Job-Application.html" class="btn btn-primary">التقديم على الوظيفة</a>
+        <a id="applyLink" href="../Job-Application.html" class="btn btn-primary">
+          التقديم على الوظيفة
+        </a>
       </div>
     </div>
   </div>
 
   <script>
-    const jobs = [
-      {
-        title: "مهندس برمجيات",
-        company: "شركة الأفق",
-        city: "الوسطى",
-        type: "دوام كامل",
-        category: "تقنية",
-        description: "المشاركة في تصميم وتطوير تطبيقات ويب قابلة للتوسع وكتابة كود نظيف بالتعاون مع فريق المنتج."
-      },
-      {
-        title: "مصمم تجربة مستخدم",
-        company: "شركة المستقبل",
-        city: "غزة",
-        type: "دوام كامل",
-        category: "تصميم",
-        description: "إجراء أبحاث المستخدمين وبناء النماذج الأولية وتصميم واجهات واضحة وسهلة الاستخدام."
-      },
-      {
-        title: "محلل بيانات",
-        company: "شركة روافد",
-        city: "عن بعد",
-        type: "دوام مرن",
-        category: "تقنية",
-        description: "تحليل بيانات الأداء وإعداد لوحات مؤشرات دورية لدعم قرارات الفرق الإدارية والتقنية."
-      },
-      {
-        title: "أخصائي تسويق رقمي",
-        company: "شركة نماء",
-        city: "رفح",
-        type: "دوام كامل",
-        category: "أعمال",
-        description: "تخطيط وإدارة الحملات الرقمية عبر منصات التواصل ومحركات البحث وقياس معدلات التحويل."
-      },
-      {
-        title: "مطور واجهات أمامية",
-        company: "شركة ابتكار",
-        city: "عن بعد",
-        type: "دوام كامل",
-        category: "تقنية",
-        description: "بناء واجهات مستخدم متجاوبة وسريعة تدعم اللغة العربية واتجاه RTL بدقة عالية."
-      },
-      {
-        title: "منسق مشاريع",
-        company: "شركة آفاق",
-        city:"خانيونس",
-        type: "دوام كامل",
-        category: "أعمال",
-        description: "متابعة الجداول الزمنية للمشاريع وتنسيق المهام والتواصل المستمر بين الفرق وأصحاب المصلحة."
-      }
-    ];
+    const API_BASE = "http://127.0.0.1:8000/api/accounts";
+    const API_URL = `${API_BASE}/jobs/`;
+
+    let jobs = [];
+    let currentUserType = null;
+
+    const CATEGORY_LABELS = {
+      technology: "تقنية",
+      design: "تصميم",
+      business: "أعمال",
+      administration: "إدارة",
+      education: "تعليم",
+      healthcare: "صحة",
+      other: "أخرى"
+    };
+
+    const JOB_TYPE_LABELS = {
+      full_time: "دوام كامل",
+      part_time: "دوام جزئي",
+      remote: "عن بُعد",
+      freelance: "عمل حر",
+      internship: "تدريب"
+    };
+
+    // العملات المعتمدة في المنصة
+    const CURRENCY_LABELS = {
+      USD: { symbol: "$", name: "دولار أمريكي" },
+      ILS: { symbol: "₪", name: "شيكل" },
+      JOD: { symbol: "د.أ", name: "دينار أردني" },
+      EUR: { symbol: "€", name: "يورو" }
+    };
 
     const briefcaseIcon = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.9" aria-hidden="true">
         <rect x="3" y="7" width="18" height="13" rx="2.5"></rect>
         <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
         <line x1="3" y1="12" x2="21" y2="12"></line>
       </svg>`;
 
     const pinIcon = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.9" aria-hidden="true">
         <path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"></path>
         <circle cx="12" cy="10" r="2.5"></circle>
       </svg>`;
 
     const clockIcon = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.9" aria-hidden="true">
         <circle cx="12" cy="12" r="9"></circle>
         <polyline points="12 7 12 12 15.5 14"></polyline>
       </svg>`;
@@ -669,88 +774,479 @@ header .btn-contact:hover {
     const searchInput = document.getElementById("searchInput");
     const categoryFilter = document.getElementById("categoryFilter");
     const cityFilter = document.getElementById("cityFilter");
+    const statusMessage = document.getElementById("statusMessage");
 
     const modal = document.getElementById("jobModal");
     const modalTitle = document.getElementById("modalTitle");
     const modalCompany = document.getElementById("modalCompany");
     const modalMeta = document.getElementById("modalMeta");
     const modalDesc = document.getElementById("modalDesc");
+    const applyLink = document.getElementById("applyLink");
 
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function (char) {
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        };
+
+        return entities[char];
+      });
+    }
+
+    // إعداد القائمة حسب نوع الحساب الذي يؤكده الخادم
+    function renderNavigation(userType) {
+      const navigation = document.getElementById("mainNavigation");
+      const actions = document.getElementById("accountActions");
+
+      let links = `
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="jobs.html">الوظائف</a></li>
+      `;
+
+      if (userType === "graduate") {
+        links += `
+          <li><a href="../Graduated_panel.html">لوحة الخريج</a></li>
+          <li><a href="../Requests.html">طلباتي</a></li>
+        `;
+      } else if (userType === "company") {
+        links += `
+          <li><a href="../Company-Dashboard.html">لوحة الشركة</a></li>
+          <li><a href="../Order-Management.html">إدارة الطلبات</a></li>
+        `;
+      } else if (userType === "admin") {
+        links += `
+          <li><a href="../The-Platform.html">إدارة المنصة</a></li>
+        `;
+      } else {
+        links += `
+          <li><a href="companies.html">للشركات</a></li>
+        `;
+      }
+
+      navigation.innerHTML = links;
+
+      if (userType) {
+        actions.innerHTML = `
+          <a href="#" class="btn-contact" id="logoutButton">تسجيل الخروج</a>
+        `;
+
+        document.getElementById("logoutButton")
+          .addEventListener("click", logout);
+      } else {
+        actions.innerHTML = `
+          <a href="../Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
+          <a href="../from.html" class="btn-contact">تسجيل الدخول</a>
+        `;
+      }
+    }
+
+    // التحقق من الحساب من الخادم وعدم الاعتماد على localStorage وحده
+    async function initializeNavigation() {
+      const token = localStorage.getItem("openDoorsToken");
+
+      if (!token) {
+        currentUserType = null;
+        renderNavigation(null);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/me/`, {
+          method: "GET",
+          headers: {
+            "Authorization": `Token ${token}`,
+            "Accept": "application/json"
+          }
+        });
+
+        if (response.status === 401) {
+          localStorage.removeItem("openDoorsToken");
+          localStorage.removeItem("openDoorsUserType");
+          currentUserType = null;
+          renderNavigation(null);
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("تعذر التحقق من الحساب.");
+        }
+
+        const user = await response.json();
+
+        currentUserType = user.user_type || null;
+
+        if (currentUserType) {
+          localStorage.setItem("openDoorsUserType", currentUserType);
+        }
+
+        renderNavigation(currentUserType);
+
+      } catch (error) {
+        console.error("Account verification error:", error);
+
+        // عند تعذر الاتصال لا نعرض روابط حساب غير متحقق منه
+        currentUserType = null;
+        renderNavigation(null);
+      }
+    }
+
+    // تسجيل الخروج
+    async function logout(event) {
+      if (event) event.preventDefault();
+
+      const token = localStorage.getItem("openDoorsToken");
+
+      try {
+        if (token) {
+          await fetch(`${API_BASE}/logout/`, {
+            method: "POST",
+            headers: {
+              "Authorization": `Token ${token}`,
+              "Accept": "application/json"
+            }
+          });
+        }
+      } catch (error) {
+        console.error("Logout error:", error);
+      } finally {
+        localStorage.removeItem("openDoorsToken");
+        localStorage.removeItem("openDoorsUserType");
+        window.location.href = "../from.html";
+      }
+    }
+
+    function translateJobType(type) {
+      return JOB_TYPE_LABELS[type] || type || "غير محدد";
+    }
+
+    function translateCategory(category) {
+      return CATEGORY_LABELS[category] || "أخرى";
+    }
+
+    // لا نعرض إلا الوظائف النشطة، مع دعم السجلات القديمة التي لا تحتوي status.
+    function isJobAvailable(job) {
+      const status = String(job.status || "").toLowerCase();
+
+      if (status) {
+        return status === "active" && job.is_active !== false;
+      }
+
+      return job.is_active !== false;
+    }
+
+    function normalizeText(value) {
+      return String(value || "")
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+
+    function normalizeCity(city) {
+      const value = normalizeText(city);
+
+      const cities = {
+        "الوسطى": "وسطى",
+        "المحافظة الوسطى": "وسطى",
+        "خان يونس": "خانيونس",
+        "خانيونس": "خانيونس",
+        "غزة": "غزة",
+        "رفح": "رفح",
+        "دير البلح": "دير البلح",
+        "عن بعد": "عن بعد",
+        "عن بُعد": "عن بعد",
+        "remote": "عن بعد"
+      };
+
+      return cities[value] || value;
+    }
+
+    function showStatus(message, isError = false) {
+      statusMessage.textContent = message;
+      statusMessage.className = isError
+        ? "status-message error"
+        : "status-message";
+
+      statusMessage.style.display = "block";
+    }
+
+    // تحميل الوظائف من الخادم
+    async function loadJobs() {
+      jobsGrid.innerHTML = "";
+      resultsCount.textContent = "جاري تحميل الوظائف...";
+      showStatus("جاري تحميل الوظائف من قاعدة البيانات...");
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "GET",
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP Error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        jobs = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.results) ? data.results : []);
+
+        statusMessage.style.display = "none";
+        renderJobs();
+
+      } catch (error) {
+        console.error("Jobs API Error:", error);
+
+        showStatus(
+          "تعذر الاتصال بالخادم. تأكد من تشغيل Django ثم حاول مرة أخرى.",
+          true
+        );
+
+        resultsCount.textContent = "تعذر تحميل الوظائف";
+
+        jobsGrid.innerHTML = `
+          <div class="empty-state">
+            <p>لم نتمكن من تحميل الوظائف حاليًا.</p>
+            <button type="button" class="retry-btn" id="retryButton">
+              إعادة المحاولة
+            </button>
+          </div>
+        `;
+
+        document.getElementById("retryButton")
+          .addEventListener("click", loadJobs);
+      }
+    }
+
+    // عرض الوظائف مع البحث والتصفية
     function renderJobs() {
-      const query = searchInput.value.trim().toLowerCase();
+      const query = normalizeText(searchInput.value).toLowerCase();
       const selectedCategory = categoryFilter.value;
       const selectedCity = cityFilter.value;
 
-      const filtered = jobs.filter((job) => {
+      // استبعاد الوظائف المتوقفة والمنتهية
+      const availableJobs = jobs.filter(isJobAvailable);
+
+      const filtered = availableJobs.filter((job) => {
+        const title = normalizeText(job.title).toLowerCase();
+        const company = normalizeText(job.company).toLowerCase();
+        const location = normalizeCity(job.location);
+        const description = normalizeText(job.description).toLowerCase();
+        const requirements = normalizeText(job.requirements).toLowerCase();
+
         const matchesQuery =
           !query ||
-          job.title.toLowerCase().includes(query) ||
-          job.company.toLowerCase().includes(query);
+          title.includes(query) ||
+          company.includes(query) ||
+          location.toLowerCase().includes(query) ||
+          description.includes(query) ||
+          requirements.includes(query);
+
         const matchesCategory =
-          selectedCategory === "all" || job.category === selectedCategory;
+          selectedCategory === "all" ||
+          job.category === selectedCategory;
+
         const matchesCity =
-          selectedCity === "all" || job.city === selectedCity;
+          selectedCity === "all" ||
+          location === selectedCity;
+
         return matchesQuery && matchesCategory && matchesCity;
       });
 
       resultsCount.textContent = `${filtered.length} فرص متاحة`;
 
       if (filtered.length === 0) {
-        jobsGrid.innerHTML = `<div class="empty-state">لا توجد وظائف مطابقة لخيارات البحث الحالية.</div>`;
+        const noJobsAtAll = availableJobs.length === 0;
+
+        jobsGrid.innerHTML = `
+          <div class="empty-state">
+            ${
+              noJobsAtAll
+                ? "لا توجد وظائف منشورة للعامة حاليًا. نعمل على إضافة فرص جديدة قريبًا."
+                : "لا توجد وظائف مطابقة لخيارات البحث الحالية. جرّب تغيير كلمات البحث أو الفلاتر."
+            }
+          </div>
+        `;
+
         return;
       }
 
-      jobsGrid.innerHTML = filtered
-        .map(
-          (job, idx) => `
+      jobsGrid.innerHTML = filtered.map((job) => {
+        const title = escapeHTML(job.title || "بدون عنوان");
+        const company = escapeHTML(job.company || "شركة غير محددة");
+        const city = escapeHTML(job.location || "غير محدد");
+        const type = escapeHTML(translateJobType(job.job_type));
+        const category = escapeHTML(translateCategory(job.category));
+        const salary = escapeHTML(getSalary(job));
+
+        return `
           <article class="job-card">
             <div class="card-top">
               <div>
-                <h2 class="job-title">${job.title}</h2>
-                <p class="job-company">${job.company}</p>
+                <h2 class="job-title">${title}</h2>
+                <p class="job-company">${company}</p>
+
                 <div class="job-meta">
-                  <span class="meta-item">${pinIcon}<span>${job.city}</span></span>
-                  <span class="meta-item">${clockIcon}<span>${job.type}</span></span>
+                  <span class="meta-item">
+                    ${pinIcon}
+                    <span>${city}</span>
+                  </span>
+
+                  <span class="meta-item">
+                    ${clockIcon}
+                    <span>${type}</span>
+                  </span>
                 </div>
               </div>
-              <div class="job-icon-box">${briefcaseIcon}</div>
+
+              <div class="job-icon-box">
+                ${briefcaseIcon}
+              </div>
             </div>
+
             <div class="card-bottom">
-              <span class="category-badge">${job.category}</span>
-              <button type="button" class="details-btn" data-index="${idx}">عرض التفاصيل</button>
+              <span class="category-badge">${category}</span>
+
+              <span class="salary-badge">${salary}</span>
+
+              <button
+                type="button"
+                class="details-btn"
+                data-job-id="${escapeHTML(job.id)}">
+                عرض التفاصيل
+              </button>
             </div>
           </article>
-        `
-        )
-        .join("");
+        `;
+      }).join("");
 
-      jobsGrid.querySelectorAll(".details-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = filtered[Number(btn.dataset.index)];
-          modalTitle.textContent = item.title;
-          modalCompany.textContent = item.company;
-          modalMeta.innerHTML = `
-            <span class="meta-item">${pinIcon}<span>${item.city}</span></span>
-            <span class="meta-item">${clockIcon}<span>${item.type}</span></span>
-            <span class="category-badge">${item.category}</span>
-          `;
-          modalDesc.textContent = item.description;
-          modal.classList.add("open");
+      jobsGrid.querySelectorAll(".details-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          const jobId = Number(button.dataset.jobId);
+
+          const selectedJob = filtered.find(
+            job => Number(job.id) === jobId
+          );
+
+          if (selectedJob) {
+            showJobDetails(selectedJob);
+          }
         });
       });
     }
 
+    // تجهيز الراتب مع العملة
+    function getSalary(job) {
+      if (
+        job.salary === null ||
+        job.salary === undefined ||
+        String(job.salary).trim() === ""
+      ) {
+        return "الراتب غير محدد";
+      }
+
+      const currencyCode = String(job.currency || "USD").toUpperCase();
+
+      const currency = CURRENCY_LABELS[currencyCode] || {
+        symbol: currencyCode,
+        name: currencyCode
+      };
+
+      // إزالة رمز العملة إن كان محفوظًا مسبقًا داخل قيمة الراتب
+      const amount = String(job.salary)
+        .trim()
+        .replace(/\s*(USD|ILS|JOD|EUR|\$|₪|€|د\.أ)\s*$/i, "")
+        .trim();
+
+      return `${amount} ${currency.symbol} (${currency.name})`;
+    }
+
+    // عرض تفاصيل الوظيفة
+    function showJobDetails(job) {
+      modalTitle.textContent = job.title || "بدون عنوان";
+      modalCompany.textContent = job.company || "شركة غير محددة";
+
+      const city = job.location || "غير محدد";
+      const type = translateJobType(job.job_type);
+      const salary = getSalary(job);
+      const category = translateCategory(job.category);
+
+      modalMeta.innerHTML = `
+        <span class="meta-item">
+          ${pinIcon}
+          <span>${escapeHTML(city)}</span>
+        </span>
+
+        <span class="meta-item">
+          ${clockIcon}
+          <span>${escapeHTML(type)}</span>
+        </span>
+
+        <span class="category-badge">
+          ${escapeHTML(category)}
+        </span>
+
+        <span class="salary-badge">
+          ${escapeHTML(salary)}
+        </span>
+      `;
+
+      const description = job.description || "لا يوجد وصف متاح.";
+      const requirements = job.requirements || "لم يتم تحديد المتطلبات.";
+
+      modalDesc.textContent =
+        `المجال: ${category}\n\n` +
+        `الوصف:\n${description}\n\n` +
+        `المتطلبات:\n${requirements}\n\n` +
+        `الراتب: ${salary}`;
+
+      // الشركات والمديرون لا يقدمون على الوظائف
+      if (currentUserType === "company" || currentUserType === "admin") {
+        applyLink.style.display = "none";
+      } else {
+        applyLink.style.display = "inline-block";
+        applyLink.href =
+          `../Job-Application.html?job_id=${encodeURIComponent(job.id)}`;
+      }
+
+      modal.classList.add("open");
+    }
+
+    // أحداث البحث والتصفية
     searchInput.addEventListener("input", renderJobs);
     categoryFilter.addEventListener("change", renderJobs);
     cityFilter.addEventListener("change", renderJobs);
 
-    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
-    document.getElementById("modalDismiss").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
+    // إغلاق نافذة التفاصيل
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modal.classList.remove("open");
     });
 
-    renderJobs();
+    document.getElementById("modalDismiss").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.classList.remove("open");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        modal.classList.remove("open");
+      }
+    });
+
+    // بدء التحقق من الحساب وتحميل الوظائف
+    initializeNavigation();
+    loadJobs();
   </script>
+
 </body>
 </html>

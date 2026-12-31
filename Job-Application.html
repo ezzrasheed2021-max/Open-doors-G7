@@ -1,414 +1,1129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة Open Doors</title>
+    <title>التقديم على وظيفة - Open Doors</title>
+
     <style>
-        *{
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            
         }
-        html, body {
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
-}
-        body{      
-            background-color: #f5f8fb;
 
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
         }
+
+        body {
+            background-color: #f5f8fb;
+            font-family: Arial, sans-serif;
+            visibility: hidden;
+        }
+
         header {
             background-color: white;
-            height: 80px;
+            min-height: 80px;
         }
-        .container{
+
+        .container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-right: 30px;
-
+            padding: 10px 30px;
+            gap: 15px;
+            flex-wrap: wrap;
         }
-        .logo{
+
+        .logo {
             display: flex;
             align-items: center;
-            
-        }
-        .logo h1{
-            font-size: 30px;
-            font-family: 'Almarai', sans-serif; 
-            font-weight: bold;
-            color: black;
-            margin-top: 17px;
+            gap: 8px;
             position: relative;
-            left: 1220px;
+            top: 12px;
+            left: 80px;
         }
-        .logo img{
-            width: 110px;
-            position: relative;
-            left: 1245px;
-            top: 10px;
-        }
-        nav{
-                padding-right: 150px;
 
+        .logo h1 {
+            font-size: 25px;
+            color: black;
         }
-        nav li {
-                list-style: none;
-                padding-left: 40px;
-                font-size: 20px;
-                margin-top: 20px;
-                
+
+        .logo h1 a {
+            text-decoration: none;
+            color: #000;
         }
+
+        .logo img {
+            width: 90px;
+            position: relative;
+            right: 210px;
+        }
+
         nav ul {
             display: flex;
-            
+            flex-wrap: wrap;
+            gap: 25px;
+            list-style: none;
         }
-        li a{
-            display: flex;
+
+        nav a {
             color: #000;
             text-decoration: none;
             font-weight: bold;
-            
+            position: relative;
+            top: 12px;
+            left: 15px;
+            font-size: 18px;
         }
-        
-        .btn-contact {
-        background-color: blue;
-        color: #ffffff;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 1350px;
-    }
-    .btn-contact:hover {
-    background-color: #4d7ded;
-    }
-    
-        
-        a {
-            display: flex;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        .from{
-            width: 650px;
-            height: 85vh;
-            border-radius: 15px;
-            background-color: #ffffff;
-            position: relative;
-            top: 30px;
-            left: 800px;
-            text-align: right;
-            padding: 40px;
-            }
-    .from h1{
-        
-        margin-bottom: 75px;
-    }
-        
-        
-    input{
-        border: none;
-        padding: 5px;
-        background-color: #ffffff;
-        border: 1px solid #d8e2d5;
-        border-radius: 5px;
-        position: relative;
-        left: -15px;
-        width: 250px;
-    }
-    label{
-        font-family: Arial, Helvetica, sans-serif;
-    }
-    .name {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            top: -50px;
-            }
-    .name label {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            }
-    .name input{
-            position: relative;
-            left: 320px;
-            background-color: #ffffff;
-        }
-    .email {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            top: -100px;
-            right: 270px;
-            }
-    .email label {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            }
-    .email input{
-            position: relative;
-            left: 320px;
-            background-color: #ffffff;
-        }
-    .phone {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            top: -90px;
-            }
-    .phone label {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            }
-    .phone input{
-            position: relative;
-            left: 320px;
-            background-color: #ffffff;
-        }
-    .option {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            top: -140px;
-            right: 270px;
-            }
-    .option label {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            }
-    .option select{
-            position: relative;
-            width: 250px;
-            padding: 5px;
-            border-radius: 7px;
-            background-color: #ffffff;
-            border: 1px solid #d8e2d5;
-            left: 320px;
-        }
-        .two{
-            position: relative;
-            top: -120px;
-        }
-        .university {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            top: -60px;
-            }
-    .university label {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            }
-    .university input{
-            position: relative;
-            left: 320px;
-            background-color: #ffffff;
-        }
-        .Specialization {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            top: -90px;
-            }
-    .Specialization label {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            position: relative;
-            right: 270px;
-            top: -18px;
-            }
-    .Specialization input{
-            position: relative;
-            top: -20px;
-            left: 55px;
-            background-color: #ffffff;
-        }
-        .two .option{
-            position: relative;
-            top: -100px;
-            right: 0px;
-        }
-        .option-two{
-            position: relative;
-            top: -130px;
-        }
-        .textarea{
-            position: relative;
-            top: -250px;
-        }
-        textarea {
-            position: relative;
-            top: 8px;
-            width: 80%;
-            font-family: 'Cairo', sans-serif;
-            font-size: 14px;
-            background-color: #ffffff;
-            border: 1px solid #d8e2d5;
-            border-radius: 10px;
-            padding: 11px 14px;
-            text-align: right;
-            }
-            .send-request {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 24px;
-            
-            }
 
-            .btn-submit {
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             position: relative;
-            right: 150px;
-            top: -55px;
+            top: 12px;
+        }
+
+        .notif-btn {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            border: 1px solid #d8e2d5;
+            background-color: #f5f8fb;
+            color: #000;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .notif-btn:hover {
+            background-color: #e6f0fa;
+            border-color: #4d7ded;
+        }
+
+        .notif-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background-color: #ed782d;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .notif-badge[hidden] {
+            display: none !important;
+        }
+
+        .btn-contact {
+            background-color: white;
+            color: black;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #000;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-contact:hover {
+            background-color: #4d7ded;
+            color: #ffffff;
+            border-color: #4d7ded;
+        }
+
+        .from {
+            width: min(650px, 92%);
+            min-height: 650px;
+            border-radius: 15px;
+            background-color: white;
+            position: relative;
+            margin: 30px auto;
+            padding: 35px;
+            text-align: right;
+        }
+
+        .from h1 {
+            margin-bottom: 30px;
+            font-size: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .optional-tag {
+            color: #6c757d;
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d8e2d5;
+            border-radius: 7px;
+            background-color: white;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4d7ded;
+        }
+
+        input:disabled, select:disabled {
+            background-color: #f1f3f5;
+            color: #555;
+        }
+
+        .section-title {
+            margin: 30px 0 20px;
+            font-size: 21px;
+        }
+
+        .address-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .address-section.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .textarea {
+            margin-top: 22px;
+        }
+
+        textarea {
+            margin-top: 8px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .send-request {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 25px;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             color: white;
-            font-family: 'Cairo', sans-serif;
             font-size: 14px;
             font-weight: 700;
             border: none;
             border-radius: 10px;
-            padding: 12px 24px;
+            padding: 13px 28px;
             background-color: #ed782d;
-            transition: 0.5s;
-            }
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-            .btn-submit:hover {
+        .btn-submit:hover {
+            background-color: #d96620;
             transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 7px;
+            display: none;
+            line-height: 1.7;
+        }
+
+        #message.success {
+            display: block;
+            background: #e8f7ed;
+            color: #176b35;
+        }
+
+        #message.error {
+            display: block;
+            background: #fdecec;
+            color: #a52222;
+        }
+
+        .img_Apply {
+            position: fixed;
+            left: 25px;
+            bottom: 30px;
+            z-index: -1;
+        }
+
+        .img_Apply img {
+            width: min(300px, 25vw);
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                justify-content: center;
             }
-    
-    .from p {
-        position: relative;
-        top: 55px;
-        left: -100px;
-        color: #62776b;
-    }
-    .p_a{
-        color: blue;
-        position: relative;
-        top: -20px;
-        left: 200px;
 
-    }
-    .registration span{
-        position: relative;
-        left: -65px;
-        color: #ffffff;
-    }
+            .logo {
+                left: 0;
+            }
 
-    .img_Apply img{
-        width: 350px;
-        position: relative;
-        top: -620px;
-        left: 250px;
-    }
-    
+            .logo img {
+                right: 0;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .from {
+                padding: 25px 20px;
+            }
+
+            .img_Apply {
+                display: none;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <header >
-        
-        <div class="container">
-            <div class="logo">
-                <img src="img/logo.png" alt="">
-                <h1 class="logo">Open Doors</h1>
+
+<header>
+    <div class="container">
+
+        <div class="logo">
+            <img src="img/logo.png" alt="Open Doors">
+            <h1><a href="index.html">Open Doors</a></h1>
         </div>
+
         <nav>
-            <ul class="nav-links">
-                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
-                <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
-                <li><a href="ezz/companies.html">للشركات</a></li>
-                <li><a href="ezz/jobs.html">الوظائف</a></li>
+            <ul id="mainNavigation">
                 <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="ezz/jobs.html">الوظائف</a></li>
+                <li><a href="ezz/companies.html">للشركات</a></li>
             </ul>
         </nav>
-            <a href="from.html" class="btn-contact">تسجيل الدخول</a>
 
-        
+        <div class="header-actions">
+            <a href="notifications.html" class="notif-btn"
+               id="notificationBell" aria-label="الإشعارات"
+               title="عرض الإشعارات">
+                <svg class="notif-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notif-badge" id="notificationBadge"
+                      aria-live="polite" aria-atomic="true" hidden>0</span>
+            </a>
+
+            <a href="from.html" class="btn-contact" id="authButton">
+                تسجيل الدخول
+            </a>
         </div>
-    </header>
-    <div class="from">        
-        <h1>بياناتك الشخصية</h1>
-        <form action="index.html">
-        <div class="name">
-            <label for="">الاسم الكامل</label>
-            <input type="name" required>
+
+    </div>
+</header>
+
+<div class="from">
+
+    <h1>بياناتك الشخصية</h1>
+
+    <form id="applicationForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="full_name">الاسم الكامل</label>
+                <input type="text" id="full_name" placeholder="الاسم الكامل" required>
+            </div>
+
+            <div class="field">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="field">
+                <label for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" placeholder="+970 5X XXX XXXX"
+                       dir="ltr" maxlength="20">
+            </div>
+
+            <div class="field">
+                <label for="city">المدينة / المحافظة</label>
+                <select id="city" required>
+                    <option value="" selected disabled>اختر المدينة</option>
+                    <option value="شمال غزة">شمال غزة</option>
+                    <option value="غزة">غزة</option>
+                    <option value="الوسطى">الوسطى</option>
+                    <option value="خانيونس">خانيونس</option>
+                    <option value="رفح">رفح</option>
+                </select>
+            </div>
+
         </div>
-        <div class="email">
-            <label for="">ُالبريد الالكتروني</label>
-            <input type="email" required>
+
+        <div id="addressSection" class="address-section">
+            <h2 class="section-title">العنوان بالتفصيل</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="district">الحي / المنطقة / المخيم</label>
+                    <input type="text" id="district"
+                           placeholder="مثال: حي الرمال / مخيم جباليا / وسط البلد">
+                </div>
+
+                <div class="field">
+                    <label for="street">الشارع</label>
+                    <input type="text" id="street"
+                           placeholder="مثال: شارع الجلاء / شارع الوحدة">
+                </div>
+
+                <div class="field">
+                    <label for="building">
+                        رقم المبنى / الطابق / الشقة
+                        <span class="optional-tag">(اختياري)</span>
+                    </label>
+                    <input type="text" id="building"
+                           placeholder="مثال: عمارة النور، طابق 3، شقة 6">
+                </div>
+
+                <div class="field">
+                    <label for="landmark">
+                        علامة مميزة
+                        <span class="optional-tag">(اختياري)</span>
+                    </label>
+                    <input type="text" id="landmark"
+                           placeholder="مثال: بالقرب من دوار الساعة">
+                </div>
+
+                <div class="field full-width">
+                    <label for="address_details">
+                        ملاحظات إضافية للعنوان
+                        <span class="optional-tag">(اختياري)</span>
+                    </label>
+                    <textarea id="address_details"
+                              placeholder="أي تفاصيل إضافية تساعد في تحديد الموقع بدقة"
+                              style="min-height: 70px;"></textarea>
+                </div>
+
+            </div>
         </div>
-        <div class="phone">
-            <label for="">رقم الجوال</label>
-            <input type="phone" required>
+
+        <h2 class="section-title">تعليمك والوظيفة</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="university">الجامعة</label>
+                <input type="text" id="university"
+                       placeholder="كلية مجتمع غزة" required>
+            </div>
+
+            <div class="field">
+                <label for="major">التخصص</label>
+                <input type="text" id="major"
+                       placeholder="هندسة أنظمة حاسوب" required>
+            </div>
+
+            <div class="field">
+                <label for="graduation_year">سنة التخرج</label>
+                <input type="number" id="graduation_year"
+                       max="2100" placeholder="2026">
+            </div>
+
+            <div class="field">
+                <label for="job_title">الوظيفة المراد التقديم عليها</label>
+                <input type="text" id="job_title"
+                       placeholder="مصمم ويب" required>
+            </div>
+
         </div>
-        <div class="option">
-            <label for="">المدينة</label>
-            <select id="city" name="city">
-                <option value="riyadh" selected>الرياض</option>
-                <option value="jeddah">جدة</option>
-                <option value="dammam">الدمام</option>
-                <option value="khobar">الخبر</option>
-            </select>
+
+        <div class="field textarea">
+            <label for="cover_letter">رسالة تعريفية (اختياري)</label>
+
+            <textarea id="cover_letter"
+                      placeholder="عرّف الشركة بنفسك في بضعة أسطر"></textarea>
         </div>
-        <div class="two">
-        <h1>تعليمك والوظيفة</h1>
-        <div class="university">
-            <label for="">الجامعة</label>
-            <input type="text" required>
-        </div>
-        <div class="Specialization">
-            <label for="">التخصص</label>
-            <input type="text" required>
-        </div>
-        <div class="option">
-            <label for="">سنة التخرج</label>
-            <select id="city" name="city">
-                <option value="2026" selected>2026</option>
-                <option value="2025">2025</option>
-                <option value="2024">2024</option>
-                <option value="2023">2023</option>
-            </select>
-        </div>
-        </div>
-        <div class="option-two">
-            <div class="option">
-            <label for="">الوظيفة</label>
-            <select id="city" name="city">
-                <option value="swe" selected>مهندس برمجيات - شركة الأفق</option>
-                <option value="uiux">مصمم واجهات - شركة الأفق</option>
-                <option value="pm">مدير منتج - شركة الأفق</option>
-            </select>
-        </div>
-        </div>
-        <div class="textarea">
-            <label for="cover_letter">رسالة تعريفية <span class="optional-text">(اختياري)</span></label>
-            <textarea id="cover_letter" name="cover_letter" rows="4" placeholder="عرّف الشركة بنفسك في بضعة أسطر"></textarea>
-        </div>  
-        </div>
-        
-        </form>
+
         <div class="send-request">
-            <button type="submit" class="btn-submit">
-                <span>أرسل الطلب</span>
-                <i class="fa-solid fa-arrow-left"></i>
+            <button type="submit" class="btn-submit" id="submitButton" disabled>
+                أرسل الطلب
             </button>
         </div>
-        <div class="img_Apply">
-        <img src="img/Apply-Now.png" alt="">
 
-        </div>
-    
+        <div id="message"></div>
+
+    </form>
+
+</div>
+
+<div class="img_Apply">
+    <img src="img/Apply-Now.png" alt="">
+</div>
+
+<script>
+"use strict";
+
+const API_BASE = "http://127.0.0.1:8000/api/accounts/";
+const token = localStorage.getItem("openDoorsToken");
+
+const params = new URLSearchParams(window.location.search);
+const jobId = params.get("job_id");
+
+const messageBox = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+const citySelect = document.getElementById("city");
+const addressSection = document.getElementById("addressSection");
+const districtInput = document.getElementById("district");
+const streetInput = document.getElementById("street");
+const authButton = document.getElementById("authButton");
+const mainNavigation = document.getElementById("mainNavigation");
+const notificationBell = document.getElementById("notificationBell");
+const notificationBadge = document.getElementById("notificationBadge");
+
+let currentJob = null;
+let graduateReady = false;
+let submitting = false;
+
+// إظهار الصفحة
+function revealPage() {
+    document.body.style.visibility = "visible";
+}
+
+// تحميل عدد الإشعارات غير المقروءة من نظام الإشعارات الحالي
+async function loadNotificationCount() {
+    if (!token || !notificationBadge) {
+        if (notificationBadge) notificationBadge.hidden = true;
+        return;
+    }
+
+    try {
+        const response = await fetch(API_BASE + "notifications/", {
+            method: "GET",
+            headers: {
+                "Authorization": `Token ${token}`,
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.status === 401) {
+            notificationBadge.hidden = true;
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل عدد الإشعارات.");
+        }
+
+        const data = await response.json();
+        const unreadCount = Math.max(0, Number(data.unread_count) || 0);
+
+        if (unreadCount > 0) {
+            notificationBadge.textContent =
+                unreadCount > 99 ? "99+" : String(unreadCount);
+            notificationBadge.hidden = false;
+            notificationBell.setAttribute(
+                "aria-label",
+                `الإشعارات، ${unreadCount} غير مقروء`
+            );
+        } else {
+            notificationBadge.textContent = "0";
+            notificationBadge.hidden = true;
+            notificationBell.setAttribute("aria-label", "الإشعارات");
+        }
+
+    } catch (error) {
+        console.error("Notifications error:", error);
+        // لا نوقف صفحة التقديم إذا تعذر تحميل الإشعارات.
+    }
+}
+
+// التوجيه حسب نوع الحساب
+function redirectByUserType(userType) {
+
+    if (userType === "graduate") {
+        return;
+    }
+
+    if (userType === "company") {
+        window.location.replace("Company-Dashboard.html");
+        return;
+    }
+
+    if (userType === "admin") {
+        window.location.replace("The-Platform.html");
+        return;
+    }
+
+    window.location.replace("from.html");
+}
+
+// تحويل الزائر لتسجيل الدخول
+function redirectToLogin() {
+
+    const returnUrl =
+        window.location.pathname + window.location.search;
+
+    localStorage.setItem(
+        "openDoorsReturnAfterLogin",
+        returnUrl
+    );
+
+    window.location.replace(
+        "from.html?next=" + encodeURIComponent(returnUrl)
+    );
+}
+
+// عرض الرسائل
+function showMessage(message, type) {
+    messageBox.textContent = message;
+    messageBox.className = type;
+}
+
+// تعطيل النموذج
+function disableForm() {
+    submitButton.disabled = true;
+}
+
+// التحقق من معرف الوظيفة
+function validateJobId() {
+
+    if (!jobId || !/^\d+$/.test(jobId)) {
+        showMessage(
+            "لم يتم تحديد الوظيفة بشكل صحيح. ارجع إلى صفحة الوظائف واختر وظيفة أولاً.",
+            "error"
+        );
+
+        disableForm();
+        return false;
+    }
+
+    return true;
+}
+
+// تغيير روابط القائمة حسب الحساب
+function renderNavigation(userType) {
+
+    let links = `
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="ezz/jobs.html">الوظائف</a></li>
+    `;
+
+    if (userType === "graduate") {
+        links += `
+            <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+            <li><a href="Requests.html">طلباتي</a></li>
+        `;
+    } else if (userType === "company") {
+        links += `
+            <li><a href="Company-Dashboard.html">لوحة الشركة</a></li>
+            <li><a href="Order-Management.html">إدارة الطلبات</a></li>
+        `;
+    } else if (userType === "admin") {
+        links += `
+            <li><a href="The-Platform.html">إدارة المنصة</a></li>
+        `;
+    } else {
+        links += `
+            <li><a href="ezz/companies.html">للشركات</a></li>
+        `;
+    }
+
+    mainNavigation.innerHTML = links;
+}
+
+// تسجيل الخروج
+async function logout() {
+
+    try {
+        if (token) {
+            await fetch(API_BASE + "logout/", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Token ${token}`,
+                    "Accept": "application/json"
+                }
+            });
+        }
+    } catch (error) {
+        console.error("Logout error:", error);
+    }
+
+    localStorage.removeItem("openDoorsToken");
+    localStorage.removeItem("openDoorsUserType");
+    localStorage.removeItem("openDoorsReturnAfterLogin");
+
+    window.location.replace("from.html");
+}
+
+// إعداد زر الحساب
+function setupAuthButton(userType) {
+
+    if (userType === "guest") {
+        authButton.href = "from.html";
+        authButton.textContent = "تسجيل الدخول";
+        return;
+    }
+
+    authButton.href = "#";
+    authButton.textContent = "تسجيل الخروج";
+
+    authButton.addEventListener("click", function(event) {
+        event.preventDefault();
+        logout();
+    });
+}
+
+// إظهار أو إخفاء العنوان بالتفصيل
+function toggleAddressSection() {
+
+    const hasCity = Boolean(
+        citySelect.value &&
+        citySelect.value.trim() !== ""
+    );
+
+    if (hasCity) {
+        addressSection.classList.add("show");
+        districtInput.required = true;
+        streetInput.required = true;
+    } else {
+        addressSection.classList.remove("show");
+        districtInput.required = false;
+        streetInput.required = false;
+    }
+}
+
+citySelect.addEventListener("change", toggleAddressSection);
+
+// ضبط المدينة
+function setCitySelectValue(cityValue) {
+
+    if (!cityValue) {
+        toggleAddressSection();
+        return;
+    }
+
+    const trimmed = String(cityValue).trim();
+
+    const exists = Array.from(citySelect.options)
+        .some(option => option.value === trimmed);
+
+    if (!exists) {
+        const customOption = document.createElement("option");
+
+        customOption.value = trimmed;
+        customOption.textContent = trimmed;
+
+        citySelect.appendChild(customOption);
+    }
+
+    citySelect.value = trimmed;
+    toggleAddressSection();
+}
+
+// التحقق من سنة التخرج
+function validateGraduationYearInput() {
+
+    const input = document.getElementById("graduation_year");
+
+    if (!input) return;
+
+    const currentYear = new Date().getFullYear();
+
+    function checkYear() {
+
+        const digitsOnly = input.value
+            .replace(/\D/g, "")
+            .slice(0, 4);
+
+        input.value = digitsOnly;
+
+        if (!digitsOnly) {
+            input.setCustomValidity("");
+            return;
+        }
+
+        const value = Number(digitsOnly);
+
+        if (
+            digitsOnly.length < 4 ||
+            value < 1950 ||
+            value > currentYear
+        ) {
+            input.setCustomValidity(
+                `يجب أن تكون سنة التخرج بين 1950 و${currentYear}.`
+            );
+        } else {
+            input.setCustomValidity("");
+        }
+    }
+
+    input.addEventListener("input", checkYear);
+    checkYear();
+}
+
+// التحقق من الحساب من Django
+async function verifyGraduateAccount() {
+
+    if (!token) {
+        redirectToLogin();
+        return null;
+    }
+
+    const response = await fetch(API_BASE + "me/", {
+        method: "GET",
+        headers: {
+            "Authorization": `Token ${token}`,
+            "Accept": "application/json"
+        }
+    });
+
+    if (response.status === 401) {
+
+        localStorage.removeItem("openDoorsToken");
+        localStorage.removeItem("openDoorsUserType");
+
+        redirectToLogin();
+        return null;
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            "تعذر التحقق من الحساب. حاول مرة أخرى."
+        );
+    }
+
+    const data = await response.json();
+
+    if (data.user_type !== "graduate") {
+
+        redirectByUserType(data.user_type);
+
+        return null;
+    }
+
+    localStorage.setItem(
+        "openDoorsUserType",
+        "graduate"
+    );
+
+    return data;
+}
+
+// تحميل بيانات الخريج
+function loadGraduateData(data) {
+
+    document.getElementById("full_name").value =
+        data.full_name || "";
+
+    document.getElementById("email").value =
+        data.email || "";
+
+    document.getElementById("phone").value =
+        data.phone || "";
+
+    setCitySelectValue(data.city || "");
+
+    districtInput.value = data.district || "";
+    streetInput.value = data.street || "";
+
+    document.getElementById("building").value =
+        data.building || "";
+
+    document.getElementById("landmark").value =
+        data.landmark || "";
+
+    document.getElementById("address_details").value =
+        data.address_details || data.address || "";
+
+    document.getElementById("university").value =
+        data.university || "";
+
+    document.getElementById("major").value =
+        data.major || "";
+
+    document.getElementById("graduation_year").value =
+        data.graduation_year || "";
+
+    validateGraduationYearInput();
+
+    graduateReady = true;
+}
+
+// تحميل بيانات الوظيفة
+async function loadJobData() {
+
+    const response = await fetch(API_BASE + "jobs/", {
+        method: "GET",
+        headers: {
+            "Accept": "application/json"
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.detail || "تعذر تحميل الوظائف."
+        );
+    }
+
+    const jobs = Array.isArray(data)
+        ? data
+        : (data.results || []);
+
+    currentJob = jobs.find(
+        item => String(item.id) === String(jobId)
+    );
+
+    if (!currentJob) {
+        throw new Error(
+            "الوظيفة غير موجودة أو لم تعد نشطة."
+        );
+    }
+
+    document.getElementById("job_title").value =
+        currentJob.title || "";
+}
+
+// تهيئة الصفحة
+async function initializePage() {
+
+    toggleAddressSection();
+
+    try {
+
+        // التحقق من الحساب أولاً
+        const graduateData = await verifyGraduateAccount();
+
+        if (!graduateData) return;
+
+        renderNavigation("graduate");
+        setupAuthButton("graduate");
+
+        // تحديث شارة الجرس من الإشعارات غير المقروءة
+        await loadNotificationCount();
+
+        // تحديث العدد دوريًا لمتابعة الإشعارات الجديدة
+        window.setInterval(loadNotificationCount, 30000);
+
+        // التحقق من الوظيفة
+        if (!validateJobId()) {
+            revealPage();
+            return;
+        }
+
+        // تحميل بيانات الخريج
+        loadGraduateData(graduateData);
+
+        // تحميل بيانات الوظيفة
+        await loadJobData();
+
+        submitButton.disabled = false;
+
+        revealPage();
+
+    } catch (error) {
+
+        console.error(
+            "Application initialization error:",
+            error
+        );
+
+        showMessage(error.message, "error");
+
+        disableForm();
+        revealPage();
+    }
+}
+
+// إرسال طلب التقديم
+document.getElementById("applicationForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        if (submitting) return;
+
+        if (!token) {
+            redirectToLogin();
+            return;
+        }
+
+        if (!graduateReady || !currentJob || !jobId) {
+
+            showMessage(
+                "تعذر التحقق من بياناتك أو الوظيفة. أعد تحميل الصفحة.",
+                "error"
+            );
+
+            return;
+        }
+
+        const city = citySelect.value;
+        const district = districtInput.value.trim();
+        const street = streetInput.value.trim();
+
+        const building =
+            document.getElementById("building").value.trim();
+
+        const landmark =
+            document.getElementById("landmark").value.trim();
+
+        const addressDetails =
+            document.getElementById("address_details").value.trim();
+
+        submitting = true;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "جارٍ إرسال الطلب...";
+
+        try {
+
+            const response = await fetch(
+                API_BASE + "jobs/apply/",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Token ${token}`,
+                        "Accept": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        job: Number(jobId),
+                        city: city,
+                        district: district,
+                        street: street,
+                        building: building,
+                        landmark: landmark,
+                        address_details: addressDetails,
+                        cover_letter:
+                            document.getElementById("cover_letter").value.trim()
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+
+                localStorage.removeItem("openDoorsToken");
+                localStorage.removeItem("openDoorsUserType");
+
+                redirectToLogin();
+                return;
+            }
+
+            if (response.status === 403) {
+                throw new Error(
+                    "ليس لديك صلاحية التقديم على هذه الوظيفة."
+                );
+            }
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message ||
+                    data.detail ||
+                    "حدث خطأ أثناء تقديم الطلب."
+                );
+            }
+
+            showMessage(
+                (data.message || "تم تقديم طلبك بنجاح.") +
+                (
+                    data.remaining_uses !== undefined
+                        ? " الرصيد المتبقي: " + data.remaining_uses
+                        : ""
+                ),
+                "success"
+            );
+
+            submitButton.textContent =
+                "تم إرسال الطلب بنجاح";
+
+        } catch (error) {
+
+            console.error(
+                "Application submission error:",
+                error
+            );
+
+            showMessage(error.message, "error");
+
+            submitButton.disabled = false;
+            submitButton.textContent = "أرسل الطلب";
+
+        } finally {
+            submitting = false;
+        }
+    }
+);
+
+// تشغيل الصفحة
+initializePage();
+</script>
 
 </body>
 </html>

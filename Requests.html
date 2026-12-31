@@ -1,391 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Doors - طلباتي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f6f8fb;
+            --bg-surface: #ffffff;
+            --bg-surface-hover: #eef3f8;
+            --border-card: #dce4ec;
+            --text-primary: #000000;
+            --accent-orange: #e68a1e;
+            --accent-orange-hover: #cf7612;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+        }
 
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Open Doors</title>
-        <style>
-            *{
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            
         }
+
         html, body {
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
-        
-}
-        body{
-            background-color: #0c172c;
-            font-family: 'Cairo', sans-serif;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: "Cairo", Arial, sans-serif;
         }
+
+        a {
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        /* الهيدر */
         header {
-            background-color: white;
-            height: 80px;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-card);
+            position: sticky;
+            top: 0;
+            z-index: 40;
         }
-        .container{
+
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 10px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-right: 30px;
-
+            gap: 20px;
+            flex-wrap: wrap;
         }
-        .logo{
+
+        .logo {
             display: flex;
             align-items: center;
-            
+            gap: 10px;
         }
-        .logo h1{
-            font-size: 30px;
-            font-family: 'Almarai', sans-serif; 
-            font-weight: bold;
-            color: black;
-            margin-top: 17px;
-            position: relative;
-            left: 1220px;
-        }
-        .logo img{
-            width: 110px;
-            position: relative;
-            left: 1245px;
-            top: 10px;
-        }
-        nav{
-                padding-right: 150px;
 
+        .logo img {
+            width: 90px;
+            height: auto;
+            display: block;
+            position: relative;
+            left: -40px;
         }
-        nav li {
-                list-style: none;
-                padding-left: 40px;
-                font-size: 20px;
-                margin-top: 22px;
-                
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            position: relative;
+            left: 150px;
         }
+
         nav ul {
             display: flex;
-            
+            flex-wrap: wrap;
+            gap: 24px;
+            list-style: none;
         }
-        li a{
-            display: flex;
-            color: #000;
-            text-decoration: none;
-            font-weight: bold;
-            
+
+        nav a {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 15px;
+            transition: color 0.2s;
         }
-        
+
+        nav a:hover {
+            color: var(--accent-orange);
+        }
+
         .btn-contact {
-        background-color: blue;
-        color: #ffffff;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 1330px;
-    }
-    .btn-contact:hover {
-    background-color: #4d7ded;
-    }
-    
-    a {
-            display: flex;
-            text-decoration: none;
-            font-weight: bold;
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid var(--text-primary);
+            transition: background-color 0.2s, border-color 0.2s;
         }
-    .sidebar{
-        background-color: #10213a;
-        width: 250px;
-        height: 90vh;
-        position: relative;
-        left: 1270px;
-        text-align: right;
-        border-radius: 25px;
-    }
-    h3{
-        color: #9eacc4;
-        padding: 45px;
-        position: relative;
-        top: 35px;
-        font-size: 15px;
-    }
-    button{
-        border: none;
-        width: 75%;
-        background-color: #10213a;
-        padding: 12px 18px;
-        border-radius: 15px;
-        position: relative;
-        top: 15px;
-        left: -60px;
-        border-right:solid 2px orange ;
-    }
-    button:hover{
-        background-color: #344367;
-    }
-    .b-one{
-        margin-bottom: 15px;
-    }
-    button a {
-        position: relative;
-        left: 80px;
-        color: white;
-        font-size: 17px;
-    }
-        button .a_one{
-        position: relative;
-        left: 60px;
-        top: 2px;
-    }
-    .sidebar img{
-        width: 17px;
-        position: absolute;
-        z-index: 2;
-        position: relative;
-        left: 120px;
-        top: 15px;
-    }
-    .h1{
-        color: white;
-        position: relative;
-        top: -600px;
-        text-align: right;
-        left: -300px;
-    }
-    .Pargraph{
-        color: rgb(112, 111, 111);
-        position: relative;
-        top: -585px;
-        text-align: right;
-        left: -300px;
-        font-size: 14px;
-    }
-    .h1{
-        color: white;
-        position: relative;
-        top: -600px;
-        text-align: right;
-        left: -300px;
-    }
-    .Pargraph{
-        color: rgb(112, 111, 111);
-        position: relative;
-        top: -585px;
-        text-align: right;
-        left: -300px;
-        font-size: 14px;
-    }
-    .btn-explore {
-        position: relative;
-        top: -650px;
-        left: 20px;
-        display: inline-block;
-        background-color: #f47c2c; 
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        padding: 14px 36px;
-        border-radius: 10px;
-        box-shadow: 0 4px 18px rgba(244, 124, 44, 0.35); /* ظل*/
-        transition: 0.5s;
+
+
+        /* تخطيط الصفحة */
+        .page-shell {
+            max-width: 1360px;
+            margin: 24px auto 40px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 255px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px 16px;
+            position: sticky;
+            top: 96px;
+        }
+
+        .sidebar h3 {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            padding: 0 10px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            border: none;
+            border-right: 3px solid transparent;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background-color: var(--bg-surface-hover);
+            border-right-color: var(--accent-orange);
+        }
+
+        .nav-btn img {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* المحتوى الرئيسي */
+        main {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+        }
+
+        .page-title {
+            color: var(--text-primary);
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .Pargraph {
+            color: var(--text-primary);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .btn-explore {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 10px;
+            transition: background-color 0.2s, transform 0.2s;
+            margin-bottom: 30px;
         }
 
         .btn-explore:hover {
-        background-color: #e26c1d;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 22px rgba(244, 124, 44, 0.5);
+            background-color: var(--accent-orange-hover);
+            transform: translateY(-1px);
         }
 
-    .card-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 28px;
-        position: relative;
-        top: -500px;
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
         .card-header h2 {
-            position: relative;
-            left: -170px;
-            top: -60px;
-            font-size: 25px;
-            font-weight: 700;
-            color: #f8fafc;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
         }
 
         .count-badge {
-        position: relative;
-        left: 65px;
-        top: -60px;
-        background-color: #e2e8f0;
-        color: #0284c7;
-        font-size: 13px;
-        font-weight: 700;
-        padding: 5px 14px;
-        border-radius: 20px;
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
         }
-    /* تنسيق الجدول */
+
         .table-responsive {
-        width: 90%;
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
         }
 
         table {
-        position: relative;
-        top: -580px;
-        left: 50px;
-        width: 85%;
-        
-        border-collapse: collapse;
-        text-align: right;
-        background-color: #16253c;
-        border-radius: 15px;
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            background-color: var(--bg-surface);
         }
 
-        /* عناوين الأعمدة */
         thead th {
-        color: #8b9bb4;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 22px 16px;
-        border-bottom: 1px solid #222e46;
+            color: var(--text-primary);
+            background-color: var(--bg-page);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-card);
+            white-space: nowrap;
         }
 
-        /* صفوف الجدول */
         tbody tr {
-        border-bottom: 1px solid #222e46;
-        transition: background-color 0.2s ease;
+            border-bottom: 1px solid var(--border-card);
+            transition: background-color 0.2s ease;
         }
 
         tbody tr:last-child {
-        border-bottom: none;
+            border-bottom: none;
         }
 
         tbody tr:hover {
-        background-color: rgba(255, 255, 255, 0.02);
+            background-color: var(--bg-surface-hover);
         }
 
         tbody td {
-        padding: 20px 16px;
-        font-size: 14px;
-        color: #e2e8f0;
+            padding: 16px;
+            font-size: 14px;
+            color: var(--text-primary);
         }
 
-        /* محاذاة عمود الحالة ليكون في المنتصف أو اليسار كما في الصورة */
         th.center, td.center {
-        text-align: center;
+            text-align: center;
         }
 
-        /* شارات الحالة (Badges) */
         .status {
-        display: inline-block;
-        padding: 5px 16px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 700;
-        min-width: 90px;
-        text-align: center;
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 90px;
+            text-align: center;
+            color: var(--text-primary);
         }
 
-        /* قيد المراجعة (برتقالي) */
         .status.pending {
-        background-color: rgba(245, 158, 11, 0.14);
-        color: #f59e0b;
+            background-color: rgba(245, 158, 11, 0.22);
         }
 
-        /* مقبول (أخضر) */
         .status.accepted {
-        background-color: rgba(16, 185, 129, 0.14);
-        color: #10b981;
+            background-color: rgba(16, 185, 129, 0.22);
         }
 
-        /* مرفوض (أحمر/وردي) */
         .status.rejected {
-        background-color: rgba(244, 63, 94, 0.14);
-        color: #f43f5e;
+            background-color: rgba(244, 63, 94, 0.22);
         }
-        </style>
-    </head>
-    <body>
-        <header >
-        
-            <div class="container">
-                <div class="logo">
-                    <img src="img/logo.png" alt="" class="logo_img">
-                    <h1 class="logo">Open Doors</h1>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
-                    <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
-                    <li><a href="ezz/companies.html">للشركات</a></li>
-                    <li><a href="ezz/jobs.html">الوظائف</a></li>
-                    <li><a href="index.html">الرئيسية</a></li>
-                </ul>
-            </nav>
-                <a href="from.html" class="btn-contact">تسجيل دخول</a>
 
-            
-            </div>
-        </header>
-        <div class="sidebar">
-            <h3> Open Doors إدارة</h3>
-            <img src="img/layout-dashboard.png" alt="">
-            <button class="b-one"><a href="Graduated_panel.html" class="a_one">لوحة التحكم</a></button> <br>
-            <img src="img/briefcase-business.png" alt="">
-            <button class="b-one"><a href="ezz/jobs.html">الوظائف</a></button><br>
-            <img src="img/clipboard-list.png" alt="">
-            <button class="b-one"><a href="">طلباتي</a></button><br>
-            <img src="img/house.png" alt="">
-            <button class="b-one"><a href="index.html">الرئيسية</a></button>
+        .message-row {
+            text-align: center;
+            color: var(--text-primary);
+            padding: 28px !important;
+        }
+
+        @media (max-width: 960px) {
+            .page-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            main {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <img src="img/logo.png" alt="Open Doors">
+            <h1><a href="index.html">Open Doors</a></h1>
         </div>
-        <h1 class="h1">طلبات التوظيف</h1>
-        <p class="Pargraph">تابع حالات الطلبات في العرض التجريبي</p>
-        <a href="ezz/jobs.html" class="btn-explore">استكشف وظائف جديدة</a>
-        <div class="table-responsive">
-            <div class="card-header">
-                <span class="count-badge">4 طلبات</span>
-                <h2>طلباتي الحالية</h2>
-            </div>
-        <table>
-            <thead>
-            <tr>
-                <th class="center">الحالة</th>
-                <th>تاريخ التقديم</th>
-                <th>الشركة</th>
-                <th>الوظيفة</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td class="center"><span class="status pending">قيد المراجعة</span></td>
-                <td>2026/04/18</td>
-                <td>شركة الأفق</td>
-                <td>مهندس برمجيات</td>
-            </tr>
-            <tr>
-                <td class="center"><span class="status accepted">مقبول</span></td>
-                <td>2026/04/16</td>
-                <td>شركة المستقبل</td>
-                <td>مصمم تجربة مستخدم</td>
-            </tr>
-            <tr>
-                <td class="center"><span class="status pending">قيد المراجعة</span></td>
-                <td>2026/04/12</td>
-                <td>شركة روافد</td>
-                <td>محلل بيانات</td>
-            </tr>
-            <tr>
-                <td class="center"><span class="status rejected">مرفوض</span></td>
-                <td>2026/04/09</td>
-                <td>شركة نماء</td>
-                <td>أخصائي تسويق رقمي</td>
-            </tr>
-            </tbody>
-        </table>
-        </div>
+
+        <nav aria-label="التنقل الرئيسي">
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="ezz/jobs.html">الوظائف</a></li>
+                <li><a href="ezz/companies.html">للشركات</a></li>
+                <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+                <li><a href="The-Platform.html">إدارة المنصة</a></li>
+            </ul>
+        </nav>
+
+        <a href="from.html" class="btn-contact">تسجيل خروج</a>
     </div>
-    </body>
-    </html>
+</header>
+
+<div class="page-shell">
+    <aside class="sidebar">
+        <h3>Open Doors إدارة</h3>
+        <div class="sidebar-nav">
+            <button type="button" class="nav-btn" onclick="location.href='Graduated_panel.html'">
+                <img src="img/layout-dashboard.png" alt="">
+                <span>لوحة التحكم</span>
+            </button>
+            <button type="button" class="nav-btn" onclick="location.href='ezz/jobs.html'">
+                <img src="img/briefcase-business.png" alt="">
+                <span>الوظائف</span>
+            </button>
+            <button type="button" class="nav-btn active" onclick="location.href='Requests.html'">
+                <img src="img/clipboard-list.png" alt="">
+                <span>طلباتي</span>
+            </button>
+            <button type="button" class="nav-btn" onclick="location.href='index.html'">
+                <img src="img/house.png" alt="">
+                <span>الرئيسية</span>
+            </button>
+        </div>
+    </aside>
+
+    <main>
+        <h1 class="page-title">طلبات التوظيف</h1>
+        <p class="Pargraph">تابع حالات طلبات التوظيف الخاصة بك</p>
+
+        <a href="ezz/jobs.html" class="btn-explore">استكشف وظائف جديدة</a>
+
+        <div class="card-header">
+            <span class="count-badge">جاري التحميل...</span>
+            <h2>طلباتي الحالية</h2>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="center">الحالة</th>
+                        <th>تاريخ التقديم</th>
+                        <th>الشركة</th>
+                        <th>الوظيفة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="4" class="message-row">جاري تحميل طلباتك...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:8000/api/accounts/";
+const graduateToken = localStorage.getItem("openDoorsToken");
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+async function fetchAPI(endpoint) {
+    const response = await fetch(API_URL + endpoint, {
+        headers: {
+            "Authorization": `Token ${graduateToken}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("فشل الاتصال بالخادم: " + response.status);
+    }
+
+    return await response.json();
+}
+
+async function loadMyApplications() {
+    const tbody = document.querySelector("table tbody");
+    const countBadge = document.querySelector(".count-badge");
+    const subtitle = document.querySelector(".Pargraph");
+
+    if (!graduateToken) {
+        countBadge.textContent = "0 طلبات";
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4" class="message-row">
+                    يرجى تسجيل الدخول بحساب الخريج أولاً.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    try {
+        const [applicationsData, jobsData] = await Promise.all([
+            fetchAPI("my-applications/"),
+            fetchAPI("jobs/")
+        ]);
+
+        const applications = Array.isArray(applicationsData)
+            ? applicationsData
+            : applicationsData.results || [];
+
+        const jobs = Array.isArray(jobsData)
+            ? jobsData
+            : jobsData.results || [];
+
+        countBadge.textContent = applications.length + " طلبات";
+        subtitle.textContent = "تابع حالات طلبات التوظيف الخاصة بك";
+
+        if (applications.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="message-row">
+                        لا توجد طلبات توظيف حتى الآن.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = applications.map(app => {
+            const job = jobs.find(item => Number(item.id) === Number(app.job));
+            const companyName = job ? job.company : "غير متوفر";
+            const jobTitle = job ? job.title : (app.job_title || "غير متوفر");
+
+            const status = app.status || "pending";
+            const statusLabels = {
+                pending: "قيد المراجعة",
+                accepted: "مقبول",
+                rejected: "مرفوض"
+            };
+            const statusText = statusLabels[status] || status;
+
+            const date = app.applied_at
+                ? new Date(app.applied_at).toLocaleDateString("ar-EG")
+                : "غير محدد";
+
+            return `
+                <tr>
+                    <td class="center">
+                        <span class="status ${escapeHTML(status)}">
+                            ${escapeHTML(statusText)}
+                        </span>
+                    </td>
+                    <td>${escapeHTML(date)}</td>
+                    <td>${escapeHTML(companyName)}</td>
+                    <td>${escapeHTML(jobTitle)}</td>
+                </tr>
+            `;
+        }).join("");
+    } catch (error) {
+        console.error("خطأ في تحميل الطلبات:", error);
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4" class="message-row">
+                    تعذر تحميل الطلبات. تحقق من تشغيل الخادم وتسجيل الدخول.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+loadMyApplications();
+</script>
+
+</body>
+</html>

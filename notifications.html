@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الإشعارات | Open Doors</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #072138;
+    --navy-light: #103653;
+    --gold: #d6a84f;
+    --gold-light: #f1d28d;
+    --bg: #f4f6f9;
+    --white: #ffffff;
+    --text: #243447;
+    --muted: #7b8794;
+    --border: #e5eaf0;
+    --green: #16865b;
+    --red: #c74747;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px #00000018;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold-light);
+}
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: 40px auto;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: var(--navy);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .2s;
+}
+
+.mark-all {
+    background: var(--navy);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.mark-all:hover {
+    background: var(--navy-light);
+}
+
+.mark-all:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.summary {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px 22px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.summary-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.summary-card strong {
+    display: block;
+    color: var(--navy);
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.notification {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    position: relative;
+    transition: .2s;
+}
+
+.notification.unread {
+    border-right: 4px solid var(--gold);
+    background: #fffdf8;
+}
+
+.notification-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    background: #edf2f7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.notification-message {
+    color: #586575;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.notification-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.actor {
+    color: var(--navy-light);
+}
+
+.notification-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.action-link {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.action-link:hover {
+    color: #b17b1f;
+}
+
+.read-btn {
+    color: var(--green);
+    background: #eaf7f0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.read-btn:hover {
+    background: #d8f0e4;
+}
+
+.read-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.read-label {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+.empty-state,
+.message-state {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 55px 20px;
+    text-align: center;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.empty-state .icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.message-state.error {
+    color: var(--red);
+}
+
+.loading {
+    text-align: center;
+    padding: 45px;
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    .container {
+        width: 93%;
+        margin-top: 25px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .notification {
+        padding: 14px;
+    }
+
+    .notification-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="index.html">Open Doors</a>
+
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="ezz/jobs.html">الوظائف</a>
+        <a href="Graduated_panel.html" id="dashboardLink">لوحة التحكم</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <div>
+            <h1>الإشعارات</h1>
+            <p>تابع آخر التحديثات والتنبيهات الخاصة بحسابك.</p>
+        </div>
+
+        <button class="mark-all" id="markAllBtn" onclick="markAllRead()">
+            تعليم الكل كمقروء
+        </button>
+    </div>
+
+    <div class="summary">
+        <div class="summary-card">
+            <span>إجمالي الإشعارات</span>
+            <strong id="totalCount">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>غير المقروءة</span>
+            <strong id="unreadCount">0</strong>
+        </div>
+    </div>
+
+    <div id="notificationsList" class="notifications-list">
+        <div class="loading">جاري تحميل الإشعارات...</div>
+    </div>
+
+</main>
+
+<footer>
+    جميع الحقوق محفوظة © Open Doors
+</footer>
+
+<script>
+const API_BASE = "http://127.0.0.1:8000/api/accounts/";
+
+const token = localStorage.getItem("openDoorsToken");
+const userType = localStorage.getItem("openDoorsUserType");
+
+const listElement = document.getElementById("notificationsList");
+const totalElement = document.getElementById("totalCount");
+const unreadElement = document.getElementById("unreadCount");
+const markAllButton = document.getElementById("markAllBtn");
+
+function getHeaders() {
+    return {
+        "Authorization": `Token ${token}`,
+        "Content-Type": "application/json"
+    };
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function getNotificationIcon(type) {
+    const icons = {
+        application: "📩",
+        application_status: "📋",
+        new_job: "💼",
+        new_account: "👤",
+        company: "🏢",
+        subscription: "⭐",
+        admin: "🔔",
+        general: "📢"
+    };
+
+    return icons[type] || "🔔";
+}
+
+function formatDate(dateValue) {
+    if (!dateValue) return "تاريخ غير متوفر";
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+        return "تاريخ غير متوفر";
+    }
+
+    return date.toLocaleString("ar", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function safeRelatedUrl(value) {
+    if (!value) return null;
+
+    const url = String(value).trim();
+
+    // السماح بروابط الصفحات المحلية فقط.
+    if (
+        url.startsWith("/") ||
+        url.startsWith("http://127.0.0.1:5500/") ||
+        url.startsWith("http://localhost:5500/")
+    ) {
+        try {
+            const parsed = new URL(url, window.location.origin);
+
+            if (
+                parsed.origin === window.location.origin &&
+                parsed.pathname.toLowerCase().includes("/front%20end/") === false &&
+                parsed.pathname.toLowerCase().includes("/front end/") === false
+            ) {
+                // المسارات النسبية داخل مجلد Front End مسموحة.
+                return parsed.href;
+            }
+
+            if (parsed.origin === window.location.origin) {
+                return parsed.href;
+            }
+        } catch (error) {
+            return null;
+        }
+    }
+
+    // روابط الصفحات النسبية مثل Order-Management.html
+    if (
+        !url.includes(":") &&
+        !url.startsWith("//") &&
+        !url.startsWith("\\")
+    ) {
+        return new URL(url, window.location.href).href;
+    }
+
+    return null;
+}
+
+function updateSummary(total, unread) {
+    totalElement.textContent = total;
+    unreadElement.textContent = unread;
+    markAllButton.disabled = unread === 0;
+}
+
+function renderEmpty() {
+    listElement.innerHTML = `
+        <div class="empty-state">
+            <div class="icon">🔔</div>
+            <h3>لا توجد إشعارات حتى الآن</h3>
+            <p>ستظهر هنا الإشعارات الجديدة عند حدوث أي تحديث على حسابك.</p>
+        </div>
+    `;
+}
+
+function renderNotifications(notifications) {
+    if (!notifications.length) {
+        renderEmpty();
+        return;
+    }
+
+    listElement.innerHTML = notifications.map(notification => {
+        const id = Number(notification.id);
+        const unread = !notification.is_read;
+        const relatedUrl = safeRelatedUrl(notification.related_url);
+
+        const title = escapeHTML(notification.title);
+        const message = escapeHTML(notification.message);
+        const actor = escapeHTML(notification.actor_username);
+
+        return `
+            <article class="notification ${unread ? "unread" : ""}">
+
+                <div class="notification-icon">
+                    ${getNotificationIcon(notification.notification_type)}
+                </div>
+
+                <div class="notification-content">
+
+                    <div class="notification-title">
+                        ${unread ? '<span class="status-dot"></span>' : ''}
+                        ${title}
+                    </div>
+
+                    <div class="notification-message">
+                        ${message}
+                    </div>
+
+                    <div class="notification-meta">
+                        <span>${formatDate(notification.created_at)}</span>
+
+                        ${actor ? `
+                            <span class="actor">
+                                بواسطة: ${actor}
+                            </span>
+                        ` : ""}
+
+                        <span>
+                            ${unread ? "غير مقروء" : "مقروء"}
+                        </span>
+                    </div>
+
+                    <div class="notification-actions">
+
+                        ${relatedUrl ? `
+                            <a class="action-link"
+                               href="${escapeHTML(relatedUrl)}">
+                               عرض التفاصيل
+                            </a>
+                        ` : ""}
+
+                        ${unread ? `
+                            <button
+                                class="read-btn"
+                                data-notification-id="${id}"
+                                onclick="markOneRead(${id}, this)">
+                                تعليم كمقروء
+                            </button>
+                        ` : `
+                            <span class="read-label">✓ تمت القراءة</span>
+                        `}
+
+                    </div>
+
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+async function loadNotifications() {
+    if (!token) {
+        listElement.innerHTML = `
+            <div class="message-state error">
+                انتهت جلسة تسجيل الدخول أو لم يتم تسجيل الدخول.
+                <br>
+                يرجى تسجيل الدخول ثم العودة إلى صفحة الإشعارات.
+                <br>
+                <a href="from.html">العودة إلى تسجيل الدخول</a>
+            </div>
+        `;
+
+        markAllButton.disabled = true;
+        return;
+    }
+
+    try {
+        const response = await fetch(API_BASE + "notifications/", {
+            method: "GET",
+            headers: getHeaders()
+        });
+
+        if (response.status === 401) {
+            throw new Error("انتهت صلاحية الجلسة. يرجى تسجيل الدخول مجددًا.");
+        }
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل الإشعارات. رمز الخطأ: " + response.status);
+        }
+
+        const data = await response.json();
+
+        const notifications = Array.isArray(data.notifications)
+            ? data.notifications
+            : [];
+
+        updateSummary(
+            data.count ?? notifications.length,
+            data.unread_count ?? notifications.filter(item => !item.is_read).length
+        );
+
+        renderNotifications(notifications);
+
+    } catch (error) {
+        listElement.innerHTML = `
+            <div class="message-state error">
+                ${escapeHTML(error.message)}
+                <br>
+                تأكد من تشغيل خادم Django ثم أعد تحميل الصفحة.
+                <br>
+                <button class="mark-all" style="margin-top:15px"
+                        onclick="loadNotifications()">
+                    إعادة المحاولة
+                </button>
+            </div>
+        `;
+    }
+}
+
+async function markOneRead(id, button) {
+    if (!token || !Number.isInteger(id) || id <= 0) return;
+
+    button.disabled = true;
+    button.textContent = "جارٍ التحديث...";
+
+    try {
+        const response = await fetch(
+            API_BASE + `notifications/${id}/read/`,
+            {
+                method: "POST",
+                headers: getHeaders()
+            }
+        );
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.message || "تعذر تحديث الإشعار.");
+        }
+
+        await loadNotifications();
+
+    } catch (error) {
+        alert(error.message);
+        button.disabled = false;
+        button.textContent = "تعليم كمقروء";
+    }
+}
+
+async function markAllRead() {
+    if (!token) return;
+
+    markAllButton.disabled = true;
+    markAllButton.textContent = "جارٍ التحديث...";
+
+    try {
+        const response = await fetch(
+            API_BASE + "notifications/read-all/",
+            {
+                method: "POST",
+                headers: getHeaders()
+            }
+        );
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.message || "تعذر تحديث الإشعارات.");
+        }
+
+        await loadNotifications();
+
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        markAllButton.textContent = "تعليم الكل كمقروء";
+    }
+}
+
+// اختيار لوحة التحكم بحسب نوع الحساب.
+const dashboardLink = document.getElementById("dashboardLink");
+
+if (userType === "company") {
+    dashboardLink.href = "Company-Dashboard.html";
+} else if (userType === "admin") {
+    dashboardLink.href = "admin.html";
+}
+
+// تحميل الإشعارات عند فتح الصفحة.
+loadNotifications();
+
+// تحديثها دوريًا.
+setInterval(loadNotifications, 30000);
+</script>
+
+</body>
+</html>

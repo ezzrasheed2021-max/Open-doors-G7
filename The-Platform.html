@@ -1,538 +1,3709 @@
 
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Open Doors</title>
-        <style>
-            *{
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Doors — إدارة المنصة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f6f8fb;
+            --bg-surface: #ffffff;
+            --bg-surface-hover: #eef3f8;
+            --border-card: #dce4ec;
+            --text-primary: #000000;
+            --accent-orange: #e68a1e;
+            --accent-orange-hover: #cf7612;
+            --success: #16834a;
+            --danger: #c0392b;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+        }
+
+        /* صورة الخريج وروابط ملفه الشخصي */
+
+.graduate-profile-image {
+    display: block;
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid var(--border-card);
+    margin-top: 10px;
+    background: var(--bg-surface);
+}
+
+.graduate-resource-link {
+    display: inline-block;
+    color: #a35b0b;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+    margin-top: 5px;
+}
+
+.graduate-resource-link:hover {
+    color: var(--accent-orange-hover);
+}
+
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            
         }
+
         html, body {
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
-        
-}
-        body{
-            background-color: #0c172c;
-            font-family: 'Cairo', sans-serif;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: "Cairo", Arial, sans-serif;
         }
-        header {
-    background-color: white;
-    height: 80px;
-}
 
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-right: 30px;
-}
-
-header .logo {
-    display: flex;
-    align-items: center;
-    position: relative;
-    
-}
-
-header .logo h1 {
-    font-size: 25px;
-    font-family: 'Almarai', sans-serif;
-    font-weight: bold;
-    color: black;
-    margin-top: 17px;
-    position: relative;
-    left: 1240px;
-    top: 2px;
-}
-
-header .logo img {
-    width: 110px;
-    position: relative;
-    left: 1270px;
-    top: 10px;
-}
-
-header nav {
-    padding-right: 150px;
-}
-
-header nav li {
-    list-style: none;
-    padding-left: 40px;
-    font-size: 20px;
-    margin-top: 20px;
-}
-
-header nav ul {
-    display: flex;
-}
-
-header li a {
-    display: flex;
-    color: #000;
-    text-decoration: none;
-    font-weight: bold;
-    position: relative;
-    left: 120px;
-    font-size: 17px;
-}
-
-header .btn-contact {
-    background-color: blue;
-    color: #ffffff;
-    padding: 8px 18px;
-    border-radius: 6px;
-    font-weight: bold;
-    margin-top: 19px;
-    position: relative;
-    right: 1330px;
-}
-
-header .btn-contact:hover {
-    background-color: #4d7ded;
-}
-.btn-contact-two {
-        background-color: white;
-        color: black;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 950px;
-        border: 1px solid black;
-    }
-    .btn-contact-two:hover {
-    background-color: #4d7ded;
-    }
-    
-    a {
-            display: flex;
+        a {
             text-decoration: none;
-            font-weight: bold;
+            color: var(--text-primary);
         }
-    .sidebar{
-        background-color: #10213a;
-        width: 250px;
-        height: 90vh;
-        position: relative;
-        left: 1270px;
-        text-align: right;
-        border-radius: 25px;
-        z-index: 9999;
-    }
-    h3{
-        color: #9eacc4;
-        padding: 45px;
-        position: relative;
-        top: 35px;
-        font-size: 15px;
-    }
-    button{
-        border: none;
-        width: 75%;
-        background-color: #10213a;
-        padding: 12px 18px;
-        border-radius: 15px;
-        position: relative;
-        left: -60px;
-        top: 15px;
-        border-right:solid 2px orange ;
-    }
-    button:hover{
-        background-color: #344367;
-    }
-    button a {
-        position: relative;
-        left: 80px;
-        color: white;
-        font-size: 17px;
-    }
-        button .a_one{
-        position: relative;
-        left: 60px;
-        top: 2px;
-    }
-    .b-one{
-        margin-bottom: 15px;
-    }
-    .sidebar img{
-        width: 17px;
-        position: absolute;
-        z-index: 2;
-        position: relative;
-        left: 120px;
-        top: 17px;
-    }
-    .h1{
-        color: white;
-        position: relative;
-        top: -600px;
-        text-align: right;
-        left: -300px;
-    }
-    .Pargraph{
-        color: rgb(112, 111, 111);
-        position: relative;
-        top: -585px;
-        text-align: right;
-        left: -300px;
-        font-size: 14px;
-    }
-    .h1{
-        color: white;
-        position: relative;
-        top: -600px;
-        text-align: right;
-        left: -300px;
-    }
-    .Pargraph{
-        color: rgb(112, 111, 111);
-        position: relative;
-        top: -585px;
-        text-align: right;
-        left: -300px;
-        font-size: 14px;
-    }
-    .btn-explore {
-        position: relative;
-        top: -650px;
-        left: 20px;
-        display: inline-block;
-        background-color: #f47c2c; 
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        padding: 14px 36px;
-        border-radius: 10px;
-        box-shadow: 0 4px 18px rgba(244, 124, 44, 0.35); /* ظل*/
-        transition: 0.5s;
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--accent-orange);
+            outline-offset: 3px;
+        }
+
+        header {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-card);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 10px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 90px;
+            height: auto;
+            display: block;
+            position: relative;
+            left: -40px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            position: relative;
+            left: 150px;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-orange);
+        }
+
+        .btn-logout {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid var(--text-primary);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-logout:hover {
+            background-color: var(--bg-surface-hover);
+        }
+
+        .dashboard-shell {
+            max-width: 1360px;
+            margin: 24px auto 40px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 255px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .sidebar {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px 16px;
+            position: sticky;
+            top: 96px;
+        }
+
+        .sidebar h3 {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            padding: 0 10px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            border: none;
+            border-right: 3px solid transparent;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            text-align: right;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background-color: var(--bg-surface-hover);
+            border-right-color: var(--accent-orange);
+        }
+
+        .nav-btn img {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            min-width: 0;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .Pargraph {
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .btn-explore {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 10px;
+            transition: background-color 0.2s, transform 0.2s;
         }
 
         .btn-explore:hover {
-        background-color: #e26c1d;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 22px rgba(244, 124, 44, 0.5);
-        }
-        .boxs{
-        position: relative;
-        top: -600px;
-        left: 1100px;
-        display: flex;
-
-    }
-    .box-one {
-        background-color: #16253c;
-        width: 300px;
-        position: relative;
-        left: -170px;
-        border-radius: 15px;
-    }
-    .box-one p{
-        position: relative;
-        right: -145px;
-        top: 20px;
-        color: rgb(163, 163, 163);
-    }
-    .box-one img{
-        width: 30px;
-        position: relative;
-        top: -17px;
-        left: 220px;
-    }
-    .box-one h2{
-        position: relative;
-        right: -155px;
-        top: 25px;
-        color: white;
-    }
-    .box-two {
-        background-color: #16253c;
-        width: 300px;
-        position: relative;
-        left: -775px;
-        border-radius: 15px;
-    }
-    .box-two p{
-        position: relative;
-        right: -150px;
-        top: 20px;
-        color: rgb(163, 163, 163);
-    }
-    .box-two img{
-        
-        position: relative;
-        top: -17px;
-        left: 220px;
-    }
-    .box-two h2{
-        position: relative;
-        right: -140px;
-        top: 25px;
-        color: white;
-    }
-    .box-three {
-        background-color: #16253c;
-        width: 300px;
-        position: relative;
-        left: -1380px;
-        border-radius: 15px;
-    }
-    .box-three p{
-        position: relative;
-        right: -160px;
-        top: 20px;
-        color: rgb(163, 163, 163);
-    }
-    .box-three img{
-        position: relative;
-        top: -17px;
-        left: 220px;
-    }
-    .box-three h2{
-        position: relative;
-        right: -165px;
-        top: 25px;
-        color: white;
-    }
-    .box-four {
-        background-color: #16253c;
-        width: 300px;
-        position: relative;
-        left: -1985px;
-        border-radius: 15px;
-    }
-    .box-four p{
-        position: relative;
-        right: -150px;
-        top: 20px;
-        color: rgb(163, 163, 163);
-    }
-    .box-four img{
-        width: 30px;
-        position: relative;
-        top: -17px;
-        left: 230px;
-    }
-    .box-four h2{
-        position: relative;
-        right: -140px;
-        top: 25px;
-        color: white;
-    }
-    .parts{
-        position: relative;
-        top: 40px;
-        display: flex;
-    }
-    .part-one{
-        width: 400px;
-        height: 30vh;
-        background-color: #16253c;
-        position: relative;
-        top: -620px;
-        left: 830px;
-        border-radius: 15px;
-        text-align: right;
-        
-    }
-    .part-one h1{
-        margin-bottom: 30px;
-        color: white;
-        position: relative;
-        right: 20px;
-        top: -35px;
-    }
-    .part-one img {
-        width: 30px;
-        position: relative;
-        top: 5px;
-        left: -15px;
-    }
-    .part-one p {
-        width: 90px;
-        position: relative;
-        top: -33px;
-        left: 55px;
-        color: rgb(163, 163, 163);
-        font-family: Arial, Helvetica, sans-serif;
-    }
-    table {
-        position: relative;
-        top: -50px;
-        width: 100%;
-        border-collapse: collapse;
-        text-align: right;
-        background-color: #16253c;
-        border-radius: 15px;
+            background-color: var(--accent-orange-hover);
+            transform: translateY(-1px);
         }
 
-        /* عناوين الأعمدة */
+        .boxs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stat-card p {
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stat-card h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .stat-card img {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+
+        .part-one {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card-header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .btn-view-jobs {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-view-jobs:hover {
+            background-color: var(--bg-surface-hover);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            background-color: var(--bg-surface);
+            min-width: 650px;
+        }
+
         thead th {
-        color: #8b9bb4;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 22px 16px;
-        border-bottom: 1px solid #222e46;
+            color: var(--text-primary);
+            background-color: var(--bg-page);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-card);
+            white-space: nowrap;
         }
 
-        /* صفوف الجدول */
         tbody tr {
-        border-bottom: 1px solid #222e46;
-        transition: background-color 0.2s ease;
+            border-bottom: 1px solid var(--border-card);
+            transition: background-color 0.2s ease;
         }
 
         tbody tr:last-child {
-        border-bottom: none;
+            border-bottom: none;
         }
 
         tbody tr:hover {
-        background-color: rgba(255, 255, 255, 0.02);
+            background-color: var(--bg-surface-hover);
         }
 
         tbody td {
-        padding: 20px 16px;
-        font-size: 14px;
-        color: #e2e8f0;
+            padding: 16px;
+            font-size: 14px;
+            color: var(--text-primary);
+            vertical-align: middle;
         }
 
-        /* محاذاة عمود الحالة ليكون في المنتصف أو اليسار كما في الصورة */
-        th.center, td.center {
-        text-align: center;
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
         }
-        .btn-view-jobs {
-        position: relative;
-        top: 20px;
-        left: 15px;
-        width: 100px;
-        text-align: center;
-        background-color: #1c2b42;
-        color: #ffffff;
-        border: 1px solid #354966;
-        border-radius: 14px;
-        padding: 14px 36px;
-        font-size: 16px;
-        font-weight: 700;
+
+        .status-active {
+            color: var(--success);
+            background: #e8f6ee;
         }
-        </style>
-    </head>
-    <body>
-        <header>
-        <div class="container">
-            <div class="logo">
-                <img src="img/logo.png" alt="">
-                <h1 class="logo">Open Doors</h1>
+
+        .status-inactive {
+            color: var(--danger);
+            background: #fdecea;
+        }
+
+        .message-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .message-box.error {
+            color: var(--danger);
+        }
+
+        .message-box.success {
+            color: var(--success);
+        }
+
+        .refresh-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-refresh {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: 9px;
+            padding: 9px 16px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-refresh:hover {
+            background: var(--bg-surface-hover);
+        }
+
+        .last-update {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .btn-refresh:disabled,
+        .btn-view-jobs:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+/* إدارة الوظائف */
+
+.jobs-tools {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.jobs-search {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    background: var(--bg-page);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.jobs-filter {
+    min-width: 170px;
+    padding: 11px 14px;
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    background: var(--bg-page);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.job-company-status {
+    display: block;
+    font-size: 11px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.job-action {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.job-action:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.job-disable {
+    background: #fdecea;
+    color: var(--danger);
+}
+
+.job-enable {
+    background: #e8f6ee;
+    color: var(--success);
+}
+
+        /* أدوات إدارة الحسابات */
+
+        .accounts-tools {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .accounts-search {
+            flex: 1;
+            min-width: 220px;
+            padding: 11px 14px;
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .accounts-search:focus,
+        .accounts-filter:focus {
+            border-color: var(--accent-orange);
+        }
+
+        .accounts-filter {
+            min-width: 170px;
+            padding: 11px 14px;
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .accounts-count {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .account-type {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .type-graduate {
+            background: #eaf1ff;
+            color: #2456a6;
+        }
+
+        .type-company {
+            background: #fff2df;
+            color: #a35b0b;
+        }
+
+        .account-details {
+            min-width: 190px;
+            line-height: 1.9;
+            color: #555;
+            font-size: 12px;
+        }
+
+        .account-details strong {
+            color: var(--text-primary);
+        }
+
+        .btn-account {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .btn-account:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .btn-account:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-disable {
+            background: #fdecea;
+            color: var(--danger);
+        }
+
+        .btn-enable {
+            background: #e8f6ee;
+            color: var(--success);
+        }
+
+        .account-email {
+            direction: ltr;
+            text-align: right;
+            display: inline-block;
+            overflow-wrap: anywhere;
+        }
+
+        .account-username {
+            color: #666;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .account-name-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #a35b0b;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: right;
+        }
+
+        .account-name-btn:hover {
+            color: var(--accent-orange-hover);
+            text-decoration: underline;
+        }
+
+        /* نافذة تفاصيل الحساب */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.62);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .details-modal {
+            background: var(--bg-surface);
+            width: 100%;
+            max-width: 950px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 18px;
+            border: 1px solid var(--border-card);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-card);
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border-card);
+            border-radius: 9px;
+            background: var(--bg-page);
+            font-size: 22px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-surface-hover);
+        }
+
+        .modal-body {
+            padding: 22px;
+        }
+
+        .detail-section {
+            margin-bottom: 24px;
+        }
+
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-section h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            padding-right: 10px;
+            border-right: 4px solid var(--accent-orange);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .detail-item {
+            background: var(--bg-page);
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            padding: 12px 14px;
+            min-width: 0;
+        }
+
+        .detail-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            display: block;
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .detail-table {
+            width: 100%;
+            min-width: 700px;
+        }
+
+        .detail-empty {
+            background: var(--bg-page);
+            border: 1px dashed var(--border-card);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .detail-loading {
+            padding: 35px 15px;
+            text-align: center;
+            color: #555;
+        }
+
+        .modal-error {
+            color: var(--danger);
+            background: #fdecea;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .small-muted {
+            display: block;
+            color: #666;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* نموذج تعديل الحساب */
+
+        .edit-account-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn-edit-account,
+        .btn-save-account,
+        .btn-cancel-edit {
+            border: none;
+            border-radius: 9px;
+            padding: 10px 18px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-edit-account,
+        .btn-save-account {
+            background: var(--accent-orange);
+            color: #fff;
+        }
+
+        .btn-edit-account:hover,
+        .btn-save-account:hover {
+            background: var(--accent-orange-hover);
+        }
+
+        .btn-cancel-edit {
+            background: #eef1f5;
+            color: #333;
+        }
+
+        .edit-account-form {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .edit-account-form h3 {
+            margin-bottom: 16px;
+            font-size: 17px;
+        }
+
+        .edit-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .edit-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .edit-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .edit-field label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .edit-field input,
+        .edit-field textarea {
+            width: 100%;
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            padding: 11px;
+            font-family: inherit;
+            font-size: 14px;
+            background: var(--bg-page);
+            color: var(--text-primary);
+        }
+
+        .edit-field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .edit-field input:focus,
+        .edit-field textarea:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+
+        .edit-form-message {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .edit-form-message.error {
+            color: var(--danger);
+        }
+
+        .edit-form-message.success {
+            color: var(--success);
+        }
+
+        .btn-save-account:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 1120px) {
+            .boxs {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 860px) {
+            .dashboard-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .sidebar-nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .boxs {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .logo img,
+            .logo h1 {
+                left: 0;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 12px 16px;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            .dashboard-shell {
+                padding: 0 14px;
+            }
+
+            .boxs {
+                grid-template-columns: 1fr;
+            }
+
+            .h1 {
+                font-size: 23px;
+            }
+
+            .part-one {
+                padding: 16px;
+            }
+
+            .accounts-search,
+            .accounts-filter {
+                width: 100%;
+                min-width: 100%;
+            }
+
+            .detail-grid,
+            .edit-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .edit-field.full {
+                grid-column: auto;
+            }
+
+            .modal-overlay {
+                padding: 8px;
+            }
+
+            .details-modal {
+                max-height: 94vh;
+            }
+
+            .modal-header,
+            .modal-body {
+                padding: 15px;
+            }
+        }
+
+/* إدارة الوظائف المنشورة */
+
+#adminJobsManagement {
+    scroll-margin-top: 25px;
+}
+
+.admin-jobs-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.admin-jobs-filters input,
+.admin-jobs-filters select {
+    flex: 1;
+    min-width: 190px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    background: var(--bg-surface);
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.admin-jobs-filters input:focus,
+.admin-jobs-filters select:focus {
+    border-color: var(--accent-orange);
+}
+
+#adminJobsManagement table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+#adminJobsManagement th,
+#adminJobsManagement td {
+    padding: 13px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-card);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#adminJobsManagement th {
+    font-weight: 700;
+    background: var(--bg-page);
+}
+
+.admin-job-action {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.admin-job-action:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.admin-job-action.stop {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.admin-job-action.activate {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.admin-job-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.admin-job-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-job-status.active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.admin-job-status.inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+    .admin-jobs-filters {
+        flex-direction: column;
+    }
+
+    .admin-jobs-filters input,
+    .admin-jobs-filters select {
+        width: 100%;
+    }
+}
+/* نظام إشعارات المدير */
+
+.notification-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notification-bell {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    background: var(--bg-page);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-bell:hover {
+    background: var(--bg-surface-hover);
+}
+
+.notification-icon {
+    font-size: 21px;
+}
+
+.notification-count {
+    position: absolute;
+    top: -7px;
+    left: -7px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #dc2626;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    width: 350px;
+    max-width: calc(100vw - 30px);
+    max-height: 420px;
+    overflow-y: auto;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.14);
+    z-index: 100;
+}
+
+.notification-header {
+    position: sticky;
+    top: 0;
+    background: var(--bg-surface);
+    padding: 14px;
+    border-bottom: 1px solid var(--border-card);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-header strong {
+    font-size: 15px;
+}
+
+.notification-header button {
+    border: none;
+    background: none;
+    color: #a35b0b;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.notification-item {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border-card);
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.notification-item:hover {
+    background: var(--bg-surface-hover);
+}
+
+.notification-item.unread {
+    background: #fff8ed;
+    border-right: 3px solid var(--accent-orange);
+}
+
+.notification-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.notification-item p {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.notification-item small {
+    display: block;
+    margin-top: 6px;
+    color: #888;
+    font-size: 11px;
+}
+
+.notification-empty {
+    padding: 25px 15px;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 520px) {
+    .notification-dropdown {
+        left: -65px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+
+        <div class="logo">
+            <img src="img/logo.png" alt="Open Doors">
+            <h1><a href="index.html">Open Doors</a></h1>
+        </div>
+
+        <nav aria-label="التنقل الرئيسي">
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="ezz/jobs.html">الوظائف</a></li>
+                <li><a href="ezz/companies.html">الشركات</a></li>
+                <li><a href="The-Platform.html">إدارة المنصة</a></li>
+            </ul>
+        </nav>
+        <div class="notification-wrapper">
+            <button type="button" class="notification-bell" id="notificationBell"
+                    aria-label="الإشعارات" aria-expanded="false">
+                <span class="notification-icon">🔔</span>
+                <span class="notification-count" id="notificationCount"
+                      style="display:none;">0</span>
+            </button>
+
+            <div class="notification-dropdown" id="notificationDropdown"
+                 style="display:none;">
+
+                <div class="notification-header">
+                    <strong>الإشعارات</strong>
+                    <button type="button" id="markAllNotificationsRead">
+                        تحديد الكل كمقروء
+                    </button>
+                </div>
+
+                <div id="notificationsList">
+                    <div class="notification-empty">جارٍ تحميل الإشعارات...</div>
+                </div>
+
             </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
-                    <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
-                    <li><a href="ezz/companies.html">للشركات</a></li>
-                    <li><a href="ezz/jobs.html">الوظائف</a></li>
-                    <li><a href="index.html">الرئيسية</a></li>
-                </ul>
-            </nav>
-            <a href="Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
-            <a href="from.html" class="btn-contact">تسجيل الدخول</a>
         </div>
-    </header>
-        <div class="sidebar">
-            <h3> Open Doors إدارة</h3>
-            <img src="img/layout-dashboard.png" alt="">
-            <button class="b-one"><a href="Graduated_panel.html" class="a_one">لوحة التحكم</a></button> <br>
-            <img src="img/briefcase-business.png" alt="">
-            <button class="b-one"><a href="ezz/jobs.html">الوظائف</a></button><br>
-            <img src="img/clipboard-list.png" alt="">
-            <button class="b-one"><a href="">طلباتي</a></button><br>
-            <img src="img/house.png" alt="">
-            <button class="b-one"><a href="index.html">الرئيسية</a></button>
+
+        <button type="button" class="btn-logout" id="logoutBtn">
+            تسجيل الخروج
+        </button>
+
+    </div>
+</header>
+
+
+<div class="dashboard-shell">
+
+    <aside class="sidebar">
+
+        <h3>إدارة Open Doors</h3>
+
+        <div class="sidebar-nav">
+
+            <button type="button" class="nav-btn active"
+                    onclick="location.href='The-Platform.html'">
+                <img src="img/layout-dashboard.png" alt="">
+                <span>لوحة الإدارة</span>
+            </button>
+
+            <button type="button" class="nav-btn"
+                    onclick="document.getElementById('accountsManagement').scrollIntoView({behavior:'smooth'})">
+                <img src="img/users.png" alt="">
+                <span>إدارة الحسابات</span>
+            </button>
+
+          <button type="button" class="nav-btn"
+        onclick="document.getElementById('adminJobsManagement').scrollIntoView({behavior:'smooth'})">
+    <img src="img/briefcase-business.png" alt="">
+    <span>الوظائف المنشورة</span>
+</button>
+
+            <button type="button" class="nav-btn"
+                    onclick="location.href='ezz/companies.html'">
+                <img src="img/building-complex.png" alt="">
+                <span>الشركات</span>
+            </button>
+
+            <button type="button" class="nav-btn"
+                    onclick="location.href='index.html'">
+                <img src="img/house.png" alt="">
+                <span>الصفحة الرئيسية</span>
+            </button>
+
         </div>
-        <h1 class="h1">إدارة المنصة</h1>
-        <p class="Pargraph">نظرة عامة على نشاط المنصة والفرص المتاحة</p>
-        <a href="Order-Management.html" class="btn-explore">إدارة الطلبات</a>
-        <div class="boxs">
-            <div class="box-one">
-                <p>لاشتراكات</p>
-                <h2>684</h2>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="top-row">
+
+            <div>
+                <h1 class="h1">إدارة المنصة</h1>
+                <p class="Pargraph">
+                    نظرة عامة على البيانات الفعلية ونشاط منصة Open Doors
+                </p>
+            </div>
+
+            <a href="ezz/jobs.html" class="btn-explore">
+                استعراض الوظائف
+            </a>
+
+        </div>
+
+
+        <div class="refresh-row">
+            <span class="last-update" id="lastUpdate">
+                في انتظار تحميل البيانات...
+            </span>
+
+            <button type="button" class="btn-refresh" id="refreshBtn">
+                تحديث البيانات
+            </button>
+        </div>
+
+
+        <div id="loadingMessage" class="message-box">
+            جارٍ تحميل إحصائيات المنصة...
+        </div>
+
+
+        <div class="boxs" id="statisticsContainer" style="display:none;">
+
+            <div class="stat-card">
+                <div>
+                    <p>الاشتراكات النشطة</p>
+                    <h2 id="activeSubscriptions">0</h2>
+                </div>
                 <img src="img/circle-dollar-sign.png" alt="">
             </div>
-            <div class="box-two">
-                <p>الوظائف</p>
-                <h2>3,260</h2>
+
+            <div class="stat-card">
+                <div>
+                    <p>إجمالي الوظائف</p>
+                    <h2 id="totalJobs">0</h2>
+                </div>
                 <img src="img/briefcase.png" alt="">
             </div>
-            <div class="box-three">
-                <p>الشركات</p>
-                <h2>892</h2>
+
+            <div class="stat-card">
+                <div>
+                    <p>الوظائف النشطة</p>
+                    <h2 id="activeJobs">0</h2>
+                </div>
+                <img src="img/briefcase-business.png" alt="">
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>الشركات المسجلة</p>
+                    <h2 id="totalCompanies">0</h2>
+                </div>
                 <img src="img/building-complex.png" alt="">
             </div>
-            <div class="box-four">
-                <p>المستخدمون</p>
-                <h2>12,426</h2>
+
+            <div class="stat-card">
+                <div>
+                    <p>الخريجون المسجلون</p>
+                    <h2 id="totalGraduates">0</h2>
+                </div>
                 <img src="img/users.png" alt="">
             </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>إجمالي المستخدمين</p>
+                    <h2 id="totalUsers">0</h2>
+                </div>
+                <img src="img/users.png" alt="">
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>طلبات التوظيف</p>
+                    <h2 id="totalApplications">0</h2>
+                </div>
+                <img src="img/clipboard-list.png" alt="">
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>إجمالي الاشتراكات</p>
+                    <h2 id="allSubscriptions">0</h2>
+                </div>
+                <img src="img/circle-dollar-sign.png" alt="">
+            </div>
+
         </div>
-        <div class="parts">
-            
-            <div class="part-one">
+
+
+        <!-- أحدث الوظائف -->
+
+        <section class="part-one">
+
+            <div class="card-header">
+                <h1>أحدث الوظائف المنشورة</h1>
+
                 <a href="ezz/jobs.html" class="btn-view-jobs">
-                    <span>
-                        عرض
-                    <br>الوظائف
-                    </span>
+                    عرض الوظائف
                 </a>
-                <h1>نظرة على 
-                    <br>الوظائف</h1>
-                
-            <table>
-            <thead>
-            <tr>
-                <th>الموقع</th>
-                <th>المجال</th>
-                <th>الشركة</th>
-                <th>الوظيفة</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>الرياض</td>
-                <td>تقنية</td>
-                <td>شركة الأفق</td>
-                <td>مهندس برمجيات</td>
-            </tr>
-            <tr>
-                <td>الجدة</td>
-                <td>تصميم</td>
-                <td>شركة المستقبل</td>
-                <td>مصمم تجربة مستخدم</td>
-            </tr>
-            <tr>
-                <td>عن بعد</td>
-                <td>تقنية</td>
-                <td>شركة روافد</td>
-                <td>محلل بيانات</td>
-            </tr>
-            <tr>
-                <td>الرياض</td>
-                <td>أعمال</td>
-                <td>شركة نماء</td>
-                <td>أخصائي تسويق رقمي</td>
-            </tr>
-            <tr>
-                <td>عن بُعد</td>
-                <td>تقنية</td>
-                <td>شركة ابتكار</td>
-                <td>مطور واجهات أمامية</td>
-            </tr>
-            </tbody>
-        </table>
+            </div>
+
+            <div class="table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الموقع</th>
+                            <th>نوع الوظيفة</th>
+                            <th>الشركة</th>
+                            <th>المسمى الوظيفي</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="jobsTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center;">
+                                جارٍ تحميل الوظائف...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+<!-- إدارة الوظائف من لوحة المدير -->
+
+<section class="part-one" id="adminJobsManagement">
+
+    <div class="card-header">
+        <div>
+            <h1>إدارة الوظائف المنشورة</h1>
+            <p class="Pargraph">
+                التحكم في نشر الوظائف وإيقافها وإعادة تفعيلها
+            </p>
         </div>
-    </body>
-    </html>
+
+        <button type="button" class="btn-view-jobs" id="refreshAdminJobsBtn">
+            تحديث الوظائف
+        </button>
+    </div>
+
+    <div class="jobs-tools">
+
+        <input
+            type="search"
+            id="adminJobSearch"
+            class="jobs-search"
+            placeholder="ابحث بالمسمى الوظيفي أو اسم الشركة..."
+            autocomplete="off"
+        >
+
+        <select id="adminJobStatusFilter" class="jobs-filter">
+            <option value="all">جميع الوظائف</option>
+            <option value="active">الوظائف النشطة</option>
+            <option value="inactive">الوظائف الموقوفة</option>
+        </select>
+
+    </div>
+
+    <p class="accounts-count" id="adminJobsCount">
+        جارٍ تحميل الوظائف...
+    </p>
+
+    <div id="adminJobsMessage" class="message-box">
+        جارٍ تحميل الوظائف...
+    </div>
+
+    <div class="table-responsive" id="adminJobsTableContainer"
+         style="display:none;">
+
+        <table style="min-width:1050px;">
+
+            <thead>
+                <tr>
+                    <th>المسمى الوظيفي</th>
+                    <th>الشركة</th>
+                    <th>الموقع</th>
+                    <th>نوع العمل</th>
+                    <th>حالة الوظيفة</th>
+                    <th>حالة الشركة</th>
+                    <th>تاريخ النشر</th>
+                    <th>الإجراء</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminJobsTableBody"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+        <section class="part-one" id="accountsManagement">
+
+            <div class="card-header">
+                <div>
+                    <h1>إدارة حسابات المستخدمين</h1>
+                    <p class="Pargraph">
+                        عرض حسابات الخريجين والشركات والتحكم في حالتها
+                    </p>
+                </div>
+
+                <button type="button" class="btn-view-jobs" id="refreshAccountsBtn">
+                    تحديث الحسابات
+                </button>
+            </div>
+
+            <div class="accounts-tools">
+
+                <input
+                    type="search"
+                    id="accountSearch"
+                    class="accounts-search"
+                    placeholder="ابحث بالاسم أو البريد الإلكتروني أو اسم المستخدم..."
+                    autocomplete="off"
+                >
+
+                <select id="accountTypeFilter" class="accounts-filter"
+                        aria-label="تصفية حسب نوع الحساب">
+                    <option value="all">جميع الحسابات</option>
+                    <option value="graduate">حسابات الخريجين</option>
+                    <option value="company">حسابات الشركات</option>
+                </select>
+
+                <select id="accountStatusFilter" class="accounts-filter"
+                        aria-label="تصفية حسب حالة الحساب">
+                    <option value="all">كل الحالات</option>
+                    <option value="active">الحسابات النشطة</option>
+                    <option value="inactive">الحسابات المعطلة</option>
+                </select>
+
+            </div>
+
+            <p class="accounts-count" id="accountsCount">
+                جارٍ تحميل الحسابات...
+            </p>
+
+            <div id="accountsMessage" class="message-box">
+                جارٍ تحميل حسابات المستخدمين...
+            </div>
+
+            <div class="table-responsive" id="accountsTableContainer" style="display:none;">
+
+                <table style="min-width:1100px;">
+
+                    <thead>
+                        <tr>
+                            <th>المستخدم</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>نوع الحساب</th>
+                            <th>التفاصيل</th>
+                            <th>تاريخ التسجيل</th>
+                            <th>الحالة</th>
+                            <th>الإجراء</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="accountsTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- نافذة تفاصيل الحساب -->
+
+<div class="modal-overlay" id="accountDetailsModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="detailsModalTitle">
+
+    <div class="details-modal">
+
+        <div class="modal-header">
+            <h2 id="detailsModalTitle">تفاصيل الحساب</h2>
+
+            <button type="button" class="modal-close"
+                    id="closeDetailsModal" aria-label="إغلاق النافذة">
+                ×
+            </button>
+        </div>
+
+        <div class="modal-body" id="accountDetailsContent">
+            <div class="detail-loading">جارٍ تحميل التفاصيل...</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    const API_BASE = 'http://127.0.0.1:8000/api/accounts';
+
+    const token = localStorage.getItem('openDoorsToken');
+
+    let accountsCache = [];
+    let adminJobsCache = [];
+    let lastFocusedElement = null;
+    let currentAccountDetails = null;
+    let isAccountEditMode = false;
+        // =====================================
+    // نظام إشعارات المدير
+    // =====================================
+
+    let notificationsCache = [];
+
+    const notificationBell =
+        document.getElementById('notificationBell');
+
+    const notificationDropdown =
+        document.getElementById('notificationDropdown');
+
+    const notificationsList =
+        document.getElementById('notificationsList');
+
+    const notificationCount =
+        document.getElementById('notificationCount');
+
+
+    // تنسيق وقت الإشعار
+    function formatNotificationDate(dateValue) {
+        if (!dateValue) return '';
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) return '';
+
+        return date.toLocaleString('ar', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+
+    // عرض الإشعارات
+    function displayNotifications(data) {
+
+        const notifications = Array.isArray(data.notifications)
+            ? data.notifications
+            : [];
+
+        notificationsCache = notifications;
+
+        const unreadCount = Number(data.unread_count || 0);
+
+        notificationCount.textContent =
+            unreadCount > 99 ? '99+' : unreadCount;
+
+        notificationCount.style.display =
+            unreadCount > 0 ? 'flex' : 'none';
+
+        if (notifications.length === 0) {
+            notificationsList.innerHTML = `
+                <div class="notification-empty">
+                    لا توجد إشعارات حتى الآن.
+                </div>
+            `;
+            return;
+        }
+
+        notificationsList.innerHTML = notifications.map(item => `
+            <div
+                class="notification-item ${item.is_read ? '' : 'unread'}"
+                data-notification-id="${Number(item.id)}"
+                data-related-url="${escapeHTML(item.related_url || '')}">
+
+                <strong>${escapeHTML(item.title || 'إشعار جديد')}</strong>
+
+                <p>${escapeHTML(item.message || '')}</p>
+
+                <small>${escapeHTML(formatNotificationDate(item.created_at))}</small>
+
+            </div>
+        `).join('');
+    }
+
+
+    // جلب إشعارات المدير من الخادم
+    async function loadNotifications() {
+
+        if (!token) return;
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/notifications/`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Token ${token}`
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('تعذر تحميل الإشعارات.');
+            }
+
+            const data = await response.json();
+
+            displayNotifications(data);
+
+        } catch (error) {
+
+            console.error('Notifications loading error:', error);
+
+            notificationsList.innerHTML = `
+                <div class="notification-empty">
+                    تعذر تحميل الإشعارات.
+                </div>
+            `;
+        }
+    }
+
+
+    // فتح الإشعارات وإغلاقها
+    notificationBell.addEventListener('click', function(event) {
+
+        event.stopPropagation();
+
+        const isVisible =
+            notificationDropdown.style.display === 'block';
+
+        notificationDropdown.style.display =
+            isVisible ? 'none' : 'block';
+
+        notificationBell.setAttribute(
+            'aria-expanded',
+            String(!isVisible)
+        );
+
+        if (!isVisible) {
+            loadNotifications();
+        }
+    });
+
+
+    // إغلاق القائمة عند الضغط خارجها
+    document.addEventListener('click', function(event) {
+
+        if (
+            !notificationDropdown.contains(event.target) &&
+            !notificationBell.contains(event.target)
+        ) {
+            notificationDropdown.style.display = 'none';
+
+            notificationBell.setAttribute(
+                'aria-expanded',
+                'false'
+            );
+        }
+    });
+
+
+    // تعليم إشعار واحد بأنه مقروء
+    async function markNotificationAsRead(notificationId) {
+
+        const response = await fetch(
+            `${API_BASE}/notifications/${notificationId}/read/`,
+            {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Token ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('تعذر تحديث حالة الإشعار.');
+        }
+
+        return response.json();
+    }
+
+
+    // الضغط على إشعار
+    notificationsList.addEventListener('click', async function(event) {
+
+        const item = event.target.closest('.notification-item');
+
+        if (!item) return;
+
+        const notificationId = Number(
+            item.dataset.notificationId
+        );
+
+        const relatedUrl = item.dataset.relatedUrl || '';
+
+        try {
+
+            const notification = notificationsCache.find(
+                item => Number(item.id) === notificationId
+            );
+
+            if (notification && !notification.is_read) {
+                await markNotificationAsRead(notificationId);
+            }
+
+            await loadNotifications();
+
+            if (relatedUrl) {
+
+                // السماح بالانتقال إلى صفحات المشروع الداخلية فقط
+                const safePages = [
+                    'The-Platform.html',
+                    'admin/jobs',
+                    'admin/accounts'
+                ];
+
+                const cleanUrl = relatedUrl.split('?')[0];
+
+                if (
+                    safePages.includes(cleanUrl) ||
+                    cleanUrl.startsWith('admin/jobs') ||
+                    cleanUrl.startsWith('admin/accounts')
+                ) {
+                    window.location.href = cleanUrl;
+                }
+            }
+
+        } catch (error) {
+
+            console.error('Mark notification read error:', error);
+
+            alert('تعذر تحديث الإشعار. حاول مرة أخرى.');
+        }
+    });
+
+
+    // تعليم جميع الإشعارات كمقروءة
+    document.getElementById(
+        'markAllNotificationsRead'
+    ).addEventListener('click', async function() {
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/notifications/read-all/`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Token ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('تعذر تحديث الإشعارات.');
+            }
+
+            await loadNotifications();
+
+        } catch (error) {
+
+            console.error('Mark all notifications error:', error);
+
+            alert(error.message);
+        }
+    });
+
+
+    // تحديث الإشعارات تلقائياً كل 30 ثانية
+    setInterval(function() {
+        loadNotifications();
+    }, 30000);
+
+
+    // تنسيق الأرقام
+    function formatNumber(value) {
+        return Number(value || 0).toLocaleString('en-US');
+    }
+
+
+    // حماية النصوص القادمة من قاعدة البيانات
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, function (char) {
+            const entities = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+
+            return entities[char];
+        });
+    }
+
+
+    // تحويل نوع الوظيفة إلى العربية
+    function translateJobType(type) {
+        const types = {
+            full_time: 'دوام كامل',
+            part_time: 'دوام جزئي',
+            remote: 'عن بُعد',
+            internship: 'تدريب',
+            freelance: 'عمل حر',
+            contract: 'عقد'
+        };
+
+        return types[type] || type || 'غير محدد';
+    }
+
+
+    // تحويل نوع الحساب إلى العربية
+    function translateAccountType(type) {
+        if (type === 'graduate') return 'خريج';
+        if (type === 'company') return 'شركة';
+        return type || 'غير محدد';
+    }
+
+
+    // تحويل حالة طلب التوظيف
+    function translateApplicationStatus(statusValue) {
+        const statuses = {
+            accepted: 'مقبول',
+            rejected: 'مرفوض',
+            pending: 'قيد المراجعة',
+            under_review: 'قيد المراجعة'
+        };
+
+        return statuses[statusValue] || statusValue || 'غير محدد';
+    }
+
+
+    // تنسيق التاريخ
+    function formatDate(dateValue) {
+        if (!dateValue) return 'غير محدد';
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return 'غير محدد';
+        }
+
+        return date.toLocaleDateString('ar', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        });
+    }
+
+
+    // تنسيق التاريخ والوقت
+    function formatDateTime(dateValue) {
+        if (!dateValue) return 'غير محدد';
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return 'غير محدد';
+        }
+
+        return date.toLocaleString('ar', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+
+    // التحقق من حساب المدير
+    async function verifyAdmin() {
+
+        if (!token) {
+            alert('يرجى تسجيل الدخول أولاً.');
+            window.location.replace('from.html');
+            return false;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/me/`, {
+                headers: {
+                    'Authorization': `Token ${token}`
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error('تعذر التحقق من الحساب.');
+            }
+
+            const user = await response.json();
+
+            if (user.user_type !== 'admin') {
+
+                alert('هذه الصفحة مخصصة لمدير المنصة فقط.');
+
+                if (user.user_type === 'graduate') {
+                    window.location.replace('Graduated_panel.html');
+                } else if (user.user_type === 'company') {
+                    window.location.replace('Company-Dashboard.html');
+                } else {
+                    window.location.replace('from.html');
+                }
+
+                return false;
+            }
+
+            return true;
+
+        } catch (error) {
+
+            console.error('Admin verification error:', error);
+
+            alert('تعذر التحقق من صلاحيات الحساب. يرجى تسجيل الدخول مجدداً.');
+
+            localStorage.removeItem('openDoorsToken');
+            localStorage.removeItem('openDoorsUserType');
+
+            window.location.replace('from.html');
+
+            return false;
+        }
+    }
+
+
+    // عرض الإحصائيات
+    function displayStatistics(stats) {
+
+        document.getElementById('activeSubscriptions').textContent =
+            formatNumber(stats.active_subscriptions);
+
+        document.getElementById('totalJobs').textContent =
+            formatNumber(stats.total_jobs);
+
+        document.getElementById('activeJobs').textContent =
+            formatNumber(stats.active_jobs);
+
+        document.getElementById('totalCompanies').textContent =
+            formatNumber(stats.companies);
+
+        document.getElementById('totalGraduates').textContent =
+            formatNumber(stats.graduates);
+
+        document.getElementById('totalUsers').textContent =
+            formatNumber(stats.total_users);
+
+        document.getElementById('totalApplications').textContent =
+            formatNumber(stats.total_applications);
+
+        document.getElementById('allSubscriptions').textContent =
+            formatNumber(stats.total_subscriptions);
+
+        document.getElementById('statisticsContainer').style.display = 'grid';
+    }
+
+
+    // عرض أحدث الوظائف
+    function displayRecentJobs(jobs) {
+
+        const tableBody = document.getElementById('jobsTableBody');
+
+        if (!Array.isArray(jobs) || jobs.length === 0) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align:center;">
+                        لا توجد وظائف مسجلة في قاعدة البيانات حالياً.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        tableBody.innerHTML = jobs.map(job => {
+
+            const statusHTML = job.is_active
+                ? '<span class="status status-active">نشطة</span>'
+                : '<span class="status status-inactive">غير نشطة</span>';
+
+            return `
+                <tr>
+                    <td>${escapeHTML(job.location || 'غير محدد')}</td>
+                    <td>${escapeHTML(translateJobType(job.job_type))}</td>
+                    <td>${escapeHTML(job.company_name || 'غير محدد')}</td>
+                    <td>${escapeHTML(job.title || 'غير محدد')}</td>
+                    <td>${statusHTML}</td>
+                </tr>
+            `;
+
+        }).join('');
+    }
+
+
+    // تحميل الإحصائيات والوظائف
+    async function loadDashboardData() {
+
+        const loadingMessage = document.getElementById('loadingMessage');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        loadingMessage.style.display = 'block';
+        loadingMessage.className = 'message-box';
+        loadingMessage.textContent = 'جارٍ تحميل إحصائيات المنصة...';
+
+        refreshBtn.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/admin/dashboard-stats/`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Token ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            );
+
+            if (response.status === 401 || response.status === 403) {
+                throw new Error(
+                    'ليس لديك صلاحية الوصول إلى إحصائيات الإدارة.'
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    `حدث خطأ أثناء تحميل البيانات. رمز الاستجابة: ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            if (!data.statistics) {
+                throw new Error('لم يتم استلام بيانات الإحصائيات بشكل صحيح.');
+            }
+
+            displayStatistics(data.statistics);
+            displayRecentJobs(data.recent_jobs || []);
+
+            loadingMessage.style.display = 'none';
+
+            document.getElementById('lastUpdate').textContent =
+                'آخر تحديث: ' + new Date().toLocaleTimeString('ar');
+
+        } catch (error) {
+
+            console.error('Dashboard loading error:', error);
+
+            loadingMessage.style.display = 'block';
+            loadingMessage.className = 'message-box error';
+            loadingMessage.textContent = error.message;
+
+            document.getElementById('jobsTableBody').innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align:center;">
+                        تعذر تحميل الوظائف.
+                    </td>
+                </tr>
+            `;
+
+        } finally {
+            refreshBtn.disabled = false;
+        }
+    }
+
+
+// =====================================
+// إدارة الوظائف من لوحة المدير
+// =====================================
+
+// تحميل الوظائف من قاعدة البيانات
+async function loadAdminJobs() {
+
+    const message = document.getElementById('adminJobsMessage');
+    const container = document.getElementById('adminJobsTableContainer');
+    const count = document.getElementById('adminJobsCount');
+    const button = document.getElementById('refreshAdminJobsBtn');
+
+    message.style.display = 'block';
+    message.className = 'message-box';
+    message.textContent = 'جارٍ تحميل الوظائف...';
+
+    container.style.display = 'none';
+    button.disabled = true;
+
+    try {
+
+        const response = await fetch(`${API_BASE}/admin/jobs/`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Token ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || 'تعذر تحميل الوظائف.'
+            );
+        }
+
+        if (!Array.isArray(data)) {
+            throw new Error('صيغة بيانات الوظائف غير صحيحة.');
+        }
+
+        adminJobsCache = data;
+
+        filterAdminJobs();
+
+    } catch (error) {
+
+        console.error('Admin jobs error:', error);
+
+        container.style.display = 'none';
+        message.style.display = 'block';
+        message.className = 'message-box error';
+        message.textContent = error.message;
+
+        count.textContent = 'تعذر تحميل الوظائف';
+
+    } finally {
+
+        button.disabled = false;
+    }
+}
+
+
+// عرض الوظائف
+function displayAdminJobs(jobs) {
+
+    const body = document.getElementById('adminJobsTableBody');
+    const message = document.getElementById('adminJobsMessage');
+    const container = document.getElementById('adminJobsTableContainer');
+    const count = document.getElementById('adminJobsCount');
+
+    count.textContent =
+        `عدد الوظائف المعروضة: ${formatNumber(jobs.length)}`;
+
+    if (!jobs.length) {
+
+        container.style.display = 'none';
+        message.style.display = 'block';
+        message.className = 'message-box';
+        message.textContent = 'لا توجد وظائف مطابقة للبحث.';
+
+        return;
+    }
+
+    message.style.display = 'none';
+    container.style.display = 'block';
+
+    body.innerHTML = jobs.map(job => {
+
+        const jobStatus = job.is_active
+            ? '<span class="status status-active">نشطة</span>'
+            : '<span class="status status-inactive">موقوفة</span>';
+
+        const companyStatus = job.company_is_active
+            ? '<span class="status status-active">حساب نشط</span>'
+            : '<span class="status status-inactive">حساب معطّل</span>';
+
+        const action = job.is_active
+            ? `<button
+                    type="button"
+                    class="job-action job-disable"
+                    data-job-id="${Number(job.id)}"
+                    data-next-active="false">
+                    إيقاف الوظيفة
+               </button>`
+            : `<button
+                    type="button"
+                    class="job-action job-enable"
+                    data-job-id="${Number(job.id)}"
+                    data-next-active="true">
+                    إعادة التفعيل
+               </button>`;
+
+        return `
+            <tr>
+                <td>
+                    <strong>${escapeHTML(job.title)}</strong>
+                    ${job.is_test ? '<span class="small-muted">وظيفة تجريبية</span>' : ''}
+                </td>
+
+                <td>
+                    ${escapeHTML(job.company_name)}
+                    <span class="job-company-status">
+                        @${escapeHTML(job.company_username)}
+                    </span>
+                </td>
+
+                <td>${escapeHTML(job.location)}</td>
+
+                <td>${escapeHTML(translateJobType(job.job_type))}</td>
+
+                <td>${jobStatus}</td>
+
+                <td>${companyStatus}</td>
+
+                <td>${escapeHTML(formatDate(job.created_at))}</td>
+
+                <td>${action}</td>
+            </tr>
+        `;
+
+    }).join('');
+}
+
+
+// البحث والتصفية
+function filterAdminJobs() {
+
+    const search = document
+        .getElementById('adminJobSearch')
+        .value
+        .trim()
+        .toLowerCase();
+
+    const statusFilter =
+        document.getElementById('adminJobStatusFilter').value;
+
+    const filtered = adminJobsCache.filter(job => {
+
+        const matchesSearch = [
+            job.title,
+            job.company_name,
+            job.company_username,
+            job.location
+        ].join(' ').toLowerCase().includes(search);
+
+        const matchesStatus =
+            statusFilter === 'all' ||
+            (statusFilter === 'active' && job.is_active) ||
+            (statusFilter === 'inactive' && !job.is_active);
+
+        return matchesSearch && matchesStatus;
+    });
+
+    displayAdminJobs(filtered);
+}
+
+
+// إيقاف أو إعادة تفعيل وظيفة
+async function updateAdminJobStatus(jobId, nextActive, button) {
+
+    const action = nextActive ? 'إعادة تفعيل' : 'إيقاف';
+
+    const confirmed = confirm(
+        `هل أنت متأكد من ${action} هذه الوظيفة؟`
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = 'جارٍ التنفيذ...';
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE}/admin/jobs/${jobId}/status/`,
+            {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `Token ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    is_active: nextActive
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || 'تعذر تحديث حالة الوظيفة.'
+            );
+        }
+
+        alert(data.detail || 'تم تحديث حالة الوظيفة بنجاح.');
+
+        await Promise.all([
+            loadAdminJobs(),
+            loadDashboardData()
+        ]);
+
+    } catch (error) {
+
+        console.error('Job status update error:', error);
+
+        alert(error.message || 'حدث خطأ أثناء تحديث الوظيفة.');
+
+        button.disabled = false;
+        button.textContent = nextActive
+            ? 'إعادة التفعيل'
+            : 'إيقاف الوظيفة';
+    }
+}
+
+
+// تنفيذ أزرار الوظائف
+document.getElementById('adminJobsTableBody').addEventListener(
+    'click',
+    function(event) {
+
+        const button = event.target.closest('.job-action');
+
+        if (!button) return;
+
+        const jobId = button.dataset.jobId;
+        const nextActive = button.dataset.nextActive === 'true';
+
+        if (!jobId) return;
+
+        updateAdminJobStatus(jobId, nextActive, button);
+    }
+);
+
+
+// البحث
+document.getElementById('adminJobSearch').addEventListener(
+    'input',
+    filterAdminJobs
+);
+
+
+// تصفية الحالة
+document.getElementById('adminJobStatusFilter').addEventListener(
+    'change',
+    filterAdminJobs
+);
+
+
+// تحديث الوظائف
+document.getElementById('refreshAdminJobsBtn').addEventListener(
+    'click',
+    loadAdminJobs
+);
+
+    // تفاصيل مختصرة للحساب داخل الجدول
+    function getAccountDetails(account) {
+
+        if (account.user_type === 'graduate') {
+
+            return `
+                <div class="account-details">
+                    <div><strong>الجامعة:</strong> ${escapeHTML(account.university || 'غير محدد')}</div>
+                    <div><strong>التخصص:</strong> ${escapeHTML(account.major || 'غير محدد')}</div>
+                    <div><strong>الهاتف:</strong> ${escapeHTML(account.phone || 'غير محدد')}</div>
+                </div>
+            `;
+        }
+
+        if (account.user_type === 'company') {
+
+            return `
+                <div class="account-details">
+                    <div><strong>النشاط:</strong> ${escapeHTML(account.industry || 'غير محدد')}</div>
+                    <div><strong>العنوان:</strong> ${escapeHTML(account.address || 'غير محدد')}</div>
+                    <div><strong>الهاتف:</strong> ${escapeHTML(account.phone || 'غير محدد')}</div>
+                </div>
+            `;
+        }
+
+        return 'غير محدد';
+    }
+
+
+    // عرض الحسابات في الجدول
+    function displayAccounts(accounts) {
+
+        const tableBody = document.getElementById('accountsTableBody');
+        const tableContainer = document.getElementById('accountsTableContainer');
+        const message = document.getElementById('accountsMessage');
+        const countElement = document.getElementById('accountsCount');
+
+        if (!Array.isArray(accounts) || accounts.length === 0) {
+
+            tableContainer.style.display = 'none';
+            message.style.display = 'block';
+            message.className = 'message-box';
+            message.textContent = 'لا توجد حسابات مطابقة لعملية البحث.';
+
+            countElement.textContent = 'عدد الحسابات المعروضة: 0';
+
+            return;
+        }
+
+        message.style.display = 'none';
+        tableContainer.style.display = 'block';
+
+        countElement.textContent =
+            `عدد الحسابات المعروضة: ${formatNumber(accounts.length)}`;
+
+        tableBody.innerHTML = accounts.map(account => {
+
+            const accountName = account.name || account.username || 'بدون اسم';
+
+            const typeClass = account.user_type === 'graduate'
+                ? 'type-graduate'
+                : 'type-company';
+
+            const statusHTML = account.is_active
+                ? '<span class="status status-active">نشط</span>'
+                : '<span class="status status-inactive">معطّل</span>';
+
+            const actionButton = account.is_active
+                ? `
+                    <button
+                        type="button"
+                        class="btn-account btn-disable"
+                        data-user-id="${Number(account.user_id)}"
+                        data-next-active="false">
+                        تعطيل الحساب
+                    </button>
+                `
+                : `
+                    <button
+                        type="button"
+                        class="btn-account btn-enable"
+                        data-user-id="${Number(account.user_id)}"
+                        data-next-active="true">
+                        تفعيل الحساب
+                    </button>
+                `;
+
+            return `
+                <tr>
+                    <td>
+                        <button
+                            type="button"
+                            class="account-name-btn"
+                            data-details-user-id="${Number(account.user_id)}">
+                            ${escapeHTML(accountName)}
+                        </button>
+
+                        <div class="account-username">
+                            @${escapeHTML(account.username || '')}
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="account-email">
+                            ${escapeHTML(account.email || 'غير محدد')}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="account-type ${typeClass}">
+                            ${translateAccountType(account.user_type)}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${getAccountDetails(account)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(formatDate(account.created_at))}
+                    </td>
+
+                    <td>
+                        ${statusHTML}
+                    </td>
+
+                    <td>
+                        ${actionButton}
+                    </td>
+                </tr>
+            `;
+
+        }).join('');
+    }
+
+
+    // البحث والتصفية حسب النوع والحالة
+    function filterAccounts() {
+
+        const searchValue = document
+            .getElementById('accountSearch')
+            .value
+            .trim()
+            .toLowerCase();
+
+        const selectedType =
+            document.getElementById('accountTypeFilter').value;
+
+        const selectedStatus =
+            document.getElementById('accountStatusFilter').value;
+
+        const filteredAccounts = accountsCache.filter(account => {
+
+            const matchesType =
+                selectedType === 'all' ||
+                account.user_type === selectedType;
+
+            const matchesStatus =
+                selectedStatus === 'all' ||
+                (selectedStatus === 'active' && account.is_active === true) ||
+                (selectedStatus === 'inactive' && account.is_active === false);
+
+            const searchableText = [
+                account.name,
+                account.username,
+                account.email,
+                account.university,
+                account.major,
+                account.industry,
+                account.address,
+                account.phone
+            ].join(' ').toLowerCase();
+
+            const matchesSearch = searchableText.includes(searchValue);
+
+            return matchesType && matchesStatus && matchesSearch;
+        });
+
+        displayAccounts(filteredAccounts);
+    }
+
+
+    // تحميل الحسابات من قاعدة البيانات
+    async function loadAccounts() {
+
+        const message = document.getElementById('accountsMessage');
+        const tableContainer = document.getElementById('accountsTableContainer');
+        const countElement = document.getElementById('accountsCount');
+        const refreshButton = document.getElementById('refreshAccountsBtn');
+
+        message.style.display = 'block';
+        message.className = 'message-box';
+        message.textContent = 'جارٍ تحميل حسابات المستخدمين...';
+
+        tableContainer.style.display = 'none';
+        countElement.textContent = 'جارٍ تحميل الحسابات...';
+
+        refreshButton.disabled = true;
+
+        try {
+
+            const response = await fetch(`${API_BASE}/admin/accounts/`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Token ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                throw new Error('ليس لديك صلاحية الوصول إلى إدارة الحسابات.');
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    `تعذر تحميل الحسابات. رمز الاستجابة: ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data.accounts)) {
+                throw new Error('صيغة بيانات الحسابات المستلمة غير صحيحة.');
+            }
+
+            accountsCache = data.accounts;
+
+            filterAccounts();
+
+        } catch (error) {
+
+            console.error('Accounts loading error:', error);
+
+            tableContainer.style.display = 'none';
+            message.style.display = 'block';
+            message.className = 'message-box error';
+            message.textContent = error.message;
+
+            countElement.textContent = 'تعذر تحميل الحسابات';
+
+        } finally {
+            refreshButton.disabled = false;
+        }
+    }
+
+
+    // إنشاء عنصر معلومة داخل نافذة التفاصيل
+    function detailItem(label, value, full = false) {
+
+        return `
+            <div class="detail-item ${full ? 'full' : ''}">
+                <span class="detail-label">${escapeHTML(label)}</span>
+                <span class="detail-value">${escapeHTML(value || 'غير محدد')}</span>
+            </div>
+        `;
+    }
+// ترجمة المستوى التعليمي
+function translateEducationLevel(level) {
+    const levels = {
+        high_school: 'ثانوية عامة',
+        vocational_diploma: 'دبلوم مهني',
+        intermediate_diploma: 'دبلوم متوسط',
+        bachelor: 'بكالوريوس',
+        master: 'ماجستير',
+        doctorate: 'دكتوراه'
+    };
+
+    return levels[level] || level || 'غير محدد';
+}
+
+
+// التحقق من روابط الصور والملفات والروابط الخارجية
+function safeHttpUrl(value) {
+    if (!value) return '';
+
+    try {
+        const url = new URL(value, window.location.origin);
+
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+            return '';
+        }
+
+        return url.href;
+    } catch {
+        return '';
+    }
+}
+
+
+// عرض صورة الخريج والسيرة الذاتية والروابط
+function renderGraduateResources(details) {
+
+    const imageUrl = safeHttpUrl(details.profile_image);
+    const resumeUrl = safeHttpUrl(details.resume);
+    const linkedinUrl = safeHttpUrl(details.linkedin_url);
+    const portfolioUrl = safeHttpUrl(details.portfolio_url);
+
+    return `
+        <section class="detail-section">
+            <h3>المرفقات والروابط الشخصية</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-item full">
+                    <span class="detail-label">الصورة الشخصية</span>
+
+                    ${
+                        imageUrl
+                            ? `
+                                <img
+                                    src="${escapeHTML(imageUrl)}"
+                                    alt="الصورة الشخصية للخريج"
+                                    class="graduate-profile-image"
+                                    loading="lazy"
+                                >
+                              `
+                            : '<span class="detail-value">لم يتم رفع صورة شخصية</span>'
+                    }
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">السيرة الذاتية PDF</span>
+
+                    ${
+                        resumeUrl
+                            ? `
+                                <a
+                                    class="graduate-resource-link"
+                                    href="${escapeHTML(resumeUrl)}"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span>عرض السيرة الذاتية</span>
+                                </a>
+                              `
+                            : '<span class="detail-value">لم يتم رفع السيرة الذاتية</span>'
+                    }
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">LinkedIn</span>
+
+                    ${
+                        linkedinUrl
+                            ? `
+                                <a
+                                    class="graduate-resource-link"
+                                    href="${escapeHTML(linkedinUrl)}"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    زيارة حساب LinkedIn
+                                </a>
+                              `
+                            : '<span class="detail-value">غير مضاف</span>'
+                    }
+                </div>
+
+                <div class="detail-item full">
+                    <span class="detail-label">معرض الأعمال أو الموقع الشخصي</span>
+
+                    ${
+                        portfolioUrl
+                            ? `
+                                <a
+                                    class="graduate-resource-link"
+                                    href="${escapeHTML(portfolioUrl)}"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    زيارة معرض الأعمال
+                                </a>
+                              `
+                            : '<span class="detail-value">غير مضاف</span>'
+                    }
+                </div>
+
+            </div>
+        </section>
+    `;
+}
+// عرض تفاصيل الحساب الأساسية
+function renderBasicAccountDetails(data) {
+
+    const details = data.profile_details || {};
+
+    let html = `
+        <div class="edit-account-actions">
+            <button
+                type="button"
+                class="btn-edit-account"
+                id="startEditAccountBtn">
+                تعديل البيانات
+            </button>
+        </div>
+
+        <section class="detail-section">
+            <h3>بيانات الحساب</h3>
+
+            <div class="detail-grid">
+                ${detailItem('اسم المستخدم', data.username)}
+                ${detailItem('البريد الإلكتروني', data.email)}
+                ${detailItem('نوع الحساب', translateAccountType(data.user_type))}
+                ${detailItem('تاريخ التسجيل', formatDateTime(data.created_at))}
+                ${detailItem('حالة الحساب', data.is_active ? 'نشط' : 'معطّل')}
+                ${detailItem('رقم المستخدم', data.user_id)}
+            </div>
+        </section>
+    `;
+
+    if (data.user_type === 'company') {
+
+        html += `
+            <section class="detail-section">
+                <h3>الملف الشخصي للشركة</h3>
+
+                <div class="detail-grid">
+                    ${detailItem('اسم الشركة', details.company_name)}
+                    ${detailItem('مجال العمل', details.industry)}
+                    ${detailItem('رقم التواصل', details.contact_phone)}
+                    ${detailItem('الموقع الإلكتروني', details.website)}
+                    ${detailItem('العنوان', details.address, true)}
+                    ${detailItem('وصف الشركة', details.description, true)}
+                </div>
+            </section>
+        `;
+
+    } else if (data.user_type === 'graduate') {
+
+        html += `
+            <section class="detail-section">
+                <h3>الملف الشخصي للخريج</h3>
+
+                <div class="detail-grid">
+
+                    ${detailItem('الاسم الكامل', details.full_name)}
+                    ${detailItem('الجامعة', details.university)}
+                    ${detailItem('التخصص', details.major)}
+
+                    ${detailItem(
+                        'المستوى التعليمي',
+                        translateEducationLevel(details.educational_level)
+                    )}
+
+                    ${detailItem('سنة التخرج', details.graduation_year)}
+                    ${detailItem('رقم الهاتف', details.phone)}
+
+                    ${detailItem('العنوان', details.address, true)}
+                    ${detailItem('المهارات', details.skills, true)}
+                    ${detailItem('نبذة شخصية', details.bio, true)}
+
+                </div>
+            </section>
+        `;
+
+        // عرض الصورة والسيرة الذاتية والروابط
+        html += renderGraduateResources(details);
+    }
+
+    return html;
+}
+
+    // إنشاء حقل داخل نموذج التعديل
+    function editField(label, name, value, full = false, textarea = false) {
+
+        const safeValue = escapeHTML(value ?? '');
+
+        if (textarea) {
+            return `
+                <div class="edit-field ${full ? 'full' : ''}">
+                    <label for="edit_${name}">${escapeHTML(label)}</label>
+                    <textarea id="edit_${name}" name="${name}">${safeValue}</textarea>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="edit-field ${full ? 'full' : ''}">
+                <label for="edit_${name}">${escapeHTML(label)}</label>
+                <input
+                    type="text"
+                    id="edit_${name}"
+                    name="${name}"
+                    value="${safeValue}">
+            </div>
+        `;
+    }
+
+
+    // إنشاء نموذج التعديل حسب نوع الحساب
+    function renderAccountEditForm(data) {
+
+        const details = data.profile_details || {};
+
+        let fields = '';
+
+        fields += editField('اسم المستخدم', 'username', data.username);
+        fields += editField('البريد الإلكتروني', 'email', data.email);
+
+        if (data.user_type === 'graduate') {
+
+            fields += editField('الاسم الكامل', 'full_name', details.full_name);
+            fields += editField('الجامعة', 'university', details.university);
+            fields += editField('التخصص', 'major', details.major);
+            fields += editField('سنة التخرج', 'graduation_year', details.graduation_year);
+            fields += editField('رقم الهاتف', 'phone', details.phone);
+            fields += editField('المهارات', 'skills', details.skills, true, true);
+            fields += editField('نبذة شخصية', 'bio', details.bio, true, true);
+
+        } else if (data.user_type === 'company') {
+
+            fields += editField('اسم الشركة', 'company_name', details.company_name);
+            fields += editField('مجال العمل', 'industry', details.industry);
+            fields += editField('رقم التواصل', 'contact_phone', details.contact_phone);
+            fields += editField('الموقع الإلكتروني', 'website', details.website);
+            fields += editField('العنوان', 'address', details.address, true, true);
+            fields += editField('وصف الشركة', 'description', details.description, true, true);
+        }
+
+        return `
+            <form class="edit-account-form" id="editAccountForm">
+
+                <h3>تعديل بيانات ${translateAccountType(data.user_type)}</h3>
+
+                <div class="edit-form-grid">
+                    ${fields}
+                </div>
+
+                <div class="edit-form-message" id="editAccountMessage"></div>
+
+                <div class="edit-account-actions" style="margin-top:18px;">
+
+                    <button type="submit"
+                            class="btn-save-account"
+                            id="saveAccountBtn">
+                        حفظ التعديلات
+                    </button>
+
+                    <button type="button"
+                            class="btn-cancel-edit"
+                            id="cancelEditAccountBtn">
+                        إلغاء
+                    </button>
+
+                </div>
+
+            </form>
+        `;
+    }
+
+
+    // إظهار نموذج التعديل
+    function startAccountEdit() {
+
+        if (!currentAccountDetails || isAccountEditMode) return;
+
+        const content = document.getElementById('accountDetailsContent');
+
+        isAccountEditMode = true;
+
+        const formHTML = renderAccountEditForm(currentAccountDetails);
+
+        content.insertAdjacentHTML('afterbegin', formHTML);
+
+        document.getElementById('startEditAccountBtn').style.display = 'none';
+
+        document.getElementById('cancelEditAccountBtn').addEventListener(
+            'click',
+            cancelAccountEdit
+        );
+
+        document.getElementById('editAccountForm').addEventListener(
+            'submit',
+            saveAccountChanges
+        );
+    }
+
+
+    // إلغاء التعديل
+    function cancelAccountEdit() {
+
+        if (!currentAccountDetails) return;
+
+        isAccountEditMode = false;
+
+        const form = document.getElementById('editAccountForm');
+
+        if (form) {
+            form.remove();
+        }
+
+        const editButton = document.getElementById('startEditAccountBtn');
+
+        if (editButton) {
+            editButton.style.display = 'inline-block';
+        }
+    }
+
+
+    // حفظ التعديلات
+    async function saveAccountChanges(event) {
+
+        event.preventDefault();
+
+        if (!currentAccountDetails) return;
+
+        const form = document.getElementById('editAccountForm');
+        const saveButton = document.getElementById('saveAccountBtn');
+        const message = document.getElementById('editAccountMessage');
+
+        const formData = new FormData(form);
+        const payload = {};
+
+        for (const [key, value] of formData.entries()) {
+            payload[key] = value.trim();
+        }
+
+        // تحويل سنة التخرج إلى رقم
+        if (
+            currentAccountDetails.user_type === 'graduate' &&
+            payload.graduation_year !== undefined &&
+            payload.graduation_year !== ''
+        ) {
+            const graduationYear = Number(payload.graduation_year);
+
+            if (!Number.isInteger(graduationYear)) {
+                message.textContent = 'يرجى إدخال سنة تخرج صحيحة.';
+                message.className = 'edit-form-message error';
+                return;
+            }
+
+            payload.graduation_year = graduationYear;
+        }
+
+        saveButton.disabled = true;
+        saveButton.textContent = 'جارٍ حفظ التعديلات...';
+
+        message.textContent = '';
+        message.className = 'edit-form-message';
+
+        try {
+
+            const userId = currentAccountDetails.user_id;
+
+            const response = await fetch(
+                `${API_BASE}/admin/accounts/${userId}/update/`,
+                {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `Token ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                }
+            );
+
+            let data = {};
+
+            try {
+                data = await response.json();
+            } catch (parseError) {
+                data = {};
+            }
+
+            if (!response.ok) {
+
+                let errorMessage =
+                    data.message ||
+                    data.detail ||
+                    'تعذر حفظ التعديلات.';
+
+                if (typeof data === 'object') {
+
+                    const fieldErrors = Object.entries(data)
+                        .map(([field, errors]) => {
+
+                            if (Array.isArray(errors)) {
+                                return `${field}: ${errors.join(', ')}`;
+                            }
+
+                            if (typeof errors === 'string') {
+                                return `${field}: ${errors}`;
+                            }
+
+                            return '';
+                        })
+                        .filter(Boolean);
+
+                    if (fieldErrors.length) {
+                        errorMessage = fieldErrors.join(' | ');
+                    }
+                }
+
+                throw new Error(errorMessage);
+            }
+
+            alert(data.message || 'تم حفظ التعديلات بنجاح.');
+
+            isAccountEditMode = false;
+
+            // إعادة تحميل تفاصيل الحساب من قاعدة البيانات
+            await openAccountDetails(userId);
+
+            // تحديث جدول الحسابات
+            await loadAccounts();
+
+        } catch (error) {
+
+            console.error('Account update error:', error);
+
+            message.textContent =
+                error.message || 'حدث خطأ أثناء حفظ البيانات.';
+
+            message.className = 'edit-form-message error';
+
+            saveButton.disabled = false;
+            saveButton.textContent = 'حفظ التعديلات';
+        }
+    }
+
+
+    // عرض وظائف الشركة
+    function renderCompanyJobs(jobs) {
+
+        let html = `
+            <section class="detail-section">
+                <h3>الوظائف المنشورة (${formatNumber(jobs.length)})</h3>
+        `;
+
+        if (!jobs.length) {
+            return html + `
+                <div class="detail-empty">
+                    لم تقم الشركة بنشر أي وظائف حتى الآن.
+                </div>
+            </section>
+            `;
+        }
+
+        html += `
+            <div class="table-responsive">
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>المسمى الوظيفي</th>
+                            <th>الموقع</th>
+                            <th>نوع الوظيفة</th>
+                            <th>الراتب</th>
+                            <th>الحالة</th>
+                            <th>تاريخ النشر</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+
+        html += jobs.map(job => {
+
+            const statusHTML = job.is_active
+                ? '<span class="status status-active">نشطة</span>'
+                : '<span class="status status-inactive">غير نشطة</span>';
+
+            const testLabel = job.is_test
+                ? '<span class="small-muted">وظيفة تجريبية</span>'
+                : '';
+
+            return `
+                <tr>
+                    <td>
+                        <strong>${escapeHTML(job.title)}</strong>
+                        ${testLabel}
+                    </td>
+
+                    <td>${escapeHTML(job.location)}</td>
+
+                    <td>${escapeHTML(translateJobType(job.job_type))}</td>
+
+                    <td>${escapeHTML(job.salary)}</td>
+
+                    <td>${statusHTML}</td>
+
+                    <td>${escapeHTML(formatDate(job.created_at))}</td>
+                </tr>
+
+                <tr>
+                    <td colspan="6">
+                        <div class="account-details">
+                            <strong>الوصف:</strong>
+                            ${escapeHTML(job.description || 'غير محدد')}
+                            <br>
+                            <strong>المتطلبات:</strong>
+                            ${escapeHTML(job.requirements || 'غير محدد')}
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+        }).join('');
+
+        html += `
+                    </tbody>
+                </table>
+            </div>
+            </section>
+        `;
+
+        return html;
+    }
+
+
+    // عرض طلبات توظيف الخريج
+    function renderGraduateApplications(applications) {
+
+        let html = `
+            <section class="detail-section">
+                <h3>طلبات التوظيف المقدمة (${formatNumber(applications.length)})</h3>
+        `;
+
+        if (!applications.length) {
+            return html + `
+                <div class="detail-empty">
+                    لم يقدم الخريج أي طلبات توظيف حتى الآن.
+                </div>
+            </section>
+            `;
+        }
+
+        html += `
+            <div class="table-responsive">
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>المسمى الوظيفي</th>
+                            <th>الشركة</th>
+                            <th>الموقع</th>
+                            <th>نوع الوظيفة</th>
+                            <th>حالة الطلب</th>
+                            <th>تاريخ التقديم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+
+        html += applications.map(application => {
+
+            const job = application.job || {};
+
+            let applicationStatusClass = 'status-inactive';
+
+            if (application.status === 'accepted') {
+                applicationStatusClass = 'status-active';
+            }
+
+            return `
+                <tr>
+                    <td>${escapeHTML(job.title || 'غير محدد')}</td>
+                    <td>${escapeHTML(job.company_name || 'غير محدد')}</td>
+                    <td>${escapeHTML(job.location || 'غير محدد')}</td>
+                    <td>${escapeHTML(translateJobType(job.job_type))}</td>
+                    <td>
+                        <span class="status ${applicationStatusClass}">
+                            ${escapeHTML(translateApplicationStatus(application.status))}
+                        </span>
+                    </td>
+                    <td>${escapeHTML(formatDateTime(application.applied_at))}</td>
+                </tr>
+
+                <tr>
+                    <td colspan="6">
+                        <div class="account-details">
+                            <strong>عنوان الخريج عند التقديم:</strong>
+                            ${escapeHTML([
+                                application.city,
+                                application.district,
+                                application.street,
+                                application.building,
+                                application.landmark,
+                                application.address_details
+                            ].filter(Boolean).join(' - ') || 'غير محدد')}
+
+                            <br>
+                            <strong>رسالة التقديم:</strong>
+                            ${escapeHTML(application.cover_letter || 'لا توجد رسالة مرفقة')}
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+        }).join('');
+
+        html += `
+                    </tbody>
+                </table>
+            </div>
+            </section>
+        `;
+
+        return html;
+    }
+
+
+    // فتح نافذة تفاصيل الحساب وجلب بياناته من API
+    async function openAccountDetails(userId, triggerElement) {
+
+        const modal = document.getElementById('accountDetailsModal');
+        const content = document.getElementById('accountDetailsContent');
+        const title = document.getElementById('detailsModalTitle');
+
+        if (triggerElement) {
+            lastFocusedElement = triggerElement;
+        }
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        title.textContent = 'تفاصيل الحساب';
+
+        content.innerHTML = `
+            <div class="detail-loading">
+                جارٍ تحميل بيانات الحساب وسجل النشاط...
+            </div>
+        `;
+
+        document.getElementById('closeDetailsModal').focus();
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/admin/accounts/${userId}/`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Token ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || data.detail || 'تعذر تحميل تفاصيل الحساب.'
+                );
+            }
+
+            currentAccountDetails = data;
+            isAccountEditMode = false;
+
+            title.textContent =
+                data.user_type === 'company'
+                    ? 'تفاصيل الشركة'
+                    : 'تفاصيل الخريج';
+
+            let html = renderBasicAccountDetails(data);
+
+            if (data.user_type === 'company') {
+                html += renderCompanyJobs(data.jobs || []);
+            } else if (data.user_type === 'graduate') {
+                html += renderGraduateApplications(data.applications || []);
+            }
+
+            content.innerHTML = html;
+
+            document.getElementById('startEditAccountBtn').addEventListener(
+                'click',
+                startAccountEdit
+            );
+
+        } catch (error) {
+
+            console.error('Account details error:', error);
+
+            content.innerHTML = `
+                <div class="modal-error">
+                    ${escapeHTML(error.message || 'حدث خطأ أثناء تحميل التفاصيل.')}
+                </div>
+            `;
+        }
+    }
+
+
+    // إغلاق نافذة التفاصيل
+    function closeAccountDetails() {
+
+        const modal = document.getElementById('accountDetailsModal');
+
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+
+        currentAccountDetails = null;
+        isAccountEditMode = false;
+
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+        }
+    }
+
+
+    // تنفيذ الضغط على أسماء الحسابات وأزرار الحالة
+    document.getElementById('accountsTableBody').addEventListener('click', function (event) {
+
+        const detailsButton = event.target.closest('.account-name-btn');
+
+        if (detailsButton) {
+
+            const userId = detailsButton.dataset.detailsUserId;
+
+            if (userId) {
+                openAccountDetails(userId, detailsButton);
+            }
+
+            return;
+        }
+
+        const statusButton = event.target.closest('.btn-account');
+
+        if (statusButton) {
+
+            const userId = statusButton.dataset.userId;
+            const nextActive = statusButton.dataset.nextActive === 'true';
+
+            if (!userId) {
+                alert('تعذر تحديد الحساب المطلوب.');
+                return;
+            }
+
+            updateAccountStatus(userId, nextActive, statusButton);
+        }
+    });
+
+
+    // تفعيل أو تعطيل حساب
+    async function updateAccountStatus(userId, nextActive, button) {
+
+        const actionText = nextActive ? 'تفعيل' : 'تعطيل';
+
+        const confirmed = confirm(
+            `هل أنت متأكد من ${actionText} هذا الحساب؟`
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'جارٍ التنفيذ...';
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/admin/accounts/${userId}/status/`,
+                {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `Token ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        is_active: nextActive
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || data.detail || `تعذر ${actionText} الحساب.`
+                );
+            }
+
+            alert(data.message || `تم ${actionText} الحساب بنجاح.`);
+
+            await loadAccounts();
+
+            // إذا كانت تفاصيل الحساب مفتوحة، حدّثها أيضًا
+            if (
+                currentAccountDetails &&
+                Number(currentAccountDetails.user_id) === Number(userId)
+            ) {
+                await openAccountDetails(userId);
+            }
+
+        } catch (error) {
+
+            console.error('Account status update error:', error);
+
+            alert(error.message || 'حدث خطأ أثناء تحديث حالة الحساب.');
+
+            button.disabled = false;
+            button.textContent = nextActive ? 'تفعيل الحساب' : 'تعطيل الحساب';
+        }
+    }
+
+
+    // البحث الفوري
+    document.getElementById('accountSearch').addEventListener('input', function () {
+        filterAccounts();
+    });
+
+
+    // تصفية حسب نوع الحساب
+    document.getElementById('accountTypeFilter').addEventListener('change', function () {
+        filterAccounts();
+    });
+
+
+    // تصفية حسب حالة الحساب
+    document.getElementById('accountStatusFilter').addEventListener('change', function () {
+        filterAccounts();
+    });
+
+
+    // إغلاق النافذة من زر الإغلاق
+    document.getElementById('closeDetailsModal').addEventListener('click', function () {
+        closeAccountDetails();
+    });
+
+
+    // إغلاق النافذة عند الضغط على الخلفية
+    document.getElementById('accountDetailsModal').addEventListener('click', function (event) {
+
+        if (event.target.id === 'accountDetailsModal') {
+            closeAccountDetails();
+        }
+    });
+
+
+    // إغلاق النافذة بزر Escape
+    document.addEventListener('keydown', function (event) {
+
+        const modal = document.getElementById('accountDetailsModal');
+
+        if (event.key === 'Escape' && modal.classList.contains('open')) {
+            closeAccountDetails();
+        }
+    });
+
+
+    // تسجيل الخروج
+    document.getElementById('logoutBtn').addEventListener('click', async function () {
+
+        try {
+
+            await fetch(`${API_BASE}/logout/`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Token ${token}`
+                }
+            });
+
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+
+        localStorage.removeItem('openDoorsToken');
+        localStorage.removeItem('openDoorsUserType');
+
+        window.location.replace('from.html');
+    });
+
+
+    // تحديث الإحصائيات والوظائف
+    document.getElementById('refreshBtn').addEventListener('click', function () {
+        loadDashboardData();
+    });
+
+
+    // تحديث الحسابات
+    document.getElementById('refreshAccountsBtn').addEventListener('click', function () {
+        loadAccounts();
+    });
+
+
+    // بدء تشغيل لوحة الإدارة بعد التحقق من الصلاحيات
+    document.addEventListener('DOMContentLoaded', async function () {
+
+        const isAdmin = await verifyAdmin();
+
+        if (isAdmin) {
+            await Promise.all([
+                loadDashboardData(),
+                loadAccounts(),
+                loadAdminJobs(),
+                loadNotifications()
+            ]);
+        }
+    });
+
+</script>
+
+</body>
+</html>

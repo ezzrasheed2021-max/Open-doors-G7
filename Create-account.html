@@ -1,248 +1,771 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة Open Doors</title>
+    <title>إنشاء حساب | Open Doors</title>
+
     <style>
-        *{
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            
         }
-        html, body {
-        width: 100%;
-        height: 100%;
-        overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
-}
-        body{      
-            background: linear-gradient(135deg, #eaedf0 45%, #f3e8de 45%);
 
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
         }
+
+        body {
+            background: linear-gradient(135deg, #eaedf0 45%, #f3e8de 45%);
+            font-family: Arial, sans-serif;
+        }
+
         header {
             background-color: white;
-            height: 80px;
+            min-height: 80px;
         }
-        .container{
+
+        .container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-right: 30px;
-
+            padding: 10px 30px;
+            flex-wrap: wrap;
         }
-        .logo{
+
+        .logo {
             display: flex;
             align-items: center;
-            
         }
-        .logo h1{
-            font-size: 30px;
-            font-family: 'Almarai', sans-serif; 
-            font-weight: bold;
-            color: black;
-            margin-top: 17px;
-            position: relative;
-            left: 1220px;
-        }
-        .logo img{
-            width: 110px;
-            position: relative;
-            left: 1245px;
-            top: 10px;
-        }
-        nav{
-                padding-right: 150px;
 
+        .logo h1 {
+            font-size: 30px;
+            color: black;
         }
+
+        .logo img {
+            width: 90px;
+            position: relative;
+            right: 230px;
+        }
+
+        nav {
+            padding-right: 20px;
+        }
+
         nav li {
-                list-style: none;
-                padding-left: 40px;
-                font-size: 20px;
-                margin-top: 20px;
-                
+            list-style: none;
+            padding: 10px;
+            font-size: 17px;
         }
+
         nav ul {
             display: flex;
-            
+            flex-wrap: wrap;
         }
-        li a{
-            display: flex;
+
+        li a {
             color: #000;
             text-decoration: none;
             font-weight: bold;
             position: relative;
-            left: 100px;
+            right: 90px;
         }
-        
-        .btn-contact {
-        background-color: blue;
-        color: #ffffff;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 1050px;
-    }
-    .btn-contact:hover {
-    background-color: #4d7ded;
-    }
-    .btn-contact-two {
-        background-color: white;
-        color: black;
-        padding: 8px 18px;
-        border-radius: 6px;
-        font-weight: bold;
-        margin-top: 19px;
-        position: relative;
-        right: 1120px;
-        border: 1px solid black;
-    }
-    .btn-contact-two:hover {
-    background-color: #4d7ded;
-    }
-    
-        
+
         a {
-            display: flex;
             text-decoration: none;
             font-weight: bold;
         }
-        
-    input{
-        border: none;
-        padding: 5px;
-        background-color: #f6f4ec;
-        border: 1px solid #d8e2d5;
-        border-radius: 5px;
-        position: relative;
-        left: -15px;
-        width: 250px;
-    }
-    label{
-        font-family: Arial, Helvetica, sans-serif;
-    }
-    .password{
-        padding-left: 22px;
-    }
-    .name{
-        padding-left: 24px;
 
-    }
-    .from{
-    width: 450px;
-    height: 65vh;
-    border-radius: 15px;
-    background-color: #ffffff;
-    position: relative;
-    top: 90px;
-    left: 850px;
-    text-align: right;
-    padding: 40px;
-    }
-    .from h1{
-        
-        margin-bottom: 75px;
-    }
-    
-    button{
-        border: none;
-        width: 350px;
-        background-color: rgb(231, 101, 9);
-        color: #ffffff;
-        padding: 12px 18px;
-        padding-left: 150px;
-        border-radius: 15px;
-        font-weight: bold;
-        position: relative;
-        top: 30px;
-        left: -15px;
-    }
-    .from p {
-        position: relative;
-        top: 55px;
-        left: -100px;
-        color: #62776b;
-    }
-    .p_a{
-        color: blue;
-        position: relative;
-        top: -20px;
-        left: 200px;
+        .btn-contact {
+            background-color: blue;
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 19px;
+            position: relative;
+            left: 30px;
+            top: -4px;
+        }
 
-    }
-    .registration span{
-        position: relative;
-        left: -65px;
-        color: #ffffff;
-    }
-    span{
-        color: rgb(231, 101, 9);
+        .btn-contact-two {
+            background-color: white;
+            color: black;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 19px;
+            position: relative;
+            right: 140px;
+            border: 1px solid black;
+        }
 
-    }
-    .box-Ayman{
-        position: relative;
-        right: 390px;
-        top: -270px;
-        text-align: right;
-    }
-    .box-Ayman h1{
-        margin-bottom: 20px;
-        
-    }
-    .welcome{
-        position: relative;
-        left: 730px;
-        top: -280px;
-        width: 500px;
-    }
-    .img_account{
-        position: relative;
-        top: -472px;
-        width: 550px;
-    }
+        .btn-contact:hover,
+        .btn-contact-two:hover {
+            background-color: #4d7ded;
+        }
+
+        .from {
+            width: 450px;
+            max-width: 92%;
+            min-height: 65vh;
+            height: auto;
+            border-radius: 15px;
+            background-color: #ffffff;
+            position: relative;
+            margin: 55px 8% 50px auto;
+            text-align: right;
+            padding: 35px;
+        }
+
+        .from h1 {
+            margin-bottom: 25px;
+        }
+
+        .from label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        .from input,
+        .from select {
+            width: 100%;
+            padding: 11px;
+            background-color: #f6f4ec;
+            border: 1px solid #d8e2d5;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .from input:focus,
+        .from select:focus {
+            outline: 2px solid #4d7ded;
+        }
+
+        .username-input {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .username-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 7px;
+            line-height: 1.7;
+        }
+
+        .username-status {
+            font-size: 13px;
+            margin-top: 5px;
+            min-height: 20px;
+        }
+
+        .username-status.valid {
+            color: #176b2c;
+        }
+
+        .username-status.invalid {
+            color: #a32121;
+        }
+
+        .form-section {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .form-section h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .registration {
+            border: none;
+            width: 100%;
+            background-color: rgb(231, 101, 9);
+            color: white;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 17px;
+            margin-top: 22px;
+            cursor: pointer;
+        }
+
+        .registration:hover {
+            background-color: #d65a08;
+        }
+
+        .registration:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .from p {
+            margin-top: 25px;
+            text-align: center;
+            color: #62776b;
+        }
+
+        .p_a {
+            color: blue;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 7px;
+            line-height: 1.7;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        .message.success {
+            display: block;
+            background: #e5f7e9;
+            color: #176b2c;
+        }
+
+        .message.error {
+            display: block;
+            background: #fde8e8;
+            color: #a32121;
+        }
+
+        .img_account {
+            position: absolute;
+            top: 250px;
+            left: 20px;
+            width: 42%;
+            max-width: 550px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav {
+                padding: 0;
+            }
+
+            nav ul {
+                justify-content: center;
+            }
+
+            .from {
+                margin: 35px auto;
+            }
+
+            .img_account {
+                display: none;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <header>
-        
-        <div class="container">
-            <div class="logo">
-                <img src="img/logo.png" alt="">
-                <h1 class="logo">Open Doors</h1>
+
+<header>
+    <div class="container">
+
+        <div class="logo">
+            <img src="img/logo.png" alt="Open Doors">
+            <h1>Open Doors</h1>
         </div>
+
         <nav>
-            <ul class="nav-links">
-                    <li><a href="The-Platform.html">إدارة المنصة</a></li>
-                <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
-                <li><a href="ezz/companies.html">للشركات</a></li>
-                <li><a href="ezz/jobs.html">الوظائف</a></li>
+            <ul>
                 <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="ezz/jobs.html">الوظائف</a></li>
+                <li><a href="ezz/companies.html">للشركات</a></li>
+                <li><a href="Graduated_panel.html">لوحة الخريج</a></li>
+                <li><a href="The-Platform.html">إدارة المنصة</a></li>
             </ul>
         </nav>
-            <a href="from.html" class="btn-contact">تسجيل الدخول</a>
-            <a href="Create-account.html" class="btn-contact-two">انشاء حساب جديد</a>
 
-        
-        </div>
-    </header>
-    <div class="from">        
-        <h1>تسجيل <span class="h1">حساب جديد</span></h1>   
-        <form action="index.html">
-        <input type="name" required>
-        <label for="" class="name">الاسم الكامل</label> <br><br>
-        <input type="email" required>
-        <label for="">ُالبريد الالكتروني</label> <br><br>
-        <input type="password"minlength="8" maxlength="20" required >
-        <label for="" class="password">كلمة المرور </label><br>
-        <button type="submit" class="registration"><span> إنشاء حساب </span></button>
-        </form>
-        <p>لديك حساب بالفعل؟ <a href="from.html" class="p_a">تسجيل دخول</a></p>
-        
+        <a href="Create-account.html" class="btn-contact-two">إنشاء حساب جديد</a>
+        <a href="from.html" class="btn-contact">تسجيل الدخول</a>
+
     </div>
-    <img src="img/img_account.png" alt="" class="img_account">
-    
+</header>
+
+<div class="from">
+
+    <h1>تسجيل <span style="color:rgb(231,101,9)">حساب جديد</span></h1>
+
+    <form id="registerForm">
+
+        <label for="user_type">نوع الحساب</label>
+
+        <select id="user_type" name="user_type" required>
+            <option value="">اختر نوع الحساب</option>
+            <option value="graduate">خريج</option>
+            <option value="company">شركة</option>
+        </select>
+
+        <label for="username">اسم المستخدم</label>
+
+        <input
+            type="text"
+            id="username"
+            name="username"
+            class="username-input"
+            maxlength="50"
+            minlength="3"
+            pattern="[A-Za-z][A-Za-z0-9_]{2,49}"
+            autocomplete="username"
+            dir="ltr"
+            placeholder="Example: Nasser2026"
+            required
+        >
+
+        <div class="username-hint">
+            اسم المستخدم يجب أن:
+            <br>
+            • يبدأ بحرف إنجليزي.
+            <br>
+            • يحتوي على أحرف إنجليزية أو أرقام أو _ فقط.
+            <br>
+            • يتكون من 3 إلى 50 حرفًا.
+        </div>
+
+        <div id="usernameStatus" class="username-status" aria-live="polite"></div>
+
+        <label for="email">البريد الإلكتروني</label>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+        >
+
+        <label for="password">كلمة المرور</label>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            minlength="8"
+            autocomplete="new-password"
+            required
+        >
+
+        <!-- بيانات الخريج -->
+
+        <div id="graduateFields" class="form-section" hidden>
+
+            <h3>بيانات الخريج</h3>
+
+            <label for="full_name">الاسم الكامل</label>
+            <input type="text" id="full_name" name="full_name">
+
+            <label for="university">الجامعة</label>
+            <input type="text" id="university" name="university">
+
+            <label for="major">التخصص</label>
+            <input type="text" id="major" name="major">
+
+            <label for="graduation_year">سنة التخرج</label>
+            <input type="number" id="graduation_year" name="graduation_year">
+
+            <label for="phone">رقم الهاتف</label>
+            <input type="text" id="phone" name="phone">
+
+            <label for="skills">المهارات</label>
+            <input type="text" id="skills" name="skills">
+
+            <label for="bio">نبذة تعريفية</label>
+            <input type="text" id="bio" name="bio">
+
+        </div>
+
+        <!-- بيانات الشركة -->
+
+        <div id="companyFields" class="form-section" hidden>
+
+            <h3>بيانات الشركة</h3>
+
+            <label for="company_name">اسم الشركة</label>
+            <input type="text" id="company_name" name="company_name">
+
+            <label for="industry">مجال الشركة</label>
+            <input type="text" id="industry" name="industry">
+
+            <label for="website">الموقع الإلكتروني</label>
+            <input type="url" id="website" name="website">
+
+            <label for="address">عنوان الشركة</label>
+            <input type="text" id="address" name="address">
+
+            <label for="description">وصف الشركة</label>
+            <input type="text" id="description" name="description">
+
+            <label for="contact_phone">رقم التواصل</label>
+            <input type="text" id="contact_phone" name="contact_phone">
+
+        </div>
+
+        <button type="submit" class="registration" id="registerButton">
+            إنشاء حساب
+        </button>
+
+        <div id="message" class="message" role="alert"></div>
+
+    </form>
+
+    <p>
+        لديك حساب بالفعل؟
+        <a href="from.html" class="p_a">تسجيل دخول</a>
+    </p>
+
+</div>
+
+<img src="img/img_account.png" alt="" class="img_account">
+
+<script>
+
+    const API_URL = "http://127.0.0.1:8000/api/accounts/register/";
+
+    const userType = document.getElementById("user_type");
+    const graduateFields = document.getElementById("graduateFields");
+    const companyFields = document.getElementById("companyFields");
+
+    const registerForm = document.getElementById("registerForm");
+    const registerButton = document.getElementById("registerButton");
+    const message = document.getElementById("message");
+
+    const usernameInput = document.getElementById("username");
+    const usernameStatus = document.getElementById("usernameStatus");
+
+    // شروط اسم المستخدم المطابقة للخادم
+    const usernamePattern = /^[A-Za-z][A-Za-z0-9_]{2,49}$/;
+
+    // إظهار الحقول حسب نوع الحساب
+    function toggleFields() {
+
+        const type = userType.value;
+
+        graduateFields.hidden = type !== "graduate";
+        companyFields.hidden = type !== "company";
+
+        graduateFields.querySelectorAll("input").forEach(input => {
+
+            const requiredFields = [
+                "full_name",
+                "university",
+                "major"
+            ];
+
+            input.required =
+                type === "graduate" &&
+                requiredFields.includes(input.name);
+
+        });
+
+        companyFields.querySelectorAll("input").forEach(input => {
+
+            input.required =
+                type === "company" &&
+                ["company_name", "industry"].includes(input.name);
+
+        });
+    }
+
+    userType.addEventListener("change", toggleFields);
+
+    // التحقق من اسم المستخدم
+    function validateUsername(showEmptyMessage = false) {
+
+        const value = usernameInput.value;
+
+        usernameInput.setCustomValidity("");
+
+        if (!value) {
+
+            usernameStatus.textContent = showEmptyMessage
+                ? "يرجى إدخال اسم المستخدم."
+                : "";
+
+            usernameStatus.className = "username-status";
+
+            return false;
+        }
+
+        if (!usernamePattern.test(value)) {
+
+            usernameInput.setCustomValidity(
+                "اسم المستخدم يجب أن يبدأ بحرف إنجليزي، " +
+                "ويحتوي على أحرف إنجليزية وأرقام وشرطة سفلية فقط، " +
+                "وبطول من 3 إلى 50 حرفًا."
+            );
+
+            usernameStatus.textContent =
+                "اسم المستخدم غير صالح. تحقق من الشروط أعلاه.";
+
+            usernameStatus.className = "username-status invalid";
+
+            return false;
+        }
+
+        usernameStatus.textContent =
+            "صيغة اسم المستخدم صحيحة.";
+
+        usernameStatus.className = "username-status valid";
+
+        return true;
+    }
+
+    usernameInput.addEventListener("input", function() {
+
+        // السماح فقط بالمحارف المطلوبة أثناء الكتابة
+        this.value = this.value.replace(/[^A-Za-z0-9_]/g, "");
+
+        // إذا بدأ المستخدم برقم، نتركه يرى الخطأ بدل تعديل الاسم تلقائيًا
+        validateUsername();
+
+    });
+
+    usernameInput.addEventListener("blur", function() {
+        validateUsername(true);
+    });
+
+    // عرض الرسائل
+    function showMessage(text, type) {
+
+        message.textContent = text;
+        message.className = "message " + type;
+
+    }
+
+    // قراءة أخطاء Django
+    function getErrorText(data) {
+
+        if (typeof data === "string") {
+            return data;
+        }
+
+        if (Array.isArray(data)) {
+            return data.join(" ");
+        }
+
+        if (data && typeof data === "object") {
+
+            return Object.entries(data).map(([field, errors]) => {
+
+                const details = Array.isArray(errors)
+                    ? errors.join(" ")
+                    : String(errors);
+
+                return field + ": " + details;
+
+            }).join("\n");
+
+        }
+
+        return "حدث خطأ أثناء إنشاء الحساب.";
+
+    }
+
+    // إرسال بيانات التسجيل
+    registerForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        if (!registerForm.reportValidity()) {
+            return;
+        }
+
+        if (!validateUsername(true)) {
+
+            usernameInput.reportValidity();
+            usernameInput.focus();
+
+            return;
+        }
+
+        const type = userType.value;
+
+        if (!type) {
+
+            showMessage("يرجى اختيار نوع الحساب.", "error");
+
+            return;
+        }
+
+        const data = {
+
+            username: usernameInput.value.trim(),
+
+            email: document.getElementById("email").value.trim(),
+
+            password: document.getElementById("password").value,
+
+            user_type: type
+
+        };
+
+        // بيانات الخريج
+        if (type === "graduate") {
+
+            data.full_name =
+                document.getElementById("full_name").value.trim();
+
+            data.university =
+                document.getElementById("university").value.trim();
+
+            data.major =
+                document.getElementById("major").value.trim();
+
+            const year =
+                document.getElementById("graduation_year").value;
+
+            if (year) {
+                data.graduation_year = Number(year);
+            }
+
+            data.phone =
+                document.getElementById("phone").value.trim();
+
+            data.skills =
+                document.getElementById("skills").value.trim();
+
+            data.bio =
+                document.getElementById("bio").value.trim();
+
+        }
+
+        // بيانات الشركة
+        else if (type === "company") {
+
+            data.company_name =
+                document.getElementById("company_name").value.trim();
+
+            data.industry =
+                document.getElementById("industry").value.trim();
+
+            data.website =
+                document.getElementById("website").value.trim();
+
+            data.address =
+                document.getElementById("address").value.trim();
+
+            data.description =
+                document.getElementById("description").value.trim();
+
+            data.contact_phone =
+                document.getElementById("contact_phone").value.trim();
+
+        }
+
+        registerButton.disabled = true;
+        registerButton.textContent = "جارٍ إنشاء الحساب...";
+
+        message.className = "message";
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch(API_URL, {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+
+                },
+
+                body: JSON.stringify(data)
+
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+
+                showMessage(
+                    getErrorText(result),
+                    "error"
+                );
+
+                return;
+            }
+
+            const freeUses = result.free_uses ?? 5;
+
+            showMessage(
+                (result.message || "تم إنشاء الحساب بنجاح.") +
+                "\nرصيدك المجاني: " + freeUses + " استخدامات.",
+                "success"
+            );
+
+            // إضافة رابط تسجيل الدخول
+            const loginLink = document.createElement("a");
+
+            loginLink.href = "from.html";
+            loginLink.textContent = "تسجيل الدخول الآن";
+            loginLink.style.display = "block";
+            loginLink.style.textAlign = "center";
+            loginLink.style.marginTop = "12px";
+            loginLink.style.color = "blue";
+            loginLink.style.fontWeight = "bold";
+
+            message.appendChild(document.createElement("br"));
+            message.appendChild(loginLink);
+
+            // تفريغ النموذج بعد نجاح التسجيل
+            registerForm.reset();
+
+            toggleFields();
+
+            usernameStatus.textContent = "";
+            usernameStatus.className = "username-status";
+
+            // إبقاء الزر معطلاً بعد النجاح لمنع تكرار الإرسال
+            registerButton.disabled = true;
+
+        } catch (error) {
+
+            console.error("Registration error:", error);
+
+            showMessage(
+                "تعذر الاتصال بالخادم. تأكد من تشغيل Django وحاول مرة أخرى.",
+                "error"
+            );
+
+        } finally {
+
+            if (message.classList.contains("error")) {
+
+                registerButton.disabled = false;
+                registerButton.textContent = "إنشاء حساب";
+
+            }
+
+        }
+
+    });
+
+    // ضبط الحقول عند فتح الصفحة
+    toggleFields();
+
+</script>
 
 </body>
 </html>
